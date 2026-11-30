@@ -54,3 +54,13 @@ The schema creates `profiles`, automatically creates a profile when a Supabase A
 ## Deploy
 
 Import `CodeArtisanNNZ/bujhi` into Vercel as a Next.js project and configure the two Supabase environment variables before deploying.
+
+## Aware Auth signup verification (optional)
+
+The Aware Auth service must first be deployed and a BUJHI-specific key issued. Set server-side Vercel environment variables `AWARE_AUTH_ENABLED=true`, `AWARE_AUTH_URL` (HTTPS origin), and `AWARE_AUTH_KEY` (the app key). Redeploy. Keep the key private; never prefix it with NEXT_PUBLIC_. The default is disabled, preserving the existing signup and login.
+
+When enabled, the Bujhi signup form requests an OTP, then the server verifies the code against an expiring, signed, HttpOnly browser cookie before forwarding signup to Supabase. Existing Supabase email confirmation remains unchanged. Password login and role routing remain unchanged. If signup fails after verification, request a new code.
+
+This is an additional check on the Bujhi website signup route, NOT a system-wide restriction on Supabase signup. Public Supabase Auth signup may still be directly callable; do not treat this as mandatory verification across all clients. To enforce Aware Auth exclusively, redesign signup using a trusted backend with public signup disabled and review account/session creation, RLS, bot protection, per-IP limits and rollback. Do not disable Supabase email confirmation for this prototype.
+
+Before enabling in production, test the deployed Aware Auth service and email delivery; use a staging Bujhi deployment to test student and teacher registration, wrong/expired/replayed codes, changed email, resend cooldown, invalid cookie, missing secrets and API outage; confirm ordinary login and dashboard routing still work. No live email has been sent by this change.
