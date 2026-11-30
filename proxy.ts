@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from "next/server";
 
 export function proxy(request:NextRequest){
   const host=request.headers.get("host")||"";
-  if(host.endsWith(".vercel.app")){
+  if(process.env.VERCEL_ENV!=="preview" && host.endsWith(".vercel.app")){
     const url=request.nextUrl.clone();
     url.protocol="https:";
     url.host="bujhi.page";

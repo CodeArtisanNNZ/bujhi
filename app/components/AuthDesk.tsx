@@ -21,7 +21,7 @@ const drinks:{id:AuthDrink;label:string;image:string}[]=[
  {id:"lemonade",label:"Lemonade",image:"/lemonade.png"}
 ];
 
-export default function AuthDesk({kind}:{kind:"login"|"signup"}){
+export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"signup";awareAuthEnabled?:boolean}){
  const {theme}=useTheme();
  const light=theme==="light";
  const[show,setShow]=useState(false);
@@ -36,6 +36,10 @@ export default function AuthDesk({kind}:{kind:"login"|"signup"}){
  const[subject,setSubject]=useState("");
  const[loading,setLoading]=useState(false);
  const[error,setError]=useState("");
+ const[otp,setOtp]=useState("");
+ const[sentEmail,setSentEmail]=useState("");
+ const[sending,setSending]=useState(false);
+ const[otpNotice,setOtpNotice]=useState("");
  const activeDrink=drinks.find(item=>item.id===drink)||drinks[1];
 
  useEffect(()=>{
@@ -44,6 +48,20 @@ export default function AuthDesk({kind}:{kind:"login"|"signup"}){
  },[]);
 
  function tell(text:string){setNote(text)}
+
+ async function sendCode(){
+  if(sending||loading)return;
+  const target=email.trim().toLowerCase();
+  if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(target)){setError("Enter a valid email address.");return}
+  setSending(true);setError("");setOtpNotice("");
+  try{
+   const response=await fetch("/api/auth/aware/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:target})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok){setError(data.error||"Unable to send verification code.");return}
+   setSentEmail(target);setOtp("");setOtpNotice("Check your email for a six-digit code. It expires in five minutes.");
+  }catch{setError("Email verification is temporarily unavailable.")}
+  finally{setSending(false)}
+ }
 
  async function submit(e:React.FormEvent<HTMLFormElement>){
   e.preventDefault();
@@ -54,11 +72,12 @@ export default function AuthDesk({kind}:{kind:"login"|"signup"}){
   if(password.length<6){setError("Use at least 6 characters for your password.");return}
   if(kind==="signup"&&!fullName.trim()){setError("Enter your full name.");return}
 
+  if(kind==="signup"&&awareAuthEnabled&&(sentEmail!==cleanEmail.toLowerCase()||!/^\d{6}$/.test(otp))){setError("Request and enter your email verification code.");return}
   setLoading(true);
   try{
    const endpoint=kind==="signup"?"/api/auth/signup":"/api/auth/login";
    const payload=kind==="signup"
-    ?{email:cleanEmail,password,fullName:fullName.trim(),role,classLevel,subject:subject.trim()}
+    ?{email:cleanEmail,password,fullName:fullName.trim(),role,classLevel,subject:subject.trim(),...(awareAuthEnabled?{otp}:{})}
     :{email:cleanEmail,password};
 
    const response=await fetch(endpoint,{
@@ -152,7 +171,13 @@ export default function AuthDesk({kind}:{kind:"login"|"signup"}){
     <form onSubmit={submit}>
      <label><span>Full name</span><div><UserRound/><input required value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your name"/></div></label>
 
-     <label><span>Email address</span><div><Mail/><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></div></label>
+     <label><span>Email address</span><div><Mail/><input required type="email" value={email} disabled={sending||loading} onChange={e=>{setEmail(e.target.value);setSentEmail("");setOtp("");setOtpNotice("")}} placeholder="you@example.com"/></div></label>
+     {awareAuthEnabled&&<>
+      <button type="button" className="submit-auth" onClick={sendCode} disabled={sending||loading||!email.trim()}>{sending?"Sending…":sentEmail?"Send a new code":"Send verification code"}</button>
+      {otpNotice&&<p className="auth-preview-note" role="status">{otpNotice}</p>}
+      {sentEmail===email.trim().toLowerCase()&&sentEmail&&<label><span>Email verification code</span><div><LockKeyhole/><input required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="6-digit code"/></div></label>}
+      <p className="auth-preview-note">Email verification powered by <a href="https://awerminds.tech/#aware-auth" target="_blank" rel="noopener noreferrer">Aware Auth</a>.</p>
+     </>}
 
      <label><span>Password</span><div><LockKeyhole/><input required type={show?"text":"password"} minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters"/><button type="button" onClick={()=>setShow(!show)} aria-label="Show password">{show?<EyeOff/>:<Eye/>}</button></div></label>
 
@@ -161,7 +186,7 @@ export default function AuthDesk({kind}:{kind:"login"|"signup"}){
 
      {error&&<p className="auth-error">{error}</p>}
      <p className="auth-preview-note">Your Bujhi? account is used to open the correct student or teacher desk.</p>
-     <button type="submit" className="submit-auth" disabled={loading}>{loading?"Creating account…":"Create account"}</button>
+     <button type="submit" className="submit-auth" disabled={loading||sending||(awareAuthEnabled&&(sentEmail!==email.trim().toLowerCase()||otp.length!==6))}>{loading?"Creating account…":"Create account"}</button>
     </form>
 
     <p className="auth-swap">Already have an account? <Link href={`/login?role=${role}`}>Log in</Link></p>
