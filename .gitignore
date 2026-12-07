@@ -23,3 +23,12 @@ public/classictea.png
 public/ef6af6f1-43c9-41fe-9c24-5f3873a95c33.png
 public/glassofwater.png
 public/bobatea.png
+
+# Local credentials and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

@@ -64,3 +64,7 @@ When enabled, the Bujhi signup form requests an OTP, then the server verifies th
 This is an additional check on the Bujhi website signup route, NOT a system-wide restriction on Supabase signup. Public Supabase Auth signup may still be directly callable; do not treat this as mandatory verification across all clients. To enforce Aware Auth exclusively, redesign signup using a trusted backend with public signup disabled and review account/session creation, RLS, bot protection, per-IP limits and rollback. Do not disable Supabase email confirmation for this prototype.
 
 Before enabling in production, test the deployed Aware Auth service and email delivery; use a staging Bujhi deployment to test student and teacher registration, wrong/expired/replayed codes, changed email, resend cooldown, invalid cookie, missing secrets and API outage; confirm ordinary login and dashboard routing still work. No live email has been sent by this change.
+
+## Architecture
+
+[Components, data flow and maintenance notes](ARCHITECTURE.md)
