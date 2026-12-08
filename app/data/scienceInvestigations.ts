@@ -690,4 +690,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "53ohiQ7ieNc"
   },
+  13: {
+    "question": [
+      "ভাতের সঙ্গে ডাল আর শাক যোগ করলে কী বদলায়?",
+      "What changes when you add lentils and leafy greens to rice?"
+    ],
+    "steps": [
+      [
+        [
+          "খাবার আর পুষ্টি উপাদান",
+          "Foods and their nutrients"
+        ],
+        [
+          "ভাত প্রধানত শর্করা দেয়। ডালে আমিষের পাশাপাশি শর্করা ও আঁশও থাকে। তেল শক্তিঘন স্নেহের উৎস। একটি খাবারের নাম আর একটি পুষ্টি উপাদানের নাম এক জিনিস নয়।",
+          "Rice mainly contributes carbohydrate. Lentils provide protein along with carbohydrate and fibre. Oil supplies energy-dense fat. A food is a mixture of nutrients."
+        ]
+      ],
+      [
+        [
+          "পরিমাণ কম, কাজ গুরুত্বপূর্ণ",
+          "Small amounts, important jobs"
+        ],
+        [
+          "আয়রন হিমোগ্লোবিন গঠনে, ক্যালসিয়াম হাড় ও দাঁতে, ভিটামিন A স্বাভাবিক দৃষ্টিতে ভূমিকা রাখে। পানি দেহে পদার্থ পরিবহনে সাহায্য করে। আঁশ স্বাভাবিক মলত্যাগে সহায়ক।",
+          "Iron helps form haemoglobin, calcium contributes to bones and teeth, and vitamin A supports vision. Water helps transport substances. Fibre supports bowel function."
+        ]
+      ],
+      [
+        [
+          "একটি থালা বিশ্লেষণ",
+          "Read a plate"
+        ],
+        [
+          "ভাত, ডাল, ডিম ও শাকের থালায় শক্তি, বৃদ্ধি ও দেহের বিভিন্ন কাজের জন্য নানা উপাদান থাকে। সুষম খাদ্যে বৈচিত্র্যের পাশাপাশি উপযুক্ত পরিমাণও জরুরি। চাহিদা বয়স ও কাজভেদে বদলায়।",
+          "Rice, lentils, egg and greens provide nutrients for energy, growth and other functions. Balance involves suitable amounts as well as variety. Needs vary with age and activity."
+        ]
+      ]
+    ],
+    "task": [
+      "মডেলে ভাত, ডাল, সবজি ও তেল বেছে প্রত্যেকটির প্রধান অবদান লেখো। বই দেখে এমন একটি উপাদান যোগ করো যা মডেলের এক-শব্দের লেবেলে বাদ পড়েছে।",
+      "Select rice, lentils, vegetables and oil. List each main contribution. Use the book to add one nutrient omitted by a single-word model label."
+    ],
+    "check": [
+      "একটি থালা থেকে ডাল সরিয়ে আরও ভাত দিলে কোন পুষ্টিগত পরিবর্তনটি ব্যাখ্যা করতে পারবে?",
+      "If you replace the lentils on a plate with more rice, what nutritional change can you explain?"
+    ],
+    "hint": [
+      "খাবারের পরিমাণ আর আমিষের উৎস একসঙ্গে দেখো।",
+      "Look at protein sources as well as the amount of food."
+    ],
+    "answer": [
+      "ভাত শক্তি দিলেও ডালের একটি গুরুত্বপূর্ণ আমিষ ও আঁশের উৎস হারায়। পুরো দিনের খাবার ও পরিমাণ না জানলে কারও পুষ্টির অবস্থা নির্ণয় করা যায় না।",
+      "Rice still supplies energy, but the meal loses a useful source of protein and fibre. One substitution cannot establish a person’s nutritional status."
+    ],
+    "video": "WnVuL5qlHL8"
+  },
 };
