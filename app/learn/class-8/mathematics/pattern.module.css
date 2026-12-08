@@ -14,3 +14,5 @@
 @media(max-width:360px){.primeGrid{position:relative;grid-template-columns:repeat(5,minmax(0,1fr));max-height:430px;overflow-y:auto;overscroll-behavior:contain;padding:3px}.primeGrid button{min-height:40px;font-size:1rem}.patternReveal{gap:10px}.openingSticks>svg{min-width:0;flex:1}.openingSticks button{flex-shrink:0}}
 
 @media(prefers-reduced-motion:reduce){:global(html):has(.page){scroll-behavior:auto}}
+
+.storyOpening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin:30px 0 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.storyOpening img{display:block;width:100%;height:auto;border-radius:12px}.storyOpening h2{margin:4px 0;font-size:1.6rem}.storyOpening h3{font-size:1rem}.storyOpening p{color:var(--muted);line-height:1.8}.storyOpening a{margin-top:16px}@media(max-width:700px){.storyOpening{grid-template-columns:1fr;padding:15px;gap:12px}}

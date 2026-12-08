@@ -64,3 +64,7 @@ Ten original SVG chapter illustrations, using the site's actual red/cream/paper 
 ## Discovery-first reading experience
 
 All eleven notebook chapters now begin with a face-free original illustrated mystery and two-choice prediction, with one unfamiliar application and a teach-back prompt. Discover, Practice and Textbook views separate the formerly continuous page. Detailed notes, explanations, mistakes and the secondary lab are expandable, not removed. The existing 52 model types and textbook tracking are preserved. The native Pattern chapter remains unchanged except its embedded notebook. The reflection is optional and not graded. These 11 chapter-level transfer checks do not establish whole-chapter mastery; full textbook solutions and richer concept-specific art remain incomplete.
+
+## Narrative openers
+
+Each of the eleven mathematics chapters has an original short bilingual story, a prediction, a further curiosity question and a bridge to a related existing simulation. Predictions are not blocked or immediately explained; the student can investigate first. The custom Pattern page has a Bangla story before its existing opening puzzles, in addition to its bilingual notebook. The illustrations are the existing locally hosted face-free story artwork. This change covers mathematics, not other subjects.

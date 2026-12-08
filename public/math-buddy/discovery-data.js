@@ -276,3 +276,95 @@ const discoveryTasks = [
     "outlier"
   ]
 ];
+
+/* Story context, open-ended curiosity prompt, and lesson bridge (BN/EN pairs). */
+const chapterStories = [
+  [
+    "স্কুলের মেলায় কাঠি দিয়ে ছোট ছোট ঘর বানাচ্ছে রিমি। প্রথম বর্গটি বানাতে চারটি কাঠি লাগল। পাশে আরেকটি বর্গ বসাতে গিয়ে সে দেখল, মাঝের একটি কাঠি তো আগেই আছে! হাতে অল্প কাঠি, কিন্তু তাকে আরও অনেক ঘর বানাতে হবে।",
+    "At the school fair, Rimi is building a row of little squares with sticks. The first square needs four. As she adds another, she notices the shared side is already there. She has only a handful of sticks left, but many more squares to build.",
+    "একই নিয়মে দশটি ঘর বানাতে হলে প্রতিটি ধাপ এঁকে হিসাব করতে হবে কি?",
+    "Must she draw every step to work out the sticks for ten squares?",
+    "কাঠি সরিয়ে ও নতুন ঘর যোগ করে নিয়মটি খুঁজে দেখি।",
+    "Add squares and discover a rule that works for any number of them."
+  ],
+  [
+    "স্কুলের মেলায় একটি ছোট দোকান বসিয়েছে সাদিয়া। একটি নোটবুক কিনতে তার ১০০ টাকা খরচ হয়েছে, আর বিক্রি করে পেয়েছে ১২০ টাকা। খাতায় লাভ লিখতে গিয়ে সে থেমে গেল। ২০ টাকা বেশি পেয়েছে ঠিকই, কিন্তু লাভের শতাংশ কত—আর কোন দাম ধরে তা বের করবে?",
+    "Sadia opens a little stationery stall at the school fair. A notebook costs her Tk 100 and sells for Tk 120. She writes down the extra Tk 20, then stops. How should she turn those 20 taka into a profit percentage?",
+    "দাম ২০% বাড়িয়ে আবার ২০% কমালে কি আগের দামে ফিরে আসবে?",
+    "Would a 20% increase followed by a 20% discount restore the original price?",
+    "দোকানের দাম বদলে দেখি। পরে একই যুক্তি দিয়ে মুনাফা ও চক্রবৃদ্ধি বুঝব।",
+    "Experiment with shop prices, then use the same reasoning to understand profit and compound growth."
+  ],
+  [
+    "নতুন পাঠাগারের মেঝেতে টাইল বসানোর কাজ চলছে। একজন রাজমিস্ত্রি বললেন, ঘরটি দ্বিগুণ লম্বা এবং দ্বিগুণ চওড়া করলে আগের চেয়ে দ্বিগুণ টাইল কিনলেই চলবে। অন্যজন বললেন, আরও বেশি লাগবে। অর্ডার দেওয়ার আগে হিসাবটি মেলানো দরকার।",
+    "A new school library needs floor tiles. One builder says doubling the room's length and width means buying twice as many tiles. Another disagrees. Before placing the order, they need to settle the question.",
+    "মেঝের মাপ আর পানির ট্যাংকের মাপের হিসাব কি একইভাবে করা যায়?",
+    "Can a floor and a water tank be measured in exactly the same way?",
+    "টাইলের সারি-কলাম এবং ঘনকের স্তর বদলে মাপের নিয়ম আবিষ্কার করি।",
+    "Change tile rows and columns and stack cubes to discover measurement rules."
+  ],
+  [
+    "স্কুলের নোটিশ বোর্ডের জন্য মুন একটি বর্গাকার কাগজ কাটল। শিক্ষক বললেন, দুই দিকেই একটু বাড়িয়ে আরও বড় বর্গ বানাতে। মুন পুরোনো বর্গ আর একটি ছোট বর্গ কেটে রাখল। কিন্তু পাশাপাশি বসাতে গিয়ে দেখল, মাঝখানে দুটি ফাঁকা জায়গা থেকে গেছে।",
+    "Mun cuts a square of colored paper for the school noticeboard. To make a bigger square, she extends both sides. She prepares the original square and one small square, but when she fits them together, two spaces remain.",
+    "কাগজের টুকরোগুলো দিয়ে কি একটি সূত্র নিজেই বানানো যায়?",
+    "Can the paper pieces reveal an algebraic identity?",
+    "রঙিন অংশগুলো আলাদা করে দেখি, তারপর সূত্রটি নিজের হাতে তৈরি করি।",
+    "Explore the colored pieces and construct the identity yourself."
+  ],
+  [
+    "টিফিনের সময় একটি পিজার অর্ধেক আর আরেকটি সমান আকারের পিজার এক-তৃতীয়াংশ একসঙ্গে রাখা হলো। একজন বলল, মোট দুই টুকরো, তাই উত্তর দুই-পঞ্চমাংশ। কিন্তু টুকরোগুলোর আকার যে এক নয়!",
+    "At lunch, half of one pizza and a third of another identical pizza are placed together. Someone counts two pieces and calls the total two fifths. But the pieces are different sizes!",
+    "ভাগের সংখ্যা বদলালেও একই পরিমাণ কীভাবে রাখা যায়?",
+    "How can the number of pieces change without changing the amount?",
+    "সমান মাপের টুকরো বানিয়ে ভগ্নাংশের যোগ ও বিয়োগ বুঝি।",
+    "Make equal-sized pieces to understand addition and subtraction of fractions."
+  ],
+  [
+    "স্টেশনারি দোকানের দুটি রসিদে আলাদা জিনিসের দাম লেখা নেই। একটিতে দুই খাতা আর এক কলমের দাম ৭০ টাকা। অন্যটিতে এক খাতা আর দুই কলমের দাম ৫০ টাকা। তোমার কাছে শুধু এই দুটি রসিদ আছে। আলাদা করে দাম বের করা কি সম্ভব?",
+    "Two stationery receipts do not list individual prices. One shows two notebooks and a pen for Tk 70; another shows one notebook and two pens for Tk 50. These two receipts are your only clues.",
+    "একই দাম দুটো রসিদে মিলিয়ে দেখার উপায় কী?",
+    "How could you check that the same prices fit both receipts?",
+    "দামের জোড়া বদলে দেখি, তারপর দুটি শর্ত থেকে অজানা মান বের করি।",
+    "Try different price pairs, then discover how two conditions reveal unknown values."
+  ],
+  [
+    "স্কুলের ৪০ জন শিক্ষার্থীর মধ্যে ২২ জন ক্রিকেট পছন্দ করে, ১৯ জন ফুটবল পছন্দ করে। তালিকা যোগ করে ক্লাবের সম্পাদক পেল ৪১ জন! অথচ শ্রেণিতে মাত্র ৪০ জন। পরে জানা গেল, ৮ জন দুই খেলাই পছন্দ করে।",
+    "Of 40 students, 22 like cricket and 19 like football. Adding the lists gives the club secretary 41 names! Yet there are only 40 students. It turns out eight students like both sports.",
+    "কোনো খেলাই পছন্দ করে না এমন শিক্ষার্থী কতজন হতে পারে?",
+    "How many students might like neither sport?",
+    "দুটি বৃত্তে তালিকার মিল আর অমিল সাজিয়ে দেখি।",
+    "Arrange the lists in overlapping circles to see how sets work."
+  ],
+  [
+    "স্কুলের প্রদর্শনীতে চারটি কাঠি দিয়ে একটি ফ্রেম বানানো হয়েছে। ফ্রেমটির কোণগুলো নড়ানো যায়। একটু ঠেলে দিলে আয়তক্ষেত্রটি সামান্তরিকের মতো হয়ে গেল, কিন্তু কাঠিগুলোর দৈর্ঘ্য একই রইল। কোন ধর্ম বদলেছে, আর কোনটি বদলায়নি?",
+    "A school exhibition has a four-stick frame with movable corners. Push one side and the rectangle becomes a slanted parallelogram, while the sticks keep their lengths. Which properties changed, and which stayed the same?",
+    "চারটি কোণের যোগফল কি ফ্রেমটি কাত করলে বদলে যাবে?",
+    "Does tilting the frame change the sum of its four angles?",
+    "আকার পরিবর্তন করে বাহু, কোণ ও কর্ণের সম্পর্ক পরীক্ষা করি।",
+    "Change shapes and investigate their sides, angles and diagonals."
+  ],
+  [
+    "স্কুলের দেয়ালে একটি ঘুড়ি আটকে গেছে। মইয়ের পা দেয়াল থেকে ৫ মিটার দূরে রাখতে হবে, আর ঘুড়িটি ১২ মিটার ওপরে। একজন বলল, ১৭ মিটার মই লাগবে। কিন্তু দেয়াল বেয়ে গিয়ে মাটি ধরে হাঁটার দূরত্ব আর সোজা মইয়ের দৈর্ঘ্য কি একই?",
+    "A kite is stuck high on a school wall. The ladder's foot must be 5 metres from the wall, and the kite is 12 metres above ground. Someone suggests a 17-metre ladder. But is the path along the ground and wall the same as the direct sloping distance?",
+    "তিনটি বাহুর ওপর বর্গ আঁকলে কী সম্পর্ক পাওয়া যাবে?",
+    "What relationship might appear if we draw squares on the three sides?",
+    "ত্রিভুজটি ঘুরিয়ে ও বর্গগুলোর ক্ষেত্রফল মিলিয়ে রহস্যটি খুঁজি।",
+    "Rotate the triangle and compare square areas to investigate the mystery."
+  ],
+  [
+    "একটি ছোট খেলনা গাড়ির চাকা মেঝেতে এক পাক ঘুরল। পাশে বড় একটি চাকা ঠিক এক পাক ঘুরতেই আরও দূরে চলে গেল। এবার দুই চাকার ওপর কাগজ বসিয়ে তাদের ক্ষেত্রফল তুলনা করতে গিয়ে নতুন প্রশ্ন উঠল: ব্যাসার্ধ দ্বিগুণ হলে সব মাপ কি দ্বিগুণ হবে?",
+    "A small toy wheel rolls one complete turn across the floor. A larger wheel rolls one turn and travels farther. Comparing paper circles of the same sizes raises another question: if the radius doubles, does every measurement double too?",
+    "এক পাক ঘোরার দূরত্ব আর বৃত্তের ভেতরের জায়গা কি একই হারে বাড়ে?",
+    "Do rolling distance and the space inside a circle grow at the same rate?",
+    "ব্যাসার্ধ বদলে পরিধি, ক্ষেত্রফল ও জ্যার সম্পর্ক দেখি।",
+    "Change the radius and explore circumference, area and chords."
+  ],
+  [
+    "স্কুলের আইসক্রিমের দোকান পাঁচ দিনে ২, ৩, ৩, ৪ ও ১৮টি আইসক্রিম বিক্রি করেছে। শেষ দিনে স্কুলে মেলা ছিল, তাই বিক্রি হঠাৎ বেড়ে যায়। দোকানদার জানতে চান, সাধারণ দিনে কতটি আইসক্রিম রাখা উচিত। একটি সংখ্যা দিয়ে কি পুরো ঘটনাটি বোঝানো যাবে?",
+    "A school ice-cream stall sells 2, 3, 3, 4 and 18 ice creams over five days. The last day is a school fair, so sales jump. The shopkeeper wants to know how many to stock on an ordinary day. Can one number describe the whole story?",
+    "মেলার দিনের বিক্রি আরও বাড়লে সাধারণ দিনের ধারণা কতটা বদলাবে?",
+    "If fair-day sales rise even more, how much should our idea of a typical day change?",
+    "তথ্য সাজিয়ে গ্রাফ, গড়, মধ্যক ও প্রচুরকের আচরণ দেখি।",
+    "Organize the data and investigate charts, mean, median and mode."
+  ]
+];
