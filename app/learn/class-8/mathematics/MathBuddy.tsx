@@ -31,5 +31,5 @@ export default function MathBuddy({chapter,reviewOnly=false,chapterLayout=false}
   }, [src]);
 
   return <iframe ref={frame} src={src} title={language === "en" ? "Math with Bujhi" : "বুঝির সঙ্গে গণিত"}
-    style={{width: "100%", height, border: chapterLayout ? "0" : "1px solid #ddcdb5", borderRadius: chapterLayout ? 0 : 12, display: "block"}} />;
+    style={{width: "100%", height, border: chapterLayout ? "0" : "1px solid var(--line)", borderRadius: chapterLayout ? 0 : 12, display: "block", background: "var(--cream)"}} />;
 }

@@ -80,3 +80,7 @@ All eleven mathematics chapter routes use the Pattern design family, sharing the
 ## Chapter 1 shares the same page shell
 
 All eleven routes now render the same MathDiscoveryChapter shell, including the same hero sizing, chapter rail, learning path and footer. Chapter 1 supplies its native ten interactive lessons as the content slot rather than using a second page template. It uses a matching illustrated story, two-column visual discovery gallery, horizontal lesson rail, numbered experiment sections and collapsible reasoning. The original four warm-up puzzles remain in an expandable section, along with Pattern Mission and review-only textbook practice. The native Pattern lesson body remains primarily Bangla; the shared shell and notebook use the language setting. No native lessons were removed.
+
+## Theme synchronization
+
+Math Buddy now reads the parent document's data-theme before paint and observes changes without reloading the iframe or resetting progress. Its styles use the site's actual light and dark surface, ink, border and accent tokens. Form fields, gallery, lesson cards, review panels and inline SVG simulation palettes switch together. Standalone access falls back to the saved theme or system preference. Static chapter illustrations retain their original artwork colors inside the themed cards. Automated tests cover bidirectional theme changes, standalone fallback and fixed light-background regressions; device browser appearance requires separate verification.

@@ -1,0 +1,15 @@
+body,.full-chapter{background:var(--cream);color:var(--ink);font-family:"Bujhi Bangla",system-ui,sans-serif}input,select,textarea{background:var(--paper);color:var(--ink);border-color:var(--control-line)}input::placeholder,textarea::placeholder{color:var(--muted)}input[type=range],progress,.practice-panel progress,.textbook-panel progress{accent-color:var(--red)}.chapter-canvas,.chapter-tile-art,.visual-mini,.concept-panel #concept-visual,#model svg{background-color:var(--canvas)}.chapter-challenge button,.story-start,#discovery-tabs button[aria-pressed=true],.chapter-playback button:first-child,.concept-panel #concept-play{background:var(--accent-solid);color:var(--on-accent);border-color:var(--accent-solid)}.chapter-gallery-tile,.visual-tile{color:var(--ink)}#story-options button[aria-pressed=true]{background:var(--surface-2);color:var(--red)}.chapter-detail summary{color:var(--red)}.chapter-feedback[data-correct=true],#story-feedback[data-correct=true]{color:var(--success)}.chapter-canvas svg,.chapter-tile-art svg,.visual-mini svg,#concept-visual svg{color:var(--diagram-ink)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#4f3e36"]{fill:var(--diagram-ink)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [stroke="#4f3e36"]{stroke:var(--diagram-ink)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#6b8fa3"]{fill:var(--diagram-blue)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#e5bd7e"]{fill:var(--diagram-amber)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#80a68c"]{fill:var(--diagram-green)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#c5786f"]{fill:var(--diagram-red)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg :is([fill="#f4e9d4"],[fill="white"]){fill:var(--diagram-light)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#e9d1c8"]{fill:#54363b}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#8bb4c6aa"]{fill:#41647aaa}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#d8b57999"]{fill:#795a2d99}
+:root[data-theme="dark"] #model svg{stroke:var(--diagram-ink)}
+:root[data-theme="dark"] #model svg [fill="#f7dfaf"],:root[data-theme="dark"] #model svg [fill="#efd6aa"]{fill:var(--diagram-amber)}
+:root[data-theme="dark"] #model svg [fill="#cae2cf"],:root[data-theme="dark"] #model svg [fill="#b8d7c2"]{fill:var(--diagram-green)}
+:root[data-theme="dark"] #model svg [fill="#eec4be"],:root[data-theme="dark"] #model svg [fill="#eecaa8"]{fill:var(--diagram-red)}

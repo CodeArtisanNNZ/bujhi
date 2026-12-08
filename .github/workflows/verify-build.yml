@@ -23,6 +23,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Verify peeking scheduler and edge placement
-        run: node --test tests/peekSchedule.test.mjs tests/peekSides.test.mjs tests/mathBuddyPractice.test.mjs tests/textbookExercises.test.mjs tests/conceptLabs.test.mjs tests/mathVisuals.test.mjs tests/discovery.test.mjs tests/patternIntegration.test.mjs tests/chapterLayout.test.mjs
+        run: node --test tests/peekSchedule.test.mjs tests/peekSides.test.mjs tests/mathBuddyPractice.test.mjs tests/textbookExercises.test.mjs tests/conceptLabs.test.mjs tests/mathVisuals.test.mjs tests/discovery.test.mjs tests/patternIntegration.test.mjs tests/chapterLayout.test.mjs tests/mathTheme.test.mjs
       - name: Build site
         run: npm run build
