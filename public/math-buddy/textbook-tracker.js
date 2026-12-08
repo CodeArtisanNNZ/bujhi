@@ -6,7 +6,9 @@
  const lang = english ? 1 : 0;
  const num = n => String(n).replace(/[0-9]/g,c=>english?c:"০১২৩৪৫৬৭৮৯"[Number(c)]);
  const c = Math.max(1,Math.min(textbookExercises.length,Math.trunc(Number(p.get("chapter")))||1));
- const entries = textbookExercises[c-1];
+ const sampleGroup=(ci)=>["sample-"+(ci+1),textbookSampleSpans[ci],Array.from({length:chapters[ci].en.length},(_,i)=>i),"নমুনা প্রশ্ন","Sample questions"];
+ const allGroups=textbookExercises.map((group,ci)=>[...group,sampleGroup(ci)]);
+ const entries=allGroups[c-1];
  const $ = id => document.getElementById(id);
  const set = (id,bn,en) => { $(id).textContent=tr(bn,en); };
  const source = "https://drive.google.com/file/d/1Gd3eWnUsnTey63B4mjTyLfb5iYLD1J-p/view";
@@ -36,12 +38,12 @@
  const valid=(span,n)=>n>=span[1]&&n<=span[2];
  const selected=()=>entries[Number(exercise.value)];
  const recordId=(id,n)=>id+":"+n;
- entries.forEach((e,i)=>exercise.add(new Option(tr("অনুশীলনী ","Exercise ")+num(e[0])+" — "+e[3+lang],String(i))));
+ entries.forEach((e,i)=>exercise.add(new Option(e[0].startsWith("sample-")?e[3+lang]:tr("অনুশীলনী ","Exercise ")+num(e[0])+" — "+e[3+lang],String(i))));
  function progress(){
-  let total=0,done=0,chTotal=0,chDone=0;
-  textbookExercises.forEach((group,ci)=>group.forEach(e=>e[1].forEach(([page,a,b])=>{for(let n=a;n<=b;n++){total++;const d=stored[recordId(e[0],n)]==="done";if(d)done++;if(ci===c-1){chTotal++;if(d)chDone++;}}})));
+  let total=0,done=0,chTotal=0,chDone=0, sampleTotal=0,sampleDone=0;
+  allGroups.forEach((group,ci)=>group.forEach(e=>e[1].forEach(([page,a,b])=>{for(let n=a;n<=b;n++){total++;const d=stored[recordId(e[0],n)]==="done";if(d)done++;if(e[0].startsWith("sample-")){sampleTotal++;if(d)sampleDone++;}if(ci===c-1){chTotal++;if(d)chDone++;}}})));
   $("textbook-progress").max=total;$("textbook-progress").value=done;
-  $("textbook-progress-label").textContent=tr("এই অধ্যায় ","Chapter ")+num(chDone)+"/"+num(chTotal)+tr(" · পুরো বই "," · Whole book ")+num(done)+"/"+num(total);
+  $("textbook-progress-label").textContent=tr("এই অধ্যায় ","Chapter ")+num(chDone)+"/"+num(chTotal)+tr(" · পুরো বই "," · Whole book ")+num(done-sampleDone)+"/"+num(total-sampleTotal)+tr(" অনুশীলনী · নমুনা "," exercise · samples ")+num(sampleDone)+"/"+num(sampleTotal);
  }
  function display(){
   const e=selected(),n=Number(question.value),span=e[1].find(s=>valid(s,n));
@@ -50,9 +52,12 @@
   const prev=stored[record];state.value=statuses.includes(prev)?prev:"new";
   $("textbook-page").textContent=tr("বইয়ের পৃষ্ঠা ","Printed page ")+num(span[0])+tr(" · পূর্ণ PDF-এর পৃষ্ঠা "," · Full PDF page ")+num(span[0]+5)+tr(" (প্রশ্নটি পরের পৃষ্ঠায় চলতে পারে)"," (the question may continue on the next page)");
   $("textbook-full").href=source+"#page="+(span[0]+5);
-  const query=tr("অষ্টম শ্রেণি গণিত ২০২৬ অনুশীলনী ","NCTB class 8 mathematics 2026 exercise ")+e[0]+tr(" প্রশ্ন "," question ")+n;
+  const query=tr("অষ্টম শ্রেণি গণিত ২০২৬ ","NCTB class 8 mathematics 2026 ")+(e[0].startsWith("sample-")?tr("নমুনা প্রশ্ন অধ্যায় ","sample questions chapter ")+c:tr("অনুশীলনী ","exercise ")+e[0])+tr(" প্রশ্ন "," question ")+n;
   $("textbook-video").href="https://www.youtube.com/results?search_query="+encodeURIComponent(query);
   const solution=textbookWorkedSolutions[record];
+  $("textbook-answer-key").hidden=e[0].startsWith("sample-");
+  $("textbook-answer-key").href=source+"#page=180";
+  $("textbook-answer-key").textContent=tr("বইয়ের উত্তরমালা (পৃষ্ঠা ১৭৫–১৮৪)","Textbook answer key (printed pp. 175–184)");
   $("textbook-solution").open=false;
   $("textbook-solution").hidden=!solution;
   $("textbook-solution-text").textContent=solution?solution[lang]:"";

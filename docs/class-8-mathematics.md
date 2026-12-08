@@ -8,7 +8,7 @@ Run `node --test tests/mathBuddyPractice.test.mjs` for data and script checks; r
 
 ## Printed textbook exercise navigator (2026)
 
-Source: [the exact linked Bangla NCTB book](https://drive.google.com/file/d/1Gd3eWnUsnTey63B4mjTyLfb5iYLD1J-p/view), 190 scanned PDF pages, SHA-256 `8e299d4afe4dd57fa7dca297bac1e36579eb9e28491ed5d02af72e8f5a3b9249`. Printed page 1 corresponds to full PDF page 6. Exercise headings and main-question start ranges were visually inspected. The manifest indexes all twenty numbered exercise sections and 301 main question numbers (subparts share their main question's tracker). The sample-question sections are accessible in the original book but not counted in this manifest. Every index links to the source chapter, identifies the printed page, supports private per-question self-reported progress, related original lesson blocks, and targeted video searches. Source text and diagrams remain in the linked textbook, not copied. Exact original bilingual solutions currently cover exercise 1 (six main questions) and 2.2 (seven main questions); other questions are explicitly marked as not yet solved in BUJHI. Video search results are not individually verified. Browser PDF viewers may ignore the page fragment; the printed and PDF page references are always displayed.
+Source: [the exact linked Bangla NCTB book](https://drive.google.com/file/d/1Gd3eWnUsnTey63B4mjTyLfb5iYLD1J-p/view), 190 scanned PDF pages, SHA-256 `8e299d4afe4dd57fa7dca297bac1e36579eb9e28491ed5d02af72e8f5a3b9249`. Printed page 1 corresponds to full PDF page 6. Exercise headings and main-question start ranges were visually inspected. The manifest indexes all twenty numbered exercise sections and 301 main question numbers (subparts share their main question's tracker). Separate sample-question sections are now indexed in all eleven chapters (82 main question numbers, separate progress from exercises). Every index links to the source chapter, identifies the printed page, supports private per-question self-reported progress, related original lesson blocks, and targeted video searches. Source text and diagrams remain in the linked textbook, not copied. Exact original bilingual solutions currently cover exercise 1 (six main questions), 2.1 (twenty main questions, including all subparts), and 2.2 (seven main questions); other questions are explicitly marked as not yet solved in BUJHI. Video search results are not individually verified. Browser PDF viewers may ignore the page fragment; the printed and PDF page references are always displayed.
 
 | Exercise | Printed pages | Main questions |
 |---|---|---:|
@@ -32,3 +32,21 @@ Source: [the exact linked Bangla NCTB book](https://drive.google.com/file/d/1Gd3
 | 10.2 | 153–153 | 6 |
 | 10.3 | 157–157 | 9 |
 | 11 | 171–173 | 12 |
+
+## Sample question index
+
+The textbook's printed answer key is on pp. 175–184. The navigator links it as a checking resource, not a substitute for an original worked solution. Sample question solutions have not been authored.
+
+| Chapter | Printed pages | Main questions |
+|---|---|---:|
+| 1 | 10–11 | 8 |
+| 2 | 26–27 | 7 |
+| 3 | 45–46 | 8 |
+| 4 | 73–74 | 8 |
+| 5 | 95–96 | 8 |
+| 6 | 113–114 | 8 |
+| 7 | 123–124 | 8 |
+| 8 | 139–140 | 7 |
+| 9 | 146–147 | 7 |
+| 10 | 157–158 | 6 |
+| 11 | 173–174 | 7 |
