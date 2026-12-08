@@ -415,4 +415,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "oBpTPcKN0Ks"
   },
+  8: {
+    "question": [
+      "বরফ গলা আর লোহায় মরিচা পড়ার মধ্যে কোনটিতে নতুন পদার্থ তৈরি হয়?",
+      "Which makes a new substance, melting ice or rusting iron?"
+    ],
+    "steps": [
+      [
+        [
+          "পরিবর্তনের প্রমাণ",
+          "Evidence of change"
+        ],
+        [
+          "বরফ গলে একই H₂O তরল হয়। মরিচা পড়লে লোহা অক্সিজেন ও পানির উপস্থিতিতে নতুন পদার্থ তৈরি করে। শুধু বুদবুদ দেখলেই বিক্রিয়া নিশ্চিত নয়—ফুটন্ত পানিতেও বুদবুদ হয়।",
+          "Ice melts into liquid H₂O. Iron reacts in the presence of oxygen and water to form rust. Bubbles alone do not prove a reaction because boiling water also bubbles."
+        ]
+      ],
+      [
+        [
+          "সংকেত আর সহগ",
+          "Formula versus coefficient"
+        ],
+        [
+          "H₂O-তে ২ মানে প্রতি অণুতে দুই হাইড্রোজেন। ২H₂O মানে দুটি পানির অণু, মোট ৪ H ও ২ O। সমীকরণ মেলাতে সহগ বদলাও। সংকেত বদলালে পদার্থের পরিচয় বদলে যায়।",
+          "The subscript in H₂O means two hydrogen atoms per molecule. 2H₂O means two water molecules, containing four H and two O atoms altogether. Balance using coefficients. Changing a formula changes the substance."
+        ]
+      ],
+      [
+        [
+          "বিক্রিয়ার ধরন ও শক্তি",
+          "Reaction patterns and energy"
+        ],
+        [
+          "একাধিক বিক্রিয়ক থেকে একটি উৎপাদ হলে সংযোজন। একটি বিক্রিয়ক ভেঙে একাধিক উৎপাদ হলে বিয়োজন। শুষ্ক কোষে রাসায়নিক বিক্রিয়া বর্তনীতে বৈদ্যুতিক শক্তি সরবরাহ করে।",
+          "Combination forms one product from multiple reactants. Decomposition splits one reactant into multiple products. A dry cell uses chemical reactions to supply electrical energy to a circuit."
+        ]
+      ]
+    ],
+    "task": [
+      "ভার্চুয়াল মডেলে H₂ + O₂ → H₂O দিয়ে শুরু করো। প্রথমে O, পরে H গুনে সহগ মেলাও। প্রতি ধাপে দুই পাশের গুনতি লিখে রাখো।",
+      "Start with H₂ + O₂ → H₂O in the virtual model. Balance O and then H, recording both sides after each change."
+    ],
+    "check": [
+      "Mg + O₂ → MgO সমীকরণে সবচেয়ে ছোট পূর্ণসংখ্যার সহগ কী হবে?",
+      "Find the smallest whole-number coefficients for Mg + O₂ → MgO."
+    ],
+    "hint": [
+      "বাঁ পাশে দুটি O আছে। ডান পাশে কয়টি MgO লাগবে?",
+      "The left side has two O atoms. How many MgO units must be on the right?"
+    ],
+    "answer": [
+      "২Mg + O₂ → ২MgO। উভয় পাশে দুটি Mg ও দুটি O। MgO₂ লিখলে অন্য সংকেত হয়ে যেত।",
+      "2Mg + O₂ → 2MgO. Each side contains two Mg and two O atoms. Writing MgO₂ would change the formula."
+    ],
+    "video": "ZUsqo65uQtQ"
+  },
 };
