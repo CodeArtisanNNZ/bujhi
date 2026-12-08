@@ -52,3 +52,7 @@ The textbook's printed answer key is on pp. 175–184. The navigator links it as
 | 11 | 173–174 | 7 |
 
 Exercise 3 solutions were checked against the printed answer key where an answer is supplied (questions 3–21), with separately derived answers for the remaining items.
+
+## Concept discovery labs
+
+The notebook now includes 52 distinct variable-driven visual models mapped to all 56 lesson blocks across 11 chapters. Each opens with a prediction prompt, then reveals a diagram, adjustable input, computed formula, explanation of the underlying reasoning, and common misconception. Playback is opt-in with pause and reduced-motion stepping. Models are supplementary original explanations, not a replacement for all textbook subtopics: for example the Fibonacci model does not teach the separate magic-square task, and the circle perimeter model does not yet provide a sector-rearrangement proof. The existing chapter-level labs, retrieval practice, textbook navigator and stored progress remain intact. A new Node test exercises every model at every integer control value and both views; browser visual testing and teaching validation remain separate.

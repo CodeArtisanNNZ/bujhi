@@ -1,0 +1,73 @@
+"use strict";
+const ConceptMath = (() => {
+const ink="#4f3e36", blue="#6b8fa3", amber="#e5bd7e", green="#80a68c", red="#c5786f", light="#f4e9d4";
+const r=(x,y,w,h,f=amber)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+f+'" stroke="'+ink+'" stroke-width="1"/>';
+const c=(x,y,rad,f=blue)=>'<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+f+'" stroke="'+ink+'" stroke-width="1"/>';
+const l=(x,y,X,Y,clr=ink,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+clr+'" stroke-width="2" '+(dash?'stroke-dasharray="5 4"':'')+'/>';
+const p=(pts,f=amber)=>'<polygon points="'+pts.map(z=>z.join(",")).join(" ")+'" fill="'+f+'" stroke="'+ink+'" stroke-width="1.5"/>';
+const tx=(x,y,s,size=12)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+ink+'">'+s+'</text>';
+const fmt=x=>Number(x.toFixed(3)).toLocaleString("en",{maximumFractionDigits:3});
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const bars=(vals,labels,colors=[],max=Math.max(...vals,1))=>vals.map((v,i)=>{const w=300/vals.length,x=10+i*w,h=100*v/max;return r(x+3,137-h,w-6,h,colors[i]||blue)+tx(x+w/2,151,labels[i],10)+tx(x+w/2,Math.max(12,132-h),fmt(v),10);}).join("");
+const tile=(x,y,w,h,n,m,f)=>Array.from({length:m},(_,j)=>Array.from({length:n},(_,i)=>r(x+i*w,y+j*h,w,h,f)).join("")).join("");
+const gridDots=(n,m,fn)=>Array.from({length:m},(_,j)=>Array.from({length:n},(_,i)=>c(44+22*i,18+16*j,5,fn(i,j))).join("")).join("");
+function render(id,n,stage) {
+ let draw="",formula="",description="";
+ switch(id){
+ case "sequence":{const a=Array.from({length:n},(_,i)=>2+3*i),b=Array.from({length:n},(_,i)=>2**(i+1));draw=bars(stage===1?a:b,Array.from({length:n},(_,i)=>i+1),[],Math.max(...b));formula=stage===1?"2, 5, 8, … → "+a.at(-1):"2, 4, 8, … → "+b.at(-1);break;}
+ case "square":draw=gridDots(n,n,(i,j)=>i===n-1||j===n-1?red:blue);formula=(n-1)+"² + "+(2*n-1)+" = "+n+"² = "+n*n;break;
+ case "sieve":{for(let k=1;k<=49;k++){const i=(k-1)%7,j=Math.floor((k-1)/7);const removed=k===1||[2,3,5,7].some(q=>q<=n&&q<k&&k%q===0);draw+=r(55+i*30,8+j*21,29,20,removed?"#e9d1c8":green)+tx(69+i*30,22+j*21,k,10);if(removed)draw+=l(57+i*30,10+j*21,81+i*30,26+j*21,red);}formula="2, 3, 5, 7 ≤ √49";break;}
+ case "fibonacci":{let v=[1,1];while(v.length<n)v.push(v.at(-1)+v.at(-2));draw=bars(v,v.map((_,i)=>i+1),v.map((_,i)=>i===n-1?red:i>=n-3?green:blue));formula=v.at(-3)+" + "+v.at(-2)+" = "+v.at(-1);break;}
+ case "sticks":{for(let k=0;k<n;k++){const x=25+k*32;draw+=l(x,46,x+32,46,k===n-1?red:ink)+l(x,78,x+32,78,k===n-1?red:ink)+l(x+32,46,x+32,78,k===n-1?red:ink);}draw+=l(25,46,25,78);formula="4 + 3 × "+(n-1)+" = "+(3*n+1);break;}
+ case "stairs":{for(let j=0;j<n;j++)for(let i=0;i<n+1;i++){if(i<=j||stage>1)draw+=c(40+i*20,12+j*16,5,i<=j?blue:amber);}formula=stage===1?"1 + … + "+n+" = "+n*(n+1)/2:n+" × "+(n+1)+" ÷ 2 = "+n*(n+1)/2;break;}
+ case "profit":{const s=n*50;draw=bars([500,s],["CP","SP"],[blue,s>=500?green:red],700);formula="("+s+" − 500) ÷ 500 × 100 = "+fmt((s-500)/5)+"%";break;}
+ case "simple":{const v=Array.from({length:n+1},(_,i)=>1000+100*i);draw=bars(v,v.map((_,i)=>i),[],1800);formula="I = 1000 × 0.10 × "+n+" = "+100*n+"; A = "+(1000+100*n);break;}
+ case "rate":{const annual=10*n;draw=bars([1000,annual,2*annual],["P","I/year","I/2 yr"],[blue,green,amber],1000);formula=(2*annual)+" ÷ 2 ÷ 1000 × 100 = "+n+"%";break;}
+ case "compound":{let a=1000+100*n,b=1000*1.1**n,d=1000*.9**n;draw=bars([1000,a,b,d],["P","Simple","Compound","−10%"],[blue,amber,green,red],Math.max(b,1000));formula="1000(1.1)^"+n+" = "+fmt(b)+"; simple = "+a+"; difference = "+fmt(b-a);break;}
+ case "units":{const w=270/n;for(let i=0;i<n;i++){draw+=r(25+i*w,36,w,34,blue)+tx(25+(i+.5)*w,57,"1 m");for(let j=0;j<10;j++)draw+=l(25+i*w+j*w/10,76,25+i*w+j*w/10,94,green);}draw+=l(25,76,295,76);formula=n+" m = "+n*100+" cm = "+n*1000+" mm";break;}
+ case "custom":{const w=270/n;for(let i=0;i<n;i++){draw+=r(25+i*w,20,w,30,blue)+tx(25+(i+.5)*w,39,"1 yd",10);for(let j=0;j<3;j++)draw+=r(25+i*w+j*w/3,58,w/3,25,green)+tx(25+i*w+(j+.5)*w/3,75,"ft",10);}formula=n+" yd = "+3*n+" ft = "+36*n+" in";break;}
+ case "areaunit":{const s=25;draw=tile(35,18,s,s,n,n,blue);draw+=r(190,20,100,100,light)+tile(190,20,10,10,10,10,amber)+tx(240,136,"1 m²: 10×10 dm²",10);formula=n+"² m² = "+n*n+" m² = "+n*n*10000+" cm²";break;}
+ case "cutout":{draw=tile(45,14,30,30,6,4,blue)+tile(45+(6-n)*30,14,30,30,n,2,red);formula="6×4 − "+n+"×2 = "+(24-2*n)+" m²";break;}
+ case "volume":{for(let k=0;k<n;k++){const y=111-k*12,x=47+k*8;draw+=p([[x,y],[x+80,y],[x+110,y-22],[x+30,y-22]],k===n-1?green:amber);for(let i=1;i<4;i++)draw+=l(x+i*20,y,x+30+i*20,y-22);for(let j=1;j<3;j++)draw+=l(x+j*10,y-j*22/3,x+80+j*10,y-j*22/3);}formula="4 × 3 × "+n+" = "+12*n+" cubes";break;}
+ case "identity":{let a=n*10,b=30,x=40,y=12;draw=r(x,y,a,a,blue)+r(x+a,y,b,a,green)+r(x,y+a,a,b,green)+r(x+a,y+a,b,b,amber);draw+=tx(x+a/2,y+a/2+4,"a²",10)+tx(x+a+b/2,y+a/2+4,"3a",10)+tx(x+a/2,y+a+b/2+4,"3a",10)+tx(x+a+b/2,y+a+b/2+4,"9",10);formula="("+n+"+3)² = "+n*n+" + "+3*n+" + "+3*n+" + 9 = "+(n+3)**2;break;}
+ case "three":{const vals=[n,2,3],names=["a","b","c"];for(let i=0;i<3;i++)for(let j=0;j<3;j++)draw+=r(70+j*57,8+i*44,55,42,i===j?blue:amber)+tx(97+j*57,26+i*44,names[i]+names[j])+tx(97+j*57,40+i*44,vals[i]*vals[j],10);formula="("+n+"+2+3)² = "+n*n+"+4+9+ "+4*n+"+12+"+6*n+" = "+(n+5)**2;break;}
+ case "cube":{const a=n,b=2,vs=[a**3,a*a*b,a*a*b,a*a*b,a*b*b,a*b*b,a*b*b,b**3];draw=bars(vs,["aaa","aab","aba","baa","abb","bab","bba","bbb"],[blue,green,green,green,amber,amber,amber,red]);formula="("+a+"+2)³ = "+a**3+" + "+6*a*a+" + "+12*a+" + 8 = "+(a+2)**3;break;}
+ case "cubesum":{const terms=[n**3,2*n*n,4*n,-2*n*n,-4*n,-8];terms.forEach((v,i)=>{const x=8+i*51;draw+=r(x,38,49,55,i===1||i===3?green:i===2||i===4?amber:blue)+tx(x+24,56,["x³","2x²","4x","−2x²","−4x","−8"][i],10)+tx(x+24,78,v,10);if(stage>1&&i>0&&i<5)draw+=l(x+3,40,x+46,90,red);});formula="("+n+"−2)("+n+"²+2×"+n+"+4) = "+(n**3-8);break;}
+ case "factor":{draw=r(30,12,65,65,blue)+r(95,12,n*12,65,green)+r(30,77,65,24,green)+r(95,77,n*12,24,amber)+tx(62,48,"x²")+tx(95+n*6,48,n+"x")+tx(62,93,"2x")+tx(95+n*6,93,2*n);formula="x² + "+(n+2)+"x + "+2*n+" = (x+2)(x+"+n+")";break;}
+ case "hcf":{const a=2**n*3,b=2**3*5;draw=bars([n,3,Math.min(n,3),Math.max(n,3)],["A: 2","B: 2","min","max"],[blue,blue,green,amber],5);formula="A="+a+", B="+b+"; HCF="+2**Math.min(n,3)+"; LCM="+2**Math.max(n,3)*15;break;}
+ case "domain":{draw=l(30,70,290,70);for(let i=-3;i<=7;i++){const x=30+(i+3)*26;draw+=l(x,65,x,75)+tx(x,90,i,10);}draw+=c(160,70,6,"white")+c(30+(n+3)*26,50,7,n===2?red:green);formula=n===2?"3 / 0 → undefined":"3 / ("+n+"−2) = "+fmt(3/(n-2));break;}
+ case "cancel":draw=r(25,20,130,35,blue)+tx(90,42,"(x−3)(x+3)")+l(25,62,155,62)+r(50,70,80,30,amber)+tx(90,90,"x−3")+tx(214,60,n===3?"undefined":"x+3",17);if(stage>1&&n!==3)draw+=l(27,48,79,21,red)+l(52,98,128,70,red);formula=n===3?"x=3: original denominator = 0":"x="+n+": simplified value = "+(n+3);break;
+ case "fraction":{const w=280/(2*n);for(let i=0;i<2*n;i++){draw+=r(20+i*w,20,w,30,i<2?blue:light)+r(20+i*w,59,w,30,i===0?green:light)+r(20+i*w,100,w,30,i<(stage===1?3:1)?amber:light);}formula="2/"+(2*n)+(stage===1?" + ":" − ")+"1/"+(2*n)+" = "+(stage===1?3:1)+"/"+(2*n);break;}
+ case "reciprocal":draw=r(15,35,80,60,blue)+tx(55,58,"2/x",16)+tx(55,80,"2/"+n)+tx(110,70,stage===1?"÷":"×",20)+r(125,35,88,60,green)+tx(169,58,stage===1?"4/x²":"x²/4",16)+tx(169,80,stage===1?"4/"+n*n:n*n+"/4")+tx(262,70,"= "+fmt(n/2),18);formula="(2/"+n+") × ("+n*n+"/4) = "+fmt(n/2);break;
+ case "pairs":{const y=6-n;draw=bars([n,y,6],["x","y","x+y"],[blue,green,amber],6)+tx(160,15,"x−y = "+(n-y)+"; target 2",12);formula="("+n+", "+y+"): x+y=6; x−y="+(n-y)+(n-y===2?" ✓":" ≠ 2");break;}
+ case "substitution":{const x=(n-1)/2;draw=bars([x,x,1],["x","x","+1"],[blue,blue,amber],Math.max(x,1));formula="2x+1="+n+" → x="+fmt(x)+", y="+fmt(x+1);break;}
+ case "elimination":{const x=n-7,y=14-n;draw=r(25,18,65,32,blue)+r(90,18,65,32,blue)+r(155,18,60,32,green)+tx(57,40,"x")+tx(122,40,"x")+tx(185,40,"y")+tx(250,40,"="+n)+r(90,64,65,32,blue)+r(155,64,60,32,green)+tx(122,86,"x")+tx(185,86,"y")+tx(250,86,"=7");if(stage>1)draw+=l(91,20,153,48,red)+l(91,66,153,94,red)+l(157,20,213,48,red)+l(157,66,213,94,red);formula="x="+n+"−7="+x+"; y=7−"+x+"="+y;break;}
+ case "graph":{const X=x=>30+16*x,Y=y=>146-8*y;draw=l(X(0),Y(0),X(16),Y(0))+l(X(0),Y(0),X(0),Y(17));for(let i=2;i<=16;i+=2)draw+=tx(X(i),159,i,9);draw+=l(X(0),Y(1),X(15),Y(16),blue)+l(X(0),Y(n),X(n),Y(0),red);const x=(n-1)/2,y=x+1;draw+=c(X(x),Y(y),5,green)+l(X(x),Y(y),X(x),Y(0),green,"d");formula="x+1="+n+"−x → ("+fmt(x)+", "+fmt(y)+")";break;}
+ case "receipts":{const A=60+n,B=30+2*n;draw=bars([A,B,2*A-B],["2N+P","N+2P","3N"],[blue,green,amber],Math.max(A,B,90));formula="(2×"+A+"−"+B+")/3 = 30; P = "+n;break;}
+ case "setrule":{for(let i=1;i<=12;i++)draw+=r(30+(i-1)%6*43,24+Math.floor((i-1)/6)*47,40,40,i%2===0&&i<n?green:light)+tx(50+(i-1)%6*43,48+Math.floor((i-1)/6)*47,i);formula="A = {"+Array.from({length:Math.floor((n-1)/2)},(_,i)=>2*(i+1)).join(", ")+"}";break;}
+ case "subsets":{const all=Array.from({length:2**n},(_,i)=>"{"+Array.from({length:n},(_,k)=>i&(1<<k)?String.fromCharCode(97+k):"").filter(Boolean).join(",")+"}");all.forEach((s,i)=>draw+=r(10+i%4*76,5+Math.floor(i/4)*36,73,32,i===0||i===all.length-1?green:light)+tx(46+i%4*76,25+Math.floor(i/4)*36,s,10));formula="2^"+n+" = "+2**n+" subsets";break;}
+ case "venn":{draw=r(20,10,280,125,light)+c(120,72,54,"#8bb4c6aa")+c(195,72,54,"#d8b57999")+tx(88,77,12-n,18)+tx(157,77,n,18)+tx(228,77,10-n,18)+tx(278,125,3+n,14)+tx(85,26,"A")+tx(230,26,"B");formula="A∪B = 12+10−"+n+" = "+(22-n)+"; A∩B = "+n+"; U\\(A∪B)="+(3+n);break;}
+ case "quad":{draw=r(45,12,120,n*16,blue)+tx(105,10,"6")+tx(177,12+n*8,n);formula="A = 6 × "+n+" = "+6*n+(n===6?" (square)":"");break;}
+ case "angles":{const a=n*Math.PI/180,x=65*Math.cos(a),y=65*Math.sin(a),A=[75,110],B=[215,110],C=[215+x,110-y],D=[75+x,110-y];draw=p([A,B,C,D],light)+p([A,B,D],blue)+p([B,C,D],amber)+tx(A[0]+8,A[1]+18,n+"°")+tx(B[0],B[1]+18,180-n+"°");formula=n+" + "+(180-n)+" + "+n+" + "+(180-n)+" = 360°";break;}
+ case "diagonals":{const A=[45,120],B=[195,120],D=[65+n*8,26],C=[215+n*8,26],M=[(A[0]+C[0])/2,73];draw=p([A,B,C,D],light)+l(...A,...C,blue)+l(...B,...D,red)+c(...M,5,green)+tx(M[0]+14,M[1]-9,"M");formula="AM = MC; BM = MD";break;}
+ case "construct":{const A=[72,78],C=[248,78],B=[160,23],D=[160,133],rad=Math.hypot(88,55);draw=l(...A,...C)+tx(160,74,"AC")+tx(63,94,"A")+tx(257,94,"C");if(n>=2)draw+=c(...A,rad,"none");if(n>=3)draw+=c(...C,rad,"none");if(n>=4)draw+=c(...B,4,green)+c(...D,4,green)+tx(160,15,"B")+tx(160,149,"D");if(n>=5)draw+=p([A,B,C,D],"#e5bd7e77");formula=["AC","Arc A","Arc C","B, D","ABCD"][n-1];break;}
+ case "trapezoid":{const a=n*10,b=100,h=50,x=28,y=78,d=(b-a)/2;draw=p([[x,y],[x+b,y],[x+d+a,y-h],[x+d,y-h]],blue);if(stage>1)draw+=p([[x+b,y],[x+b+a,y],[x+b+d+a/2+b/2,y-h],[x+d+a,y-h]],"#e5bd7e77");formula="("+n+"+10)×5÷2 = "+(n+10)*2.5;break;}
+ case "net":{const w=52,h=n*12,d=39,x=94,y=55;draw=r(x,y,w,d,blue)+r(x,y-h,w,h,green)+r(x,y+d,w,h,green)+r(x-h,y,h,d,amber)+r(x+w,y,h,d,amber)+r(x+w+h,y,w,d,blue);formula="2(4×3 + 4×"+n+" + 3×"+n+") = "+2*(12+7*n);break;}
+ case "right":{const a=n*Math.PI/180,rot=([x,y])=>[160+x*Math.cos(a)-y*Math.sin(a),75+x*Math.sin(a)+y*Math.cos(a)];const A=rot([-40,30]),B=rot([40,30]),C=rot([-40,-30]);draw=p([A,B,C],light)+l(...B,...C,red)+p([rot([-40,20]),rot([-30,20]),rot([-30,30]),A],"white")+tx(B[0],B[1]+12,"B",10)+tx(C[0],C[1]-8,"C",10);formula="c² = 8² + 6² = 100; c=10";break;}
+ case "pythagoras":{const a=3,b=n,s=130/(a+b),A=a*s,B=b*s,x=85,y=7,L=A+B;draw=r(x,y,L,L,light)+p([[x,y],[x+A,y],[x,y+B]],blue)+p([[x+A,y],[x+L,y],[x+L,y+A]],green)+p([[x+L,y+A],[x+L,y+L],[x+B,y+L]],blue)+p([[x+B,y+L],[x,y+L],[x,y+B]],green)+p([[x+A,y],[x+L,y+A],[x+B,y+L],[x,y+B]],amber);formula="(3+"+n+")² − 2×3×"+n+" = "+(9+n*n)+" = c²; c≈"+fmt(Math.hypot(3,n));break;}
+ case "converse":{const v=n*n;draw=bars([36,64,100,v],["6²","8²","a²+b²","c²"],[blue,green,amber,v===100?green:red],196);formula="100 "+(v===100?"=":100<v?"<":">")+" "+v+(n===14?" (degenerate)":v===100?" (right)":v>100?" (obtuse)":" (acute)");break;}
+ case "circle":{const R=n*8;draw=c(160,75,R,light)+l(160-R,75,160+R,75,blue)+l(160,75,160,75-R,red)+l(160-Math.sqrt(.75)*R,75+R/2,160+Math.sqrt(.75)*R,75+R/2,green)+c(160,75,3,ink);formula="r="+n+"; d=2r="+2*n;break;}
+ case "chord":{const R=65,d=n*6.5,h=Math.sqrt(R*R-d*d);draw=c(160,75,R,light)+l(160-h,75+d,160+h,75+d,green)+l(160,75,160,75+d,red)+l(160,75,160-h,75+d,blue)+l(160,75,160+h,75+d,blue)+c(160,75+d,3,ink);formula="L = 2√(100−"+n*n+") ≈ "+fmt(2*Math.sqrt(100-n*n));break;}
+ case "unroll":{const R=n*6,w=2*Math.PI*R*.70;draw=c(75,60,R,light)+l(75,60,75+R,60,red)+l(25,132,25+w,132,blue)+c(25+w,132,4,red);formula="C="+2*n+"π ≈ "+fmt(2*Math.PI*n)+"; A="+n*n+"π";break;}
+ case "cylinder":{const h=n*12;draw=r(24,20,155,h,blue)+c(235,40,26,amber)+c(235,107,26,amber)+tx(101,15,"2πr")+tx(190,20+h/2,"h");formula="r=3; curved= "+6*n+"π; closed="+(6*n+18)+"π";break;}
+ case "tally":{const obs=[2,1,3,2,4,2,1,3,4,1,2,4].slice(0,n),freq=[1,2,3,4].map(v=>obs.filter(x=>x===v).length);draw=bars(freq,[1,2,3,4]);formula=freq.join("+")+" = "+sum(freq);break;}
+ case "hist":{const obs=[2,6,9,10,13,16,18,20,24,28,n],freq=[0,10,20].map(v=>obs.filter(x=>x>=v&&x<v+10).length);const m=Math.max(...freq);freq.forEach((v,i)=>draw+=r(40+i*80,135-v*100/m,80,v*100/m,blue)+tx(80+i*80,130-v*100/m,v)+tx(80+i*80,150,["0–9","10–19","20–29"][i],10));formula="n="+n+" → ["+Math.floor(n/10)*10+", "+(Math.floor(n/10)+1)*10+"); total="+sum(freq);break;}
+ case "pie":{const q=2*Math.PI*n/24,X=160+60*Math.sin(q),Y=75-60*Math.cos(q);draw=c(160,75,60,light)+'<path d="M160 75 L160 15 A60 60 0 '+(n>12?1:0)+' 1 '+X+' '+Y+' Z" fill="'+blue+'" stroke="'+ink+'"/>';formula=n+"/24 × 360° = "+15*n+"°";break;}
+ case "mean":{const vals=[8,10,12,14,n],m=sum(vals)/5;draw=bars(stage===1?vals:vals.map(()=>m),[1,2,3,4,5],[],Math.max(...vals,m));const y=137-m*100/Math.max(...vals,m);draw+=l(10,y,310,y,red,"d");formula="("+vals.join("+")+")/5 = "+fmt(m);break;}
+ case "median":case "outlier":{const vals=id==="median"?[2,3,3,8,n]:[2,3,3,4,n],sorted=[...vals].sort((a,b)=>a-b),m=sum(vals)/5;draw=bars(sorted,[1,2,3,4,5],[blue,blue,green,blue,blue]);formula="Median="+sorted[2]+"; mean="+fmt(m)+"; mode="+(id==="outlier"&&n===4?"3, 4":"3");break;}
+ default:throw Error("Unknown model "+id);
+ }
+ return {draw,formula,description};
+}
+return {render};
+})();
