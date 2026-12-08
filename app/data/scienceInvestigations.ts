@@ -250,4 +250,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "DqvNicVFYbA"
   },
+  5: {
+    "question": [
+      "হাত দ্রুত সরে যায়, অথচ চারা ধীরে আলোর দিকে বাঁকে। দুই সংকেতের পথ কি এক?",
+      "A hand withdraws quickly, while a shoot slowly bends towards light. Do they use the same signal pathway?"
+    ],
+    "steps": [
+      [
+        [
+          "চারার দুই পাশ",
+          "Two sides of a shoot"
+        ],
+        [
+          "এক পাশ থেকে আলো এলে চারার কাণ্ডে অক্সিনের অসম বণ্টনে ছায়ার পাশের কোষ বেশি লম্বা হয়। দুই পাশের বৃদ্ধির পার্থক্যে কাণ্ড আলোর দিকে বাঁকে।",
+          "One-sided light changes auxin distribution in a young shoot. Cells on the shaded side elongate more, so unequal growth bends the shoot towards light."
+        ]
+      ],
+      [
+        [
+          "সংকেতের মানচিত্র",
+          "Trace a reflex"
+        ],
+        [
+          "ত্বকের গ্রাহক → সংবেদী নিউরন → সুষুম্নাকাণ্ডের সংযোগকারী নিউরন → চালক নিউরন → পেশি। পেশি সংকুচিত হলে হাত সরে যায়। মস্তিষ্কও তথ্য পায়।",
+          "Skin receptor → sensory neuron → relay neuron in the spinal cord → motor neuron → muscle. Contraction withdraws the hand. Information also reaches the brain."
+        ]
+      ],
+      [
+        [
+          "সমন্বয় ও বর্জ্য অপসারণ",
+          "Coordination and waste removal"
+        ],
+        [
+          "মস্তিষ্ক সংবেদী তথ্য মিলিয়ে সিদ্ধান্ত নেয়, লঘুমস্তিষ্ক চলনের সমন্বয়ে সাহায্য করে। বৃক্ক রক্ত থেকে ইউরিয়াসহ বর্জ্য সরায় এবং পানি ও লবণের ভারসাম্য নিয়ন্ত্রণ করে। মূত্র বৃক্ক থেকে মূত্রবাহী নালি দিয়ে মূত্রথলিতে জমে।",
+          "The brain integrates sensory information, and the cerebellum helps coordinate movement. Kidneys remove wastes such as urea and regulate water and salts. Urine passes through the ureters to the bladder."
+        ]
+      ]
+    ],
+    "task": [
+      "নিউরন ল্যাবে উদ্দীপনা দাও। সংকেত কেন্দ্রীয় স্নায়ুতন্ত্রে ঢোকার পথ ও পেশিতে ফেরার পথ আলাদা তীরে আঁকো। বাস্তবে গরম বস্তু স্পর্শ করার দরকার নেই।",
+      "Trigger the neuron simulation. Draw separate arrows for the incoming signal and the outgoing signal to the muscle. Use the simulation for the heat example."
+    ],
+    "check": [
+      "গ্রাহক কাজ করছে, কিন্তু চালক স্নায়ু থেকে পেশিতে সংকেত পৌঁছায় না। মডেলে কোন ফলটি বদলাবে?",
+      "The receptor works but the motor signal cannot reach the muscle. Which outcome would change?"
+    ],
+    "hint": [
+      "সংকেত গ্রহণ আর পেশির কাজ দুটি আলাদা ধাপ।",
+      "Separate detection from muscle action."
+    ],
+    "answer": [
+      "উদ্দীপনা শনাক্ত হতে পারে, কিন্তু ওই পথে পেশি সংকোচনের নির্দেশ পায় না। তাই প্রত্যাশিত প্রত্যাহার ঘটে না।",
+      "The stimulus can still be detected, but the muscle receives no contraction command along that pathway. The expected withdrawal fails."
+    ],
+    "video": "bzwz920fJf0"
+  },
 };
