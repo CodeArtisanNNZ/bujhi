@@ -60,3 +60,7 @@ The notebook now includes 52 distinct variable-driven visual models mapped to al
 ## Visual chapter art and lesson discovery
 
 Ten original SVG chapter illustrations, using the site's actual red/cream/paper palette and no human faces, replace generic chapter art in chapters 2–11. The Math Buddy notebook also displays a real-life illustrated opener and clickable model thumbnails for each mapped lesson. The thumbnail opens the actual simulation, not a static screenshot. The visual model is immediately visible, without requiring a written prediction. Illustrations are locally hosted and math labels are authored directly (not generated poster text). Chapter 1's custom page is retained. Remaining textbook solution and subtopic gaps are unchanged. Visual and mobile browser QA remain separate from CI tests.
+
+## Discovery-first reading experience
+
+All eleven notebook chapters now begin with a face-free original illustrated mystery and two-choice prediction, with one unfamiliar application and a teach-back prompt. Discover, Practice and Textbook views separate the formerly continuous page. Detailed notes, explanations, mistakes and the secondary lab are expandable, not removed. The existing 52 model types and textbook tracking are preserved. The native Pattern chapter remains unchanged except its embedded notebook. The reflection is optional and not graded. These 11 chapter-level transfer checks do not establish whole-chapter mastery; full textbook solutions and richer concept-specific art remain incomplete.
