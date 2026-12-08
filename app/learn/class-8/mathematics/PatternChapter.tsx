@@ -4,6 +4,7 @@ import Link from "next/link";
 import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,BookOpen,Check,ChevronLeft,ChevronRight,FlaskConical,Lightbulb,MoveRight,Play} from "lucide-react";
 import {FibonacciLab,FreePatternLab,MagicSquareLab,MatchstickBuilder,MatchstickDiagram,NthTermMachine,NumberChallenge,PatternMachine,PrimeSieveLab,RuleChoice,SquareLab,SumLab} from "./PatternLabs";
+import MathBuddy from "./MathBuddy";
 import PatternMission from "./PatternMission";
 import {bn} from "./patternMath";
 import s from "./pattern.module.css";
@@ -78,6 +79,7 @@ export default function PatternChapter({pdfPath}:{pdfPath:string}){
       <Lesson index={7} challenge={<NumberChallenge question="নিয়ম ৭n + ২ হলে দশম পদ কত?" answer={72} hint="n-এর জায়গায় ১০ বসাও: ৭×১০ + ২।" explain="৭২। অবস্থান n=১০ সূত্রে বসিয়েই দশম পদ পেলে।"/>}><NthTermMachine/></Lesson>
       <Lesson index={8} challenge={<NumberChallenge question="১ + ২ + … + ২০ = কত?" answer={210} hint="২০×২১-এর অর্ধেক নাও।" explain="২১০। দুটি সমান সিঁড়িতে ২০×২১ = ৪২০; একটিতে অর্ধেক।"/>}><SumLab/></Lesson>
       <Lesson index={9} challenge={<NumberChallenge question="মেশিনে শুরু ৩, প্রতিবার ×২ দাও। চতুর্থ পদ কত হবে?" answer={24} hint="৩ → ৬ → ১২ → ?। উত্তর বলার আগে নিজের মেশিনে পরীক্ষা করো।" explain="২৪। নিজের বেছে নেওয়া নিয়মটি পরীক্ষা করে ব্যাখ্যাও করতে পারলে।"/>}><FreePatternLab/></Lesson>
+      <MathBuddy chapter={1}/>
       <PatternMission/>
       <footer className={s.chapterFooter}><div><span className={s.micro}>দেখা থেকে বোঝা</span><h2>এবার নিয়মগুলো নিজের ভাষায় বলো।</h2><p>এই দশটি অনুসন্ধান Bujhi-এর নিজস্ব শেখার পথ। মূল অধ্যায় ‘প্যাটার্ন’—NCTB গণিত, অষ্টম শ্রেণি, পৃষ্ঠা ১–১১। বইয়ের অনুশীলনও করে দেখো।</p></div><div><a href={pdfPath} target="_blank" rel="noopener noreferrer"><BookOpen size={18}/> মূল পাঠ্যবই পড়ি</a><Link href="/learn/class-8/mathematics/chapter-2">পরের অধ্যায়: মুনাফা <ArrowRight size={18}/></Link></div></footer>
     </div>
