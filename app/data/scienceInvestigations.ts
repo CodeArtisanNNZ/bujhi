@@ -745,4 +745,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "WnVuL5qlHL8"
   },
+  14: {
+    "question": [
+      "একটি ধানখেতে ব্যাঙ কমলে ঘাসফড়িং আর সাপের ওপর একই প্রভাব পড়বে?",
+      "If frogs decline in a rice field, will grasshoppers and snakes respond in the same way?"
+    ],
+    "steps": [
+      [
+        [
+          "জীব ও জড়কে জোড়া দিই",
+          "Connect living and non-living parts"
+        ],
+        [
+          "পুকুরের শৈবাল, মাছ ও অণুজীব হলো জীব উপাদান। আলো, পানি, তাপমাত্রা ও দ্রবীভূত অক্সিজেন জড় উপাদান। জীবগুলো একে অন্যের সঙ্গে ও পরিবেশের সঙ্গে ক্রিয়া করে বাস্তুতন্ত্র গঠন করে।",
+          "Algae, fish and microbes are living components of a pond. Light, water, temperature and dissolved oxygen are non-living components. Their interactions form an ecosystem."
+        ]
+      ],
+      [
+        [
+          "তীরের অর্থ",
+          "Read the arrows"
+        ],
+        [
+          "ঘাস → ঘাসফড়িং → ব্যাঙ। তীর খাদ্য থেকে খাদকের দিকে শক্তি সঞ্চালন দেখায়। উদ্ভিদ উৎপাদক, প্রাণী খাদক। একাধিক শৃঙ্খল যুক্ত হলে খাদ্যজাল হয়।",
+          "Grass → grasshopper → frog. The arrow tracks energy from food to consumer. Plants are producers and animals are consumers. Interconnected chains form a food web."
+        ]
+      ],
+      [
+        [
+          "পাতা পচলে কী ফেরে?",
+          "What returns when leaves decay?"
+        ],
+        [
+          "ছত্রাক ও ব্যাকটেরিয়া মৃত জৈব পদার্থ ভাঙে। পুষ্টি উপাদান পরিবেশে ফিরে উৎপাদক ব্যবহার করতে পারে। শক্তি এক ধাপ থেকে আরেক ধাপে যায় এবং তাপ হিসেবে ছড়ায়।",
+          "Fungi and bacteria break down dead organic matter. Nutrients return to the environment and can be reused by producers. Energy passes through the web and dissipates as heat."
+        ]
+      ]
+    ],
+    "task": [
+      "খাদ্যশৃঙ্খল মডেলে ব্যাঙ সরানোর আগে ঘাসফড়িং ও সাপের জন্য আলাদা পূর্বানুমান লেখো। ফল দেখে এবার সাপের আরেকটি সম্ভাব্য খাদ্য যুক্ত করে নিজের খাদ্যজাল আঁকো।",
+      "Before removing the frog from the model, predict effects on grasshoppers and snakes separately. Observe, then draw a food web adding one possible alternative prey for the snake."
+    ],
+    "check": [
+      "ব্যাঙ কমলেই কি সব সাপ কমবেই? মডেলের একটি অনুমান বদলে উত্তর দাও।",
+      "Must all snakes decline if frogs decline? Change one model assumption to explain."
+    ],
+    "hint": [
+      "একটি শৃঙ্খলের বাইরে বিকল্প শিকার থাকতে পারে।",
+      "Consider prey missing from a single chain."
+    ],
+    "answer": [
+      "শুধু ব্যাঙ খেলে সাপের খাদ্য কমবে। ইঁদুরের মতো বিকল্প শিকার প্রচুর থাকলে প্রভাব কম হতে পারে। বাস্তব সংখ্যা জানতে আগের ও পরের পর্যবেক্ষণ দরকার।",
+      "A snake relying only on frogs loses food. Abundant alternative prey such as rodents could reduce the effect. Actual population change requires observations over time."
+    ],
+    "video": "ch4YR2EB_Vs"
+  },
 };
