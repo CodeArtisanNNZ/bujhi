@@ -69,7 +69,7 @@
   const e=selected();question.replaceChildren();
   e[1].forEach(([page,a,b])=>{for(let n=a;n<=b;n++)question.add(new Option(tr("প্রশ্ন ","Question ")+num(n),String(n)));});
   $("textbook-review").replaceChildren();
-  e[2].forEach(i=>{const button=document.createElement("button");button.type="button";button.textContent=tr("পাঠ ","Lesson ")+num(i+1);button.addEventListener("click",()=>{const select=$("lesson");select.value=String(i);select.dispatchEvent(new Event("change"));select.focus();});$("textbook-review").append(button);});
+  e[2].forEach(i=>{const button=document.createElement("button");button.type="button";button.textContent=tr("পাঠ ","Lesson ")+num(i+1);button.addEventListener("click",()=>{if(c===1&&p.get("mode")==="review"&&window.parent!==window){const nativeLesson=[2,3,5,7,9][i];const target=window.parent.document.getElementById("pattern-lesson-"+nativeLesson);if(target){target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return;}}const select=$("lesson");select.value=String(i);select.dispatchEvent(new Event("change"));document.querySelector('#discovery-tabs [data-view="explore"]:not([hidden])')?.click();if(!select.closest("[hidden]")){select.scrollIntoView({block:"center"});select.focus({preventScroll:true});}});$("textbook-review").append(button);});
   display();
  }
  exercise.addEventListener("change",pick);

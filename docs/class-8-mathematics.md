@@ -68,3 +68,7 @@ All eleven notebook chapters now begin with a face-free original illustrated mys
 ## Narrative openers
 
 Each of the eleven mathematics chapters has an original short bilingual story, a prediction, a further curiosity question and a bridge to a related existing simulation. Predictions are not blocked or immediately explained; the student can investigate first. The custom Pattern page has a Bangla story before its existing opening puzzles, in addition to its bilingual notebook. The illustrations are the existing locally hosted face-free story artwork. This change covers mathematics, not other subjects.
+
+## Pattern chapter integration
+
+Chapter 1 uses its existing ten native discovery lessons, original opener and Pattern Mission as the single teaching sequence. The embedded notebook runs in review-only mode, showing practice, transfer and textbook tracking but not the duplicate story or simulations. The practice selector remains accessible; textbook lesson links jump to the matching native Pattern sections. An eleven-chapter scrollable numbered navigation rail uses the same source chapter list as the other mathematics routes. Other chapter discovery layouts remain intact.

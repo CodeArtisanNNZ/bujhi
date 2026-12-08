@@ -3,11 +3,11 @@
 import {useEffect, useRef, useState} from "react";
 import {useLanguage} from "../../../components/useLanguage";
 
-export default function MathBuddy({chapter}: {chapter: number}) {
+export default function MathBuddy({chapter,reviewOnly=false}: {chapter: number;reviewOnly?:boolean}) {
   const language = useLanguage();
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(760);
-  const src = `/math-buddy/index.html?chapter=${chapter}&lang=${language === "en" ? "en" : "bn"}`;
+  const src = `/math-buddy/index.html?chapter=${chapter}&lang=${language === "en" ? "en" : "bn"}${reviewOnly ? "&mode=review" : ""}`;
 
   useEffect(() => {
     const element = frame.current;

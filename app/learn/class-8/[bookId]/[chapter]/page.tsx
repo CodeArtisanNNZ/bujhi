@@ -10,6 +10,6 @@ export async function generateMetadata({params}:Props){const {bookId,chapter}=aw
 export default async function ChapterPage({params}:Props){
  const {bookId,chapter}=await params;const book=findStudyBook(bookId);const entry=book?.entries.find(e=>chapter===`chapter-${e.number}`);if(!book||!entry)notFound();
  if(book.id==="ict"){const original=class8IctChapters.find(c=>c.number===entry.number);if(!original)notFound();return <IctChapterReader key={chapter} chapter={original} chapters={class8IctChapters.map(({number,title})=>({number,title}))}/>;}
- if(book.id==="mathematics"&&entry.number===1)return <PatternChapter pdfPath={book.pdfPath}/>;
+ if(book.id==="mathematics"&&entry.number===1)return <PatternChapter pdfPath={book.pdfPath} chapters={book.entries.map(({number,title})=>({number,title}))}/>;
  return <StudyBookReader key={book.id+chapter} book={book} bookOptions={studyBookOptions} initialChapter={entry.number}/>;
 }
