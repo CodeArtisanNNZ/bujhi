@@ -360,4 +360,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "LfGCAe038jY"
   },
+  7: {
+    "question": [
+      "চাঁদে গেলে একই ব্যাগের কোন মাপ বদলাবে?",
+      "Which measurement of the same schoolbag changes on the Moon?"
+    ],
+    "steps": [
+      [
+        [
+          "আকর্ষণের দুটি কারণ",
+          "Two factors in attraction"
+        ],
+        [
+          "ভরযুক্ত যেকোনো দুটি বস্তু একে অন্যকে আকর্ষণ করে। ভর বাড়লে আকর্ষণ বাড়ে। কেন্দ্রের দূরত্ব দ্বিগুণ হলে একই দুটি গোলাকার বস্তুর আকর্ষণ আগের এক-চতুর্থাংশ হয়।",
+          "Any two masses attract. Increasing either mass increases the force. For the same two spherical bodies, doubling the centre-to-centre distance reduces attraction to one quarter."
+        ]
+      ],
+      [
+        [
+          "কিলোগ্রাম থেকে নিউটন",
+          "From kilograms to newtons"
+        ],
+        [
+          "ভর কিলোগ্রামে, ওজন বল বলে নিউটনে মাপা হয়। W = mg। পৃথিবীতে ৫ কেজির ব্যাগের ওজন প্রায় ৫ × ৯.৮ = ৪৯ N। চাঁদে একই ব্যাগের জন্য g ছোট।",
+          "Mass is measured in kilograms and weight in newtons. W = mg. A 5 kg bag weighs about 5 × 9.8 = 49 N on Earth. On the Moon the same bag experiences a smaller g."
+        ]
+      ],
+      [
+        [
+          "পড়ন্ত কাগজ",
+          "Falling paper"
+        ],
+        [
+          "একই কাগজ মেলে ও মুড়ে ফেললে ভর একই থাকে কিন্তু বাতাসের বাধা বদলায়। বায়ুর বাধা বাদ দিলে একই জায়গায় মুক্তপতনের ত্বরণ একই।",
+          "A flat sheet and the same sheet crumpled have equal mass but encounter different air resistance. Without drag, freely falling objects at the same place have the same acceleration."
+        ]
+      ]
+    ],
+    "task": [
+      "মডেলে ১০ কেজি ধরে পৃথিবী ও চাঁদে ওজন লেখো। এরপর পৃথিবীতেই ভর দ্বিগুণ করো। কোন পরীক্ষায় g বদলেছে আর কোনটিতে m বদলেছে?",
+      "Hold mass at 10 kg and compare the Earth and Moon readings. Then double mass on Earth. Identify which comparison changed g and which changed m."
+    ],
+    "check": [
+      "চাঁদে একটি বস্তুর ওজন ১৬.২ N। সেখানে g = ১.৬২ N/kg। পৃথিবীতে বস্তুটির ভর ও ওজন কত?",
+      "An object weighs 16.2 N on the Moon, where g = 1.62 N/kg. Find its mass and its weight on Earth."
+    ],
+    "hint": [
+      "আগে m = W/g ব্যবহার করো।",
+      "First use m = W/g."
+    ],
+    "answer": [
+      "ভর ১৬.২ ÷ ১.৬২ = ১০ kg। পৃথিবীতেও ভর ১০ kg, ওজন প্রায় ১০ × ৯.৮ = ৯৮ N।",
+      "Mass is 16.2 ÷ 1.62 = 10 kg. On Earth it is still 10 kg and weighs about 10 × 9.8 = 98 N."
+    ],
+    "video": "oBpTPcKN0Ks"
+  },
 };
