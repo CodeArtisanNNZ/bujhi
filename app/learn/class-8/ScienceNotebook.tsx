@@ -5,8 +5,8 @@ import Link from "next/link";
 import {investigations} from "../../data/scienceInvestigations";
 import styles from "./science-labs.module.css";
 
-export default function ScienceNotebook({chapter, english, pdf, page, children}: {
-  chapter: number; english: boolean; pdf: string; page: number; children: ReactNode;
+export default function ScienceNotebook({chapter, english, page, children}: {
+  chapter: number; english: boolean; page: number; children: ReactNode;
 }) {
   const [openLab, setOpenLab] = useState(false);
   const lesson = investigations[chapter];
@@ -27,10 +27,11 @@ export default function ScienceNotebook({chapter, english, pdf, page, children}:
     {chapter >= 2 && chapter <= 5
       ? <><button type="button" className={styles.labToggle} aria-expanded={openLab} onClick={()=>setOpenLab(!openLab)}>{openLab ? ui("ল্যাব বন্ধ করি","Close lab") : ui("ল্যাব খুলে পরীক্ষা করি","Open the lab")}</button>{openLab && children}</>
       : <Link className={styles.openChapter} href={lab}>{ui("অধ্যায়ের মডেল খুলি","Open the chapter model")} ↗</Link>}
+    {chapter === 3 && <p><Link className={styles.openChapter} href="/science/class-8/chapter-3?topic=osmosis">{ui("অভিস্রবণের মডেল খুলি","Explore the osmosis model")} ↗</Link></p>}
     <h4>{ui("নিজে সমাধান করি","Try it independently")}</h4><p>{lesson.check[index]}</p>
     <details className={styles.notebookStep}><summary>{ui("একটু ইঙ্গিত দাও","Give me a hint")}</summary><p>{lesson.hint[index]}</p></details>
     <details className={styles.notebookStep}><summary>{ui("যুক্তি মিলিয়ে দেখি","Check my reasoning")}</summary><p>{lesson.answer[index]}</p></details>
-    <div className={styles.notebookLinks}><a href={pdf+"#page="+page}>{ui("বইয়ে এই অধ্যায়","Textbook chapter")} ↗</a>
+    <div className={styles.notebookLinks}><a href={"/nctb/2026/class-8/science.pdf#page="+page}>{ui("বইয়ে এই অধ্যায়","Textbook chapter")} ↗</a>
       <a href={"https://www.youtube.com/watch?v="+lesson.video} target="_blank" rel="noreferrer">{ui("বাংলা ভিডিও পাঠ","Video lesson in Bangla")} ↗</a></div>
   </section>;
 }
