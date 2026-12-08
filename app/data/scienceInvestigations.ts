@@ -470,4 +470,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "ZUsqo65uQtQ"
   },
+  9: {
+    "question": [
+      "একটি বাতি খুললেও অন্যটি কখন জ্বলতে থাকবে?",
+      "When will a second bulb stay lit after the first is removed?"
+    ],
+    "steps": [
+      [
+        [
+          "বন্ধ পথ চেনো",
+          "Trace a closed path"
+        ],
+        [
+          "কোষের এক প্রান্ত থেকে তার ও বাতি হয়ে অন্য প্রান্ত পর্যন্ত অবিচ্ছিন্ন পথ চাই। সুইচ খুললে পথে ফাঁক হয়। বিভব পার্থক্য থাকলেও সেই শাখায় স্থায়ী ধারা চলে না।",
+          "Trace a continuous path from one cell terminal through the wire and bulb to the other terminal. An open switch breaks the path. A voltage can remain even when no steady current flows through that branch."
+        ]
+      ],
+      [
+        [
+          "ওহমের সূত্র",
+          "Use Ohm’s law"
+        ],
+        [
+          "স্থির তাপমাত্রার ওহমীয় রোধের জন্য I = V/R। ৬ V ও ৩ Ω হলে ২ A। ভোল্টেজ একই রেখে রোধ দ্বিগুণ করলে ধারা অর্ধেক হয়।",
+          "For an ohmic resistor at constant temperature, I = V/R. At 6 V across 3 Ω, current is 2 A. Double resistance at the same voltage and the current halves."
+        ]
+      ],
+      [
+        [
+          "শাখা ও মিটার",
+          "Branches and meters"
+        ],
+        [
+          "শ্রেণি বর্তনীতে একই ধারা সব উপাদানে যায়। সমান্তরালে আলাদা পথ থাকে, প্রতিটি শাখার দুই প্রান্তে একই বিভব পার্থক্য। অ্যামিটার শাখার সঙ্গে শ্রেণিতে ও ভোল্টমিটার উপাদানের দুই প্রান্তে বসে।",
+          "Series components carry the same current. Parallel branches provide separate paths across the same voltage. An ammeter goes in series with its branch and a voltmeter across the component."
+        ]
+      ]
+    ],
+    "task": [
+      "মডেলে সুইচ বন্ধ করে ৬ V, ৩ Ω বসাও। আগে অনুমান করে রোধ ৬ Ω করো। তারপর সুইচ খোলো। তিনটি পাঠ দেখে কোন পরিবর্তনটি পথ ভেঙেছে বলো।",
+      "Close the model switch and set 6 V and 3 Ω. Predict the result of changing resistance to 6 Ω. Then open the switch. Record the three readings and identify which change broke the path."
+    ],
+    "check": [
+      "দুটি বাতি আলাদা সমান্তরাল শাখায় আছে। শুধু প্রথম শাখার সুইচ খুললে দ্বিতীয়টি জ্বলে কেন?",
+      "Two bulbs occupy separate parallel branches. Why does the second stay lit when only the first branch opens?"
+    ],
+    "hint": [
+      "দ্বিতীয় বাতি দিয়ে ব্যাটারিতে ফেরার পথ আঁকো।",
+      "Trace a return path through the second bulb."
+    ],
+    "answer": [
+      "দ্বিতীয় শাখার দুই প্রান্ত তখনও ব্যাটারিতে যুক্ত। তার পথ সম্পূর্ণ, তাই ধারা চলতে পারে।",
+      "Both ends of the second branch remain connected across the battery. Its complete path still carries current."
+    ],
+    "video": "XMZ8ZEUaNSo"
+  },
 };
