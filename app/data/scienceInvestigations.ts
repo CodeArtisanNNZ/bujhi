@@ -635,4 +635,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "G94oYFz5d2g"
   },
+  12: {
+    "question": [
+      "চাঁদ আর আবহাওয়া উপগ্রহ—দুটিকেই উপগ্রহ বলা হয় কেন?",
+      "Why are both the Moon and a weather satellite called satellites?"
+    ],
+    "steps": [
+      [
+        [
+          "মহাকাশে আমাদের ঠিকানা",
+          "Our address in space"
+        ],
+        [
+          "পৃথিবী সূর্যের একটি গ্রহ। সূর্য একটি নক্ষত্র, তার গ্রহগুলোসহ সৌরজগৎ গঠন করে। সৌরজগৎ আকাশগঙ্গা ছায়াপথের অংশ। মহাবিশ্বে এমন অসংখ্য ছায়াপথ আছে।",
+          "Earth is a planet of the Sun. The Sun is a star and, with its planets and other bodies, makes up the Solar System. Our system lies within the Milky Way, one of many galaxies in the Universe."
+        ]
+      ],
+      [
+        [
+          "কক্ষপথে পড়তে থাকা",
+          "Falling around a planet"
+        ],
+        [
+          "মহাকর্ষ উপগ্রহের গতির দিক ক্রমাগত পৃথিবীর দিকে ঘোরায়। পাশ বরাবর যথেষ্ট বেগ থাকায় উপগ্রহ পড়তে পড়তেও পৃথিবীর পৃষ্ঠ এড়িয়ে যায়।",
+          "Gravity continuously turns a satellite’s motion towards Earth. Sufficient sideways speed lets it fall around Earth while missing the surface."
+        ]
+      ],
+      [
+        [
+          "উৎপত্তি ও ব্যবহার",
+          "Origin and use"
+        ],
+        [
+          "চাঁদ প্রাকৃতিক। মানুষ কৃত্রিম উপগ্রহ কক্ষপথে পাঠায়। আবহাওয়া উপগ্রহ মেঘের বিন্যাস পর্যবেক্ষণ করে, যোগাযোগ উপগ্রহ সংকেত পুনঃপ্রেরণ করে।",
+          "The Moon is natural. Humans place artificial satellites in orbit. Weather satellites observe cloud systems, while communications satellites relay signals."
+        ]
+      ]
+    ],
+    "task": [
+      "মডেলের নাম লুকিয়ে সূর্য থেকে ভেতরের চার গ্রহের ক্রম বলো। নাম খুলে মেলাও। কাগজে পৃথিবীকে ঘিরে চাঁদের আলাদা কক্ষপথ আঁকো।",
+      "Hide the model labels and name the four inner planets in order. Reveal to check. On paper add a separate orbit around Earth for the Moon."
+    ],
+    "check": [
+      "বঙ্গোপসাগরে ঘূর্ণিঝড়ের মেঘ কোন দিকে যাচ্ছে জানতে একটি ছবি যথেষ্ট? কোন উপগ্রহের কোন তথ্য নেবে?",
+      "Is one image enough to track cyclone clouds over the Bay of Bengal? Which satellite data would you use?"
+    ],
+    "hint": [
+      "অবস্থান আর অবস্থান পরিবর্তন আলাদা।",
+      "Distinguish position from change in position."
+    ],
+    "answer": [
+      "আবহাওয়া উপগ্রহের ভিন্ন সময়ের একাধিক ছবি মেলালে মেঘের সরে যাওয়ার দিক বোঝা যায়। একটিমাত্র ছবিতে কেবল সেই সময়ের অবস্থান মেলে।",
+      "Compare time-stamped weather-satellite images to follow cloud displacement. One image gives their position at a single time."
+    ],
+    "video": "53ohiQ7ieNc"
+  },
 };
