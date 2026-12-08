@@ -174,3 +174,9 @@
  .instructions li{font-size:12px}
  .frameWrap{height:680px}
 }
+
+.notebookStep { border-bottom:1px solid var(--line); padding:.65rem 0; }
+.notebookStep summary { color:var(--ink); font-weight:650; cursor:pointer; }
+.notebookStep p,.labBlock>p { line-height:1.7; }
+.labToggle { padding:.7rem 1rem; background:var(--red); color:white; border:0; border-radius:8px; cursor:pointer; }
+.notebookLinks { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1rem; color:var(--red); }
