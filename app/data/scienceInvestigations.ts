@@ -525,4 +525,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "XMZ8ZEUaNSo"
   },
+  10: {
+    "question": [
+      "লাল লিটমাস লালই থাকল। এতেই কি দ্রবণকে অম্ল বলা যায়?",
+      "Red litmus stays red. Is that enough to identify an acid?"
+    ],
+    "steps": [
+      [
+        [
+          "দুটি কাগজের সাক্ষ্য",
+          "Evidence from two strips"
+        ],
+        [
+          "অম্ল নীল লিটমাস লাল করে। ক্ষারীয় দ্রবণ লাল লিটমাস নীল করে। নিরপেক্ষ দ্রবণে কোনোটিরই রং বদলায় না। তাই প্রথম পরীক্ষায় পরিবর্তন না হলে অন্য রঙের কাগজ নাও।",
+          "Acids turn blue litmus red. Basic solutions turn red litmus blue. Neither changes in a neutral solution. If the first strip stays unchanged, test the other colour."
+        ]
+      ],
+      [
+        [
+          "ক্ষারক আর ক্ষার",
+          "Base and alkali"
+        ],
+        [
+          "ক্ষারক অম্লের সঙ্গে বিক্রিয়া করে। পানিতে দ্রবণীয় ক্ষারককে ক্ষার বলা হয়। সোডিয়াম হাইড্রক্সাইড ক্ষার, কিন্তু পানিতে অদ্রবণীয় কপার অক্সাইডও ক্ষারক।",
+          "A base reacts with an acid. A water-soluble base is an alkali. Sodium hydroxide is an alkali. Insoluble copper oxide is also a base."
+        ]
+      ],
+      [
+        [
+          "প্রশমনে কী তৈরি হয়?",
+          "What does neutralisation produce?"
+        ],
+        [
+          "HCl + NaOH → NaCl + H₂O। এখানে লবণ ও পানি উৎপন্ন হয়। যে পরিমাণে মেশানো হয়েছে তার ওপর নির্ভর করে শেষে অম্ল বা ক্ষার অতিরিক্ত থাকতে পারে।",
+          "HCl + NaOH → NaCl + H₂O. Salt and water form. Depending on the amounts mixed, excess acid or alkali may remain."
+        ]
+      ]
+    ],
+    "task": [
+      "রহস্য নমুনার মডেলে A ও B-তে দুই রঙের লিটমাস পরীক্ষা করো। শুরুর রং, শেষ রং, সিদ্ধান্ত—তিনটি কলাম লেখো। দ্রবণ চেনার জন্য শুধু মডেলের তথ্য ব্যবহার করো।",
+      "Apply both colours of litmus to mystery samples A and B. Record initial colour, final colour and inference. Identify each sample using the model evidence."
+    ],
+    "check": [
+      "নমুনা X-এ নীল কাগজ নীলই থাকে, লাল কাগজ নীল হয়। সিদ্ধান্ত কী? শুধু প্রথম ফল জানলে কী বলতে পারতে?",
+      "In X, blue stays blue and red turns blue. What follows? What could you infer from the first result alone?"
+    ],
+    "hint": [
+      "নিরপেক্ষ দ্রবণে নীল কাগজের কথা ভাবো।",
+      "Consider blue litmus in a neutral solution."
+    ],
+    "answer": [
+      "দুটি ফল একসঙ্গে ক্ষারীয় দ্রবণ চেনায়। প্রথম ফল একা ক্ষারীয় ও নিরপেক্ষের মধ্যে পার্থক্য করতে পারে না।",
+      "Together the observations identify a basic solution. The first observation alone is compatible with both basic and neutral solutions."
+    ],
+    "video": "yMnr1PAQWCk"
+  },
 };
