@@ -1,0 +1,6 @@
+"use client";
+import Link from "next/link";
+import {useEffect,useRef} from "react";
+import s from "./pattern.module.css";
+const translations=["Patterns","Profit and growth","Measurement","Algebraic identities and applications","Algebraic fractions","Simultaneous linear equations","Sets","Quadrilaterals","Pythagoras’ theorem","Circles","Data and statistics"];
+export default function MathChapterRail({chapters,current,english=false}:{chapters:{number:number;title:string}[];current:number;english?:boolean}){const track=useRef<HTMLDivElement>(null);useEffect(()=>{const node=track.current?.querySelector<HTMLElement>('[aria-current="page"]');if(node&&track.current){track.current.scrollLeft=Math.max(0,node.offsetLeft-(track.current.clientWidth-node.offsetWidth)/2);}},[current]);return <nav className={s.chapterRail} aria-label={english?"Choose mathematics chapter":"গণিতের অধ্যায় নির্বাচন"}><span className={s.micro}>{english?"Mathematics · All chapters":"গণিত · সব অধ্যায়"}</span><div className={s.chapterRailTrack} ref={track}>{chapters.map(c=><Link key={c.number} href={`/learn/class-8/mathematics/chapter-${c.number}`} aria-current={c.number===current?"page":undefined}><span>{c.number.toLocaleString(english?"en":"bn-BD",{useGrouping:false})}</span><b>{english?translations[c.number-1]:c.title}</b></Link>)}</div></nav>;}

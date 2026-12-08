@@ -3,11 +3,11 @@
 import {useEffect, useRef, useState} from "react";
 import {useLanguage} from "../../../components/useLanguage";
 
-export default function MathBuddy({chapter,reviewOnly=false}: {chapter: number;reviewOnly?:boolean}) {
+export default function MathBuddy({chapter,reviewOnly=false,chapterLayout=false}: {chapter: number;reviewOnly?:boolean;chapterLayout?:boolean}) {
   const language = useLanguage();
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(760);
-  const src = `/math-buddy/index.html?chapter=${chapter}&lang=${language === "en" ? "en" : "bn"}${reviewOnly ? "&mode=review" : ""}`;
+  const src = `/math-buddy/index.html?chapter=${chapter}&lang=${language === "en" ? "en" : "bn"}${reviewOnly ? "&mode=review" : chapterLayout ? "&mode=chapter" : ""}`;
 
   useEffect(() => {
     const element = frame.current;
@@ -31,5 +31,5 @@ export default function MathBuddy({chapter,reviewOnly=false}: {chapter: number;r
   }, [src]);
 
   return <iframe ref={frame} src={src} title={language === "en" ? "Math with Bujhi" : "বুঝির সঙ্গে গণিত"}
-    style={{width: "100%", height, border: "1px solid #ddcdb5", borderRadius: 12, display: "block"}} />;
+    style={{width: "100%", height, border: chapterLayout ? "0" : "1px solid #ddcdb5", borderRadius: chapterLayout ? 0 : 12, display: "block"}} />;
 }

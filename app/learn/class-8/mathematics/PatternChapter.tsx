@@ -5,6 +5,7 @@ import {useEffect,useRef,useState,type ReactNode} from "react";
 import {ArrowLeft,ArrowRight,BookOpen,Check,ChevronLeft,ChevronRight,FlaskConical,Lightbulb,MoveRight,Play} from "lucide-react";
 import {FibonacciLab,FreePatternLab,MagicSquareLab,MatchstickBuilder,MatchstickDiagram,NthTermMachine,NumberChallenge,PatternMachine,PrimeSieveLab,RuleChoice,SquareLab,SumLab} from "./PatternLabs";
 import MathBuddy from "./MathBuddy";
+import MathChapterRail from "./MathChapterRail";
 import PatternMission from "./PatternMission";
 import {bn} from "./patternMath";
 import s from "./pattern.module.css";
@@ -68,7 +69,7 @@ export default function PatternChapter({pdfPath,chapters}:{pdfPath:string;chapte
   function jump(index:number){setActive(index);document.getElementById(`pattern-lesson-${index+1}`)?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
   return <main className={s.page} ref={root}>
     <div className={s.container}><nav className={s.breadcrumb} aria-label="পাঠের অবস্থান"><Link href="/learn/class-8/mathematics"><ArrowLeft size={16}/> গণিত বইয়ে ফিরি</Link><span>অষ্টম শ্রেণি / অধ্যায় ১</span></nav>
-      <nav className={s.chapterRail} aria-label="গণিতের অধ্যায় নির্বাচন"><span className={s.micro}>গণিত · সব অধ্যায়</span><div className={s.chapterRailTrack}>{chapters.map(c=><Link key={c.number} href={`/learn/class-8/mathematics/chapter-${c.number}`} aria-current={c.number===1?"page":undefined}><span>{bn(c.number)}</span><b>{c.title}</b></Link>)}</div></nav>
+      <MathChapterRail chapters={chapters} current={1}/>
       <header className={s.hero}><div><p className={s.kicker}><FlaskConical size={16}/> BUJHI DISCOVERY LAB · গণিত</p><h1>প্যাটার্ন<span>দেখো। বদলাও।<br/>নিয়মটা নিজেই বানাও।</span></h1><p className={s.heroDescription}>কাঠি, বিন্দু আর সংখ্যার ভেতর লুকিয়ে আছে নিয়ম। দশটি ছোট আবিষ্কারে চলো সেই নিয়ম খুঁজে বের করি।</p><a className={s.heroCta} href="#pattern-story-title">প্রথম রহস্যটি দেখি <ArrowRight size={18}/></a></div><div className={s.heroArt} aria-hidden="true"><span className={s.artLabel}>A RULE IS HIDING HERE</span><div className={s.heroDots}>{[1,4,9].map((n,i)=><div key={n}><div style={{gridTemplateColumns:`repeat(${i+1},1fr)`}}>{Array.from({length:n},(_,j)=><i key={j}/>)}</div><b>{bn(n)}</b></div>)}</div><span className={s.artArrow}>১² <MoveRight/> ২² <MoveRight/> ৩²</span><div className={s.artRule}>পরের ধাপটি তুমি তৈরি করবে। <span>?</span></div></div></header>
       <ol className={s.learningFlow} aria-label="শেখার পথ">{["দেখি","আন্দাজ করি","animation দেখি","নিজে change করি","rule খুঁজি","formula বানাই","ছোট challenge করি"].map((text,i)=><li key={text}><span>{String(i+1).padStart(2,"0")}</span>{text}{i<6&&<ChevronRight size={13}/>}</li>)}</ol>
       <PatternStory/>

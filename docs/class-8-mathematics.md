@@ -72,3 +72,7 @@ Each of the eleven mathematics chapters has an original short bilingual story, a
 ## Pattern chapter integration
 
 Chapter 1 uses its existing ten native discovery lessons, original opener and Pattern Mission as the single teaching sequence. The embedded notebook runs in review-only mode, showing practice, transfer and textbook tracking but not the duplicate story or simulations. The practice selector remains accessible; textbook lesson links jump to the matching native Pattern sections. An eleven-chapter scrollable numbered navigation rail uses the same source chapter list as the other mathematics routes. Other chapter discovery layouts remain intact.
+
+## Unified mathematics chapter layout
+
+All eleven mathematics chapter routes use the Pattern design family, sharing the same top numbered chapter rail, full-width hero, learning-flow strip and cream/red palette. Chapters 2–11 use a dedicated discovery page instead of StudyBookReader. The chapter notebook displays one illustrated story, a visual lesson gallery, numbered independent concept sections with sliders/playback, reasoning and a mini-challenge for each lesson; transfer and textbook/practice follow the discovery stream. Original practice tracking remains in the review area; inline mini-challenges provide feedback without independently marking textbook mastery. Chapter 1 retains its custom native lessons and mission. Some topics reuse the same model engine; subject-specific depth and browser visual QA remain separate work.
