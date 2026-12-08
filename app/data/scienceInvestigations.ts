@@ -580,4 +580,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "yMnr1PAQWCk"
   },
+  11: {
+    "question": [
+      "পানিতে পেন্সিল বাঁকা দেখায়। বাঁকে পেন্সিল, না আলোর পথ?",
+      "A pencil looks bent in water. What actually bends?"
+    ],
+    "steps": [
+      [
+        [
+          "অভিলম্ব থেকে কোণ",
+          "Measure from the normal"
+        ],
+        [
+          "দুই মাধ্যমের সীমায় লম্ব রেখাটি অভিলম্ব। আলো তির্যকভাবে বায়ু থেকে কাচে গেলে গতি কমে ও রশ্মি অভিলম্বের দিকে বাঁকে। লম্বভাবে গেলে গতি বদলায়, দিক বদলায় না।",
+          "The normal is perpendicular to the boundary. Light entering glass obliquely from air slows and bends towards the normal. At normal incidence its speed changes but its direction stays the same."
+        ]
+      ],
+      [
+        [
+          "সংকট কোণে কী দেখবে?",
+          "What marks the critical angle?"
+        ],
+        [
+          "কাচ থেকে বায়ুতে রশ্মি অভিলম্ব থেকে দূরে বাঁকে। সংকট কোণে প্রতিসরণ কোণ ৯০°। তার চেয়ে বড় আপতন কোণে পূর্ণ অভ্যন্তরীণ প্রতিফলন হয়। আলোকতন্তুতে এই নীতি আলোকে পথ দেখায়।",
+          "From glass to air, light bends away from the normal. At the critical angle the refracted angle reaches 90°. Larger incidence angles give total internal reflection. Optical fibres use this principle to guide light."
+        ]
+      ],
+      [
+        [
+          "চোখে কীভাবে ছবি হয়?",
+          "How does the eye form an image?"
+        ],
+        [
+          "কর্নিয়া ও লেন্স আলোকে রেটিনায় ফোকাস করে। আইরিস পিউপিলের আকার বদলে আলোর পরিমাণ নিয়ন্ত্রণ করে। ক্যামেরায় সেন্সর রেটিনার মতো ছবি গ্রহণ করে।",
+          "The cornea and lens focus light on the retina. The iris changes pupil size to regulate incoming light. A camera sensor receives the image, like the retina."
+        ]
+      ]
+    ],
+    "task": [
+      "মডেলে কাচসদৃশ মাধ্যম থেকে বাতাসে আপতন কোণ ২০°, ৪০°, ৫০° করো। প্রতিবার কোন পাশে রশ্মি দেখা যাচ্ছে আঁকো। কোণগুলো পৃষ্ঠ থেকে নয়, অভিলম্ব থেকে মাপো।",
+      "In the glass-like-medium-to-air model, set incidence to 20°, 40° and 50°. Sketch which side contains the outgoing ray each time. Measure angles from the normal."
+    ],
+    "check": [
+      "একই কাচ-বায়ু সীমায় বাতাস থেকে কাচে গেলে কি বড় কোণেই পূর্ণ অভ্যন্তরীণ প্রতিফলন হবে?",
+      "At the same boundary, could a large incidence angle cause total internal reflection going from air into glass?"
+    ],
+    "hint": [
+      "কোণের পাশাপাশি আলোর যাত্রার দিক দেখো।",
+      "Check the direction of travel as well as the angle."
+    ],
+    "answer": [
+      "না। আলোকে বেশি প্রতিসরাঙ্কের মাধ্যম থেকে কম প্রতিসরাঙ্কের মাধ্যমে যেতে হবে এবং আপতন কোণ সংকট কোণের চেয়ে বড় হতে হবে।",
+      "No. Light must travel from higher to lower refractive index and the incidence angle must exceed the critical angle."
+    ],
+    "video": "G94oYFz5d2g"
+  },
 };
