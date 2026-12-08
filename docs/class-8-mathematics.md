@@ -5,3 +5,30 @@ The existing chapter routes and Math Buddy notebook remain intact, including the
 Coverage: 11 chapters; lesson counts 5, 4, 5, 6, 5, 5, 5, 6, 4, 5, 6 (56 total). This is a supplementary lesson and practice layer, not an exercise-by-exercise replacement for the NCTB book. Exact exercise mapping, more concept-specific simulations, classroom testing, review of Bangla printing and source edition, and video playback/captions remain unverified. No learner data is sent to a server by the practice module.
 
 Run `node --test tests/mathBuddyPractice.test.mjs` for data and script checks; run `npm run build` for the full application.
+
+## Printed textbook exercise navigator (2026)
+
+Source: [the exact linked Bangla NCTB book](https://drive.google.com/file/d/1Gd3eWnUsnTey63B4mjTyLfb5iYLD1J-p/view), 190 scanned PDF pages, SHA-256 `8e299d4afe4dd57fa7dca297bac1e36579eb9e28491ed5d02af72e8f5a3b9249`. Printed page 1 corresponds to full PDF page 6. Exercise headings and main-question start ranges were visually inspected. The manifest indexes all twenty numbered exercise sections and 301 main question numbers (subparts share their main question's tracker). The sample-question sections are accessible in the original book but not counted in this manifest. Every index links to the source chapter, identifies the printed page, supports private per-question self-reported progress, related original lesson blocks, and targeted video searches. Source text and diagrams remain in the linked textbook, not copied. Exact original bilingual solutions currently cover exercise 1 (six main questions) and 2.2 (seven main questions); other questions are explicitly marked as not yet solved in BUJHI. Video search results are not individually verified. Browser PDF viewers may ignore the page fragment; the printed and PDF page references are always displayed.
+
+| Exercise | Printed pages | Main questions |
+|---|---|---:|
+| 1 | 9–10 | 6 |
+| 2.1 | 18–20 | 20 |
+| 2.2 | 26–26 | 7 |
+| 3 | 43–45 | 22 |
+| 4.1 | 53–55 | 14 |
+| 4.2 | 61–62 | 15 |
+| 4.3 | 68–68 | 44 |
+| 4.4 | 71–73 | 20 |
+| 5.1 | 85–86 | 5 |
+| 5.2 | 92–95 | 11 |
+| 6.1 | 105–105 | 26 |
+| 6.2 | 112–113 | 16 |
+| 7 | 122–123 | 12 |
+| 8.1 | 132–133 | 19 |
+| 8.2 | 138–139 | 15 |
+| 9 | 145–146 | 16 |
+| 10.1 | 151–151 | 6 |
+| 10.2 | 153–153 | 6 |
+| 10.3 | 157–157 | 9 |
+| 11 | 171–173 | 12 |
