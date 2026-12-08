@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import {useEffect,useRef,useState,type ReactNode} from "react";
-import {ArrowLeft,ArrowRight,BookOpen,Check,ChevronLeft,ChevronRight,FlaskConical,Lightbulb,MoveRight,Play} from "lucide-react";
+import {ArrowRight,Check,FlaskConical,Lightbulb,Play} from "lucide-react";
 import {FibonacciLab,FreePatternLab,MagicSquareLab,MatchstickBuilder,MatchstickDiagram,NthTermMachine,NumberChallenge,PatternMachine,PrimeSieveLab,RuleChoice,SquareLab,SumLab} from "./PatternLabs";
 import MathBuddy from "./MathBuddy";
-import MathChapterRail from "./MathChapterRail";
 import PatternMission from "./PatternMission";
 import {bn} from "./patternMath";
 import s from "./pattern.module.css";
@@ -25,7 +23,7 @@ const LESSONS=[
 
 function PatternStory(){
  const [choice,setChoice]=useState<number|null>(null);
- return <section className={s.storyOpening} aria-labelledby="pattern-story-title"><img src="/math-buddy/art/story-1.svg" alt="পাশাপাশি কাঠির তিনটি বর্গ, পরের বর্গের জন্য নতুন কাঠি দরকার" width={440} height={174}/><div><span className={s.micro}>আজকের গল্প · আগে ভাবি</span><h2 id="pattern-story-title">মেলার কাঠির রহস্য</h2><p>স্কুলের মেলায় কাঠি দিয়ে ছোট ছোট ঘর বানাচ্ছে রিমি। প্রথম বর্গটি বানাতে চারটি কাঠি লাগল। পাশে আরেকটি বর্গ বসাতে গিয়ে সে দেখল, মাঝের একটি কাঠি তো আগেই আছে! হাতে অল্প কাঠি, কিন্তু তাকে আরও অনেক ঘর বানাতে হবে।</p><h3>আরেকটি ঘর বানাতে কয়টি নতুন কাঠি দরকার?</h3><div className={s.puzzleChoices}>{[3,4].map(n=><button key={n} type="button" aria-pressed={choice===n} className={choice===n?s.chosen:""} onClick={()=>setChoice(n)}>{bn(n)}টি</button>)}</div>{choice!==null&&<p role="status">তোমার অনুমানটি পরের ছবিতে পরীক্ষা করে দেখো।</p>}<a className={s.heroCta} href="#opening-title">চলো, আবিষ্কার করি <ArrowRight size={18}/></a></div></section>;
+ return <section className={s.storyOpening} aria-labelledby="pattern-story-title"><img src="/math-buddy/art/story-1.svg" alt="পাশাপাশি কাঠির তিনটি বর্গ, পরের বর্গের জন্য নতুন কাঠি দরকার" width={440} height={174}/><div><span className={s.micro}>আজকের গল্প · আগে ভাবি</span><h2 id="pattern-story-title">মেলার কাঠির রহস্য</h2><p>স্কুলের মেলায় কাঠি দিয়ে ছোট ছোট ঘর বানাচ্ছে রিমি। প্রথম বর্গটি বানাতে চারটি কাঠি লাগল। পাশে আরেকটি বর্গ বসাতে গিয়ে সে দেখল, মাঝের একটি কাঠি তো আগেই আছে! হাতে অল্প কাঠি, কিন্তু তাকে আরও অনেক ঘর বানাতে হবে।</p><h3>আরেকটি ঘর বানাতে কয়টি নতুন কাঠি দরকার?</h3><div className={s.puzzleChoices}>{[3,4].map(n=><button key={n} type="button" aria-pressed={choice===n} className={choice===n?s.chosen:""} onClick={()=>setChoice(n)}>{bn(n)}টি</button>)}</div>{choice!==null&&<p role="status">তোমার অনুমানটি কাঠির পরীক্ষায় মিলিয়ে দেখো।</p>}<a className={s.heroCta} href="#pattern-lesson-7">চলো, আবিষ্কার করি <ArrowRight size={18}/></a></div></section>;
 }
 
 function Opening(){
@@ -43,40 +41,21 @@ function Lesson({index,children,challenge}:{index:number;children:ReactNode;chal
   const lesson=LESSONS[index];
   return <section id={`pattern-lesson-${index+1}`} data-pattern-lesson={index} className={s.lesson} aria-labelledby={`pattern-title-${index+1}`}>
     <header className={s.lessonHeader}><span className={s.lessonNumber}>{String(index+1).padStart(2,"0")}</span><div><span className={s.micro}>দেখি · আন্দাজ করি</span><h2 id={`pattern-title-${index+1}`}>{lesson.title}</h2><p>{lesson.hook}</p></div></header>
-    <div className={s.lessonBody}><div className={s.experiment}><p className={s.stageLabel}><FlaskConical size={16}/> দেখি → চলন দেখি → নিজে বদলাই</p>{children}</div><aside className={s.reasoning}><div><span className={s.micro}>কেন এমন হয়?</span><p>{lesson.why}</p></div><div className={s.remember}><Lightbulb size={20}/><div><b>মনে রাখো</b><p>{lesson.remember}</p></div></div>{challenge}<a className={s.nextDiscovery} href={index<9?`#pattern-lesson-${index+2}`:"#pattern-mission"}><small>পরের আবিষ্কার</small><span>{lesson.next}</span><ArrowRight size={18}/></a></aside></div>
+    <div className={s.lessonBody}><div className={s.experiment}><p className={s.stageLabel}><FlaskConical size={16}/> দেখি → চলন দেখি → নিজে বদলাই</p>{children}</div><aside className={s.reasoning}><details className={s.patternDetails}><summary>কেন এমন হয়?</summary><p>{lesson.why}</p></details><details className={s.patternDetails}><summary>মনে রাখো</summary><p>{lesson.remember}</p></details>{challenge}<a className={s.nextDiscovery} href={index<9?`#pattern-lesson-${index+2}`:"#pattern-mission"}><small>পরের আবিষ্কার</small><span>{lesson.next}</span><ArrowRight size={18}/></a></aside></div>
   </section>;
 }
 
-export default function PatternChapter({pdfPath,chapters}:{pdfPath:string;chapters:{number:number;title:string}[]}){
-  const [active,setActive]=useState(0);const rail=useRef<HTMLDivElement>(null);const root=useRef<HTMLElement>(null);const buttons=useRef<(HTMLButtonElement|null)[]>([]);
-  useEffect(()=>{
-    const header=document.querySelector(".bujhi-nav");
-    const update=()=>{const h=header?.getBoundingClientRect().height||0;root.current?.style.setProperty("--pattern-header-height",`${h}px`);};update();
-    const resize=new ResizeObserver(update);if(header)resize.observe(header);
-    const nodes=Array.from(document.querySelectorAll<HTMLElement>("[data-pattern-lesson]"));
-    let frame=0;
-    const sync=()=>{
-      frame=0;
-      const top=(header?.getBoundingClientRect().height||0)+120;
-      const current=nodes.filter(n=>n.getBoundingClientRect().top<=top).at(-1);
-      if(current)setActive(Number(current.dataset.patternLesson));else setActive(0);
-    };
-    const onScroll=()=>{if(!frame)frame=requestAnimationFrame(sync);};
-    window.addEventListener("scroll",onScroll,{passive:true});sync();
-    return ()=>{resize.disconnect();window.removeEventListener("scroll",onScroll);cancelAnimationFrame(frame);};
-  },[]);
-  useEffect(()=>{const button=buttons.current[active],viewport=rail.current;if(button&&viewport)viewport.scrollTo({left:Math.max(0,button.offsetLeft-(viewport.clientWidth-button.clientWidth)/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});},[active]);
-  function jump(index:number){setActive(index);document.getElementById(`pattern-lesson-${index+1}`)?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
-  return <main className={s.page} ref={root}>
-    <div className={s.container}><nav className={s.breadcrumb} aria-label="পাঠের অবস্থান"><Link href="/learn/class-8/mathematics"><ArrowLeft size={16}/> গণিত বইয়ে ফিরি</Link><span>অষ্টম শ্রেণি / অধ্যায় ১</span></nav>
-      <MathChapterRail chapters={chapters} current={1}/>
-      <header className={s.hero}><div><p className={s.kicker}><FlaskConical size={16}/> BUJHI DISCOVERY LAB · গণিত</p><h1>প্যাটার্ন<span>দেখো। বদলাও।<br/>নিয়মটা নিজেই বানাও।</span></h1><p className={s.heroDescription}>কাঠি, বিন্দু আর সংখ্যার ভেতর লুকিয়ে আছে নিয়ম। দশটি ছোট আবিষ্কারে চলো সেই নিয়ম খুঁজে বের করি।</p><a className={s.heroCta} href="#pattern-story-title">প্রথম রহস্যটি দেখি <ArrowRight size={18}/></a></div><div className={s.heroArt} aria-hidden="true"><span className={s.artLabel}>A RULE IS HIDING HERE</span><div className={s.heroDots}>{[1,4,9].map((n,i)=><div key={n}><div style={{gridTemplateColumns:`repeat(${i+1},1fr)`}}>{Array.from({length:n},(_,j)=><i key={j}/>)}</div><b>{bn(n)}</b></div>)}</div><span className={s.artArrow}>১² <MoveRight/> ২² <MoveRight/> ৩²</span><div className={s.artRule}>পরের ধাপটি তুমি তৈরি করবে। <span>?</span></div></div></header>
-      <ol className={s.learningFlow} aria-label="শেখার পথ">{["দেখি","আন্দাজ করি","animation দেখি","নিজে change করি","rule খুঁজি","formula বানাই","ছোট challenge করি"].map((text,i)=><li key={text}><span>{String(i+1).padStart(2,"0")}</span>{text}{i<6&&<ChevronRight size={13}/>}</li>)}</ol>
-      <PatternStory/>
-      <Opening/>
-    </div>
-    <nav className={s.lessonNav} aria-label="প্যাটার্নের দশটি পাঠ"><div className={s.navInner}><button type="button" className={s.navArrow} onClick={()=>jump(active-1)} disabled={active===0} aria-label="আগের আবিষ্কারে যাই"><ChevronLeft size={20}/></button><div className={s.navViewport} ref={rail}><div className={s.navTrack}><div className={s.slidingPointer} style={{transform:`translateX(${active*124}px)`}} aria-hidden="true"/>{LESSONS.map((lesson,i)=><button type="button" key={lesson.short} ref={node=>{buttons.current[i]=node;}} onClick={()=>jump(i)} aria-current={active===i?"step":undefined} aria-label={`${String(i+1).padStart(2,"0")} ${lesson.title}`}><span>{String(i+1).padStart(2,"0")}</span><b>{lesson.short}</b></button>)}</div></div><button type="button" className={s.navArrow} onClick={()=>jump(active+1)} disabled={active===9} aria-label="পরের আবিষ্কারে যাই"><ChevronRight size={20}/></button></div><div className={s.navCaption}><span>{LESSONS[active].title}</span><a href="#pattern-mission">Pattern Mission <FlagMark/></a></div></nav>
-    <div className={s.container}>
+function PatternPreview({index}:{index:number}){const red="#990000",blue="#287b9c",gold="#bf8736",ink="#352720";const sequence=["● ▲ ● ▲ ?","2 → 5 → 8 → ?","", "", "1, 1, 2, 3, 5, ?","","","4, 7, 10, 13, ?","","3 → 6 → 12 → ?"];return <svg viewBox="0 0 320 166" aria-hidden="true" focusable="false">{index===2?<>{[1,2,3].map((n,i)=>Array.from({length:n*n},(_,k)=><circle key={i+"-"+k} cx={55+100*i+(k%n-(n-1)/2)*18} cy={83+(Math.floor(k/n)-(n-1)/2)*18} r={7} fill={[red,gold,blue][i]}/>))}</>:index===3?<>{Array.from({length:24},(_,i)=><g key={i}><rect x={36+i%6*42} y={12+Math.floor(i/6)*36} width={37} height={31} rx={4} fill={[2,3,5,7,11,13,17,19,23].includes(i+1)?"#bcdedc":"#f2d8cf"}/><text x={54+i%6*42} y={32+Math.floor(i/6)*36} fill={ink} fontSize={12} textAnchor="middle">{i+1}</text></g>)}</>:index===5?<>{[8,1,6,3,5,7,4,9,2].map((n,i)=><g key={i}><rect x={100+i%3*40} y={23+Math.floor(i/3)*40} width={38} height={38} rx={4} fill={n===5?"#f3d99c":"#bcdedc"}/><text x={119+i%3*40} y={47+Math.floor(i/3)*40} fill={ink} fontSize={18} textAnchor="middle">{n}</text></g>)}</>:index===6?<>{[0,1,2].map(i=><g key={i} fill="none" strokeWidth={6} strokeLinecap="round"><path d={`M${55+i*65} 50h65 M${55+i*65} 115h65`} stroke={gold}/><path d={`M${55+i*65} 50v65`} stroke={red}/></g>)}<path d="M250 50v65" stroke={red} strokeWidth={6}/></>:index===8?<>{Array.from({length:5},(_,j)=>Array.from({length:j+1},(_,i)=><circle key={j+"-"+i} cx={110+i*24} cy={22+j*29} r={8} fill={blue}/>))}</>:<text x="160" y="92" textAnchor="middle" fontSize={index===0?30:25} fontWeight="700" fill={red}>{sequence[index]}</text>}</svg>;}
+
+export default function PatternChapter(){
+ const root=useRef<HTMLDivElement>(null);
+ const [active,setActive]=useState(0);
+ function jump(index:number){setActive(index);document.getElementById(`pattern-lesson-${index+1}`)?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
+ useEffect(()=>{const header=document.querySelector(".bujhi-nav");const update=()=>root.current?.style.setProperty("--pattern-header-height",`${header?.getBoundingClientRect().height||0}px`);update();const resize=new ResizeObserver(update);if(header)resize.observe(header);return()=>resize.disconnect();},[]);
+ return <div className={s.patternUnified} ref={root}>
+ <PatternStory/>
+ <section className={s.patternGallerySection}><span className={s.micro}>আগে দেখি, তারপর নাম দিই</span><h2>কোন নিয়মটি লুকিয়ে আছে?</h2><p>ছবিগুলো দেখে যে পাঠে যেতে চাও বেছে নাও।</p><div className={s.patternGallery}>{LESSONS.map((lesson,i)=><button key={lesson.short} type="button" onClick={()=>jump(i)}><span className={s.patternTileArt}><PatternPreview index={i}/></span><strong>{lesson.title}</strong><small>পরীক্ষা করি →</small></button>)}</div><details id="pattern-opening-puzzles" className={s.patternDetails}><summary>আরও চারটি ছবি-ধাঁধা</summary><Opening/></details></section>
+ <nav className={s.patternMiniRail} aria-label="প্যাটার্নের দশটি পাঠ">{LESSONS.map((lesson,i)=><button type="button" key={lesson.short} onClick={()=>jump(i)} aria-current={active===i?"step":undefined}><span>{String(i+1).padStart(2,"0")}</span><b>{lesson.short}</b></button>)}</nav>
       <Lesson index={0} challenge={<NumberChallenge question="● ▲ ● ▲ ● — পরের আকারের কয়টি বাহু?" answer={3} hint="পরেরটি ত্রিভুজ। ত্রিভুজের বাহু গুনে দেখো।" explain="৩টি বাহু। বৃত্তের পর আবার ত্রিভুজ আসে।"/>}><RuleChoice/></Lesson>
       <Lesson index={1} challenge={<NumberChallenge question="২, ৫, ৮, ১১, ? — পরের পদ কত?" answer={14} hint="পাশাপাশি দুটি পদের পার্থক্য ৩। ১১-এর সঙ্গে ৩ যোগ করো।" explain="১৪। একই +৩ নিয়ম আরেকবার কাজে লাগালে।"/>}><PatternMachine/></Lesson>
       <Lesson index={2} challenge={<NumberChallenge question="৫² থেকে ৬²-তে যেতে নতুন কয়টি বিন্দু লাগবে?" answer={11} hint="৩৬ − ২৫ করে দেখো। অথবা ২×৬ − ১।" explain="১১টি। নতুন L-আকৃতির স্তরে ২×৬ − ১টি বিন্দু।"/>}><SquareLab/></Lesson>
@@ -89,9 +68,6 @@ export default function PatternChapter({pdfPath,chapters}:{pdfPath:string;chapte
       <Lesson index={9} challenge={<NumberChallenge question="মেশিনে শুরু ৩, প্রতিবার ×২ দাও। চতুর্থ পদ কত হবে?" answer={24} hint="৩ → ৬ → ১২ → ?। উত্তর বলার আগে নিজের মেশিনে পরীক্ষা করো।" explain="২৪। নিজের বেছে নেওয়া নিয়মটি পরীক্ষা করে ব্যাখ্যাও করতে পারলে।"/>}><FreePatternLab/></Lesson>
       <PatternMission/>
       <section id="pattern-practice" className={s.integratedPractice} aria-labelledby="pattern-practice-title"><span className={s.micro}>আবিষ্কার থেকে প্রয়োগ</span><h2 id="pattern-practice-title">অনুশীলন ও মূল বই</h2><p>যা বুঝেছ এবার কাজে লাগাও। মূল বইয়ের প্রশ্ন এবং নিজের অগ্রগতি এখানেই।</p><MathBuddy chapter={1} reviewOnly/></section>
-      <footer className={s.chapterFooter}><div><span className={s.micro}>দেখা থেকে বোঝা</span><h2>এবার নিয়মগুলো নিজের ভাষায় বলো।</h2><p>এই দশটি অনুসন্ধান Bujhi-এর নিজস্ব শেখার পথ। মূল অধ্যায় ‘প্যাটার্ন’—NCTB গণিত, অষ্টম শ্রেণি, পৃষ্ঠা ১–১১। বইয়ের অনুশীলনও করে দেখো।</p></div><div><a href={pdfPath} target="_blank" rel="noopener noreferrer"><BookOpen size={18}/> মূল পাঠ্যবই পড়ি</a><Link href="/learn/class-8/mathematics/chapter-2">পরের অধ্যায়: মুনাফা <ArrowRight size={18}/></Link></div></footer>
-    </div>
-  </main>;
-}
 
-function FlagMark(){return <span aria-hidden="true">↗</span>;}
+ </div>;
+}
