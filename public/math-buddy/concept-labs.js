@@ -5,7 +5,7 @@ const choose=$("concept-choice"),range=$("concept-range"),lesson=$("lesson");
 let active,stage=1,timer=null;
 const put=(id,s)=>{$(id).textContent=s};
 put("concept-heading",tr("সূত্র মুখস্থ নয়, চোখের সামনে বুঝি","Understand before memorising"));
-put("concept-subtitle",tr("আগে অনুমান করো, মডেল বদলাও, তারপর যুক্তি মিলিয়ে দেখো।","Predict first, change the model, then check the reasoning."));
+put("concept-subtitle",tr("ছবিটি দেখো, নিজের অনুমান লেখো, তারপর মডেল বদলে যুক্তি মিলিয়ে দেখো।","Look at the picture, predict, then change the model and check the reasoning."));
 put("concept-choose-label",tr("এই পাঠের দৃশ্য","Model for this lesson"));
 put("concept-play",tr("চালিয়ে দেখি","Play changes"));
 put("concept-stop",tr("থামাই","Pause"));
@@ -27,7 +27,7 @@ function reset(){
  put("concept-prompt",active[8+lang]);put("concept-var",active[3+lang]);
  range.min=active[5];range.max=active[6];range.value=active[7];range.step=active[0]==="right"?15:active[0]==="angles"?5:1;
  put("concept-why",active[10+lang]);put("concept-mistake",active[12+lang]);
- $("concept-predict-input").value="";$("concept-result").hidden=true;$("concept-reveal").hidden=false;draw();
+ $("concept-predict-input").value="";$("concept-result").hidden=false;$("concept-reveal").hidden=true;draw();
 }
 function pick(){
  const ids=conceptLessonMap[number-1][Number(lesson.value)];

@@ -8,6 +8,7 @@ import {ArrowLeft,ArrowRight,BookOpen,Bookmark,BookmarkCheck,ChevronLeft,Chevron
 import type {StudyBook} from "../../data/class8StudyBooks";
 import {class8ContributorsForReading} from "../../data/class8Writers";
 import StudyVisual from "./StudyVisual";
+import MathChapterArt from "./mathematics/MathChapterArt";
 import AtithirSmritiStory,{atithirSceneContents} from "./AtithirSmritiStory";
 import MathBuddy from "./mathematics/MathBuddy";
 import ScienceInteractiveLabs from "./ScienceInteractiveLabs";
@@ -59,7 +60,7 @@ export default function StudyBookReader({book:sourceBook,bookOptions,initialChap
   </nav><p className={styles.railHint} aria-live="polite">{ui("নম্বর বেছে বা সক্রিয় বৃত্তটি টেনে পাঠ বদলাও","Choose a number or drag the active circle")}<span>{num(selected+1)} / {num(book.entries.length)}</span></p></>}
   <section className={`${styles.workspace} ${isAtithirSmriti?styles.storyWorkspace:""}`} ref={panel}>
    <article className={styles.lessonContent} key={entry.number}>
-    {isAtithirSmriti?<AtithirSmritiStory/>:<section id="study-summary" className={styles.lessonIntro}><div><p className={styles.eyebrow}>{entry.part||book.sectionLabel} {label}<span> · {ui("বইয়ের পৃষ্ঠা","Textbook pages")} {num(entry.pages[0])}–{num(entry.pages[1])}</span></p><h2>{entry.title}</h2><p className={styles.summary}>{g.summary}</p></div><figure className={styles.lessonVisual}><StudyVisual bookId={book.id} chapter={entry.number}/><figcaption>{entry.title}</figcaption></figure></section>}
+    {isAtithirSmriti?<AtithirSmritiStory/>:<section id="study-summary" className={styles.lessonIntro}><div><p className={styles.eyebrow}>{entry.part||book.sectionLabel} {label}<span> · {ui("বইয়ের পৃষ্ঠা","Textbook pages")} {num(entry.pages[0])}–{num(entry.pages[1])}</span></p><h2>{entry.title}</h2><p className={styles.summary}>{g.summary}</p></div><figure className={styles.lessonVisual}>{book.id==="mathematics"&&entry.number>1?<MathChapterArt chapter={entry.number} english={en}/>:<StudyVisual bookId={book.id} chapter={entry.number}/>}<figcaption>{entry.title}</figcaption></figure></section>}
     {book.id==="mathematics"&&<MathBuddy chapter={entry.number}/>}
     {book.id==="science"&&<ScienceInteractiveLabs chapter={entry.number}/>}
     <div className={styles.learningGrid}>
