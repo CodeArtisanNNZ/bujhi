@@ -305,4 +305,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "bzwz920fJf0"
   },
+  6: {
+    "question": [
+      "একটি পরমাণু থেকে একটি ইলেকট্রন সরালে কি মৌল বদলে যায়?",
+      "Does removing an electron turn an atom into a different element?"
+    ],
+    "steps": [
+      [
+        [
+          "কেন্দ্রের পরিচয়",
+          "Read the nucleus"
+        ],
+        [
+          "নিউক্লিয়াসে ধনাত্মক প্রোটন ও আধানহীন নিউট্রন থাকে। ঋণাত্মক ইলেকট্রন বাইরে থাকে। পারমাণবিক সংখ্যা Z = প্রোটন সংখ্যা। ভরসংখ্যা A = প্রোটন + নিউট্রন।",
+          "Positive protons and neutral neutrons occupy the nucleus. Negative electrons occupy the surrounding space. Atomic number Z counts protons. Mass number A counts protons plus neutrons."
+        ]
+      ],
+      [
+        [
+          "একই মৌলের দুই রূপ",
+          "Two forms of one element"
+        ],
+        [
+          "৬ প্রোটন ও ৬ নিউট্রনে কার্বন-১২। একটি নিউট্রন যোগ করলে কার্বন-১৩। Z একই, A আলাদা। এরা আইসোটোপ।",
+          "Six protons and six neutrons make carbon-12. One more neutron makes carbon-13. Same Z, different A. These are isotopes."
+        ]
+      ],
+      [
+        [
+          "খোলক ও আধান",
+          "Shells and charge"
+        ],
+        [
+          "নিরপেক্ষ সোডিয়ামের ১১টি ইলেকট্রনের বিন্যাস ২,৮,১। বাইরের ইলেকট্রন হারালে ১১ প্রোটন ও ১০ ইলেকট্রন থাকে, তাই আধান +১।",
+          "Neutral sodium has 11 electrons arranged 2,8,1. Losing the outer electron leaves 11 protons and 10 electrons, giving charge +1."
+        ]
+      ]
+    ],
+    "task": [
+      "পরমাণু মডেলে প্রথমে ৮ প্রোটন, ৮ নিউট্রন, ৮ ইলেকট্রন রাখো। একবার শুধু নিউট্রন বাড়াও। আবার আগের অবস্থায় ফিরে শুধু ইলেকট্রন কমাও। পরিচয়, ভরসংখ্যা ও আধানের ছক বানাও।",
+      "Set all three counts to eight. Add only one neutron. Restore the starting state and remove only one electron. Tabulate identity, mass number and charge for all three states."
+    ],
+    "check": [
+      "৭ প্রোটন, ৮ নিউট্রন, ১০ ইলেকট্রন। Z, A ও আধান কত?",
+      "Seven protons, eight neutrons, ten electrons. Find Z, A and charge."
+    ],
+    "hint": [
+      "আধানের জন্য প্রোটন থেকে ইলেকট্রন বাদ দাও।",
+      "Subtract electrons from protons for charge."
+    ],
+    "answer": [
+      "Z = ৭, A = ৭ + ৮ = ১৫, আধান = ৭ − ১০ = −৩। ইলেকট্রনের সংখ্যা দিয়ে মৌলের পরিচয় নির্ধারণ হয় না।",
+      "Z = 7, A = 7 + 8 = 15, charge = 7 − 10 = −3. The proton count identifies the element."
+    ],
+    "video": "LfGCAe038jY"
+  },
 };
