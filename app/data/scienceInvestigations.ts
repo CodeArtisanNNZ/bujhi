@@ -65,4 +65,69 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "kPAZrYq9CY4"
   },
+  2: {
+    "question": [
+      "একটি কোষ থেকে দেহ বড় হয়, অথচ প্রতি বিভাজনে ক্রোমোজোম সংখ্যা দ্বিগুণ হয় না কেন?",
+      "How can a body grow from one cell without doubling the chromosome count at each division?"
+    ],
+    "steps": [
+      [
+        [
+          "বিভাজনের আগে",
+          "Before division"
+        ],
+        [
+          "কোষ বাড়ে এবং DNA অনুলিপি হয়। প্রতিটি অনুলিপিকৃত ক্রোমোজোমে দুটি বোন ক্রোমাটিড থাকে। তখনও দুটি অপত্য কোষ তৈরি হয়নি।",
+          "The cell grows and copies its DNA. Each duplicated chromosome has two sister chromatids. There are still no daughter cells."
+        ]
+      ],
+      [
+        [
+          "মাইটোসিসে কী আলাদা হয়?",
+          "What separates in mitosis?"
+        ],
+        [
+          "প্রোফেজে ক্রোমোজোম স্পষ্ট হয়, মেটাফেজে মাঝখানে সাজে, অ্যানাফেজে বোন ক্রোমাটিড বিপরীত মেরুতে যায়। টেলোফেজে দুটি নিউক্লিয়াস গঠিত হয়। সাইটোপ্লাজম ভাগ হলে প্রতিটি কোষ আগের সমসংখ্যক ক্রোমোজোম পায়।",
+          "Chromosomes condense in prophase and line up in metaphase. Sister chromatids separate in anaphase. Two nuclei form in telophase. After the cytoplasm divides, each cell has the original chromosome count."
+        ]
+      ],
+      [
+        [
+          "মিয়োসিসে জোড়া অনুসরণ করি",
+          "Follow a pair through meiosis"
+        ],
+        [
+          "একবার DNA অনুলিপির পর দুই দফা বিভাজন হয়। প্রথমবার সমসংস্থ ক্রোমোজোম, দ্বিতীয়বার বোন ক্রোমাটিড আলাদা হয়। চারটি কোষে শুরুর অর্ধেক সংখ্যক ক্রোমোজোম থাকে।",
+          "DNA is copied once and the cell divides twice. Homologous chromosomes separate first, then sister chromatids. Each of the four resulting cells has half the starting count."
+        ]
+      ],
+      [
+        [
+          "বৈশিষ্ট্য কীভাবে পৌঁছায়?",
+          "How is a trait inherited?"
+        ],
+        [
+          "নিউক্লিয়াসে ক্রোমোজোম থাকে। ক্রোমোজোমের DNA-র নির্দিষ্ট অংশ হলো জিন। একটি সাধারণ এক-জিন মডেলে সন্তান মা ও বাবা থেকে একটি করে অ্যালিল পায়।",
+          "The nucleus contains chromosomes. A gene is a stretch of chromosomal DNA. In a simple single-gene model, offspring inherit one allele from each parent."
+        ]
+      ]
+    ],
+    "task": [
+      "ল্যাবে প্রথমে মাইটোসিসের মাঝের সারি দেখো। তারপর মিয়োসিস-I ও II থামিয়ে কোন জোড়া আলাদা হচ্ছে আঁকো। শেষ ল্যাবে একই মা-বাবার জন্য কয়েকবার অ্যালিল বেছে ফল তুলনা করো।",
+      "Inspect the middle row in the mitosis lab. Pause meiosis I and II and draw which partners separate. In the inheritance lab, repeat the same parent pairing and compare the offspring."
+    ],
+    "check": [
+      "শুরুতে ৬টি ক্রোমোজোম। মাইটোসিস শেষে প্রতিটি কোষে কত? মিয়োসিস শেষে কত? নিষেক হলে কী হয়?",
+      "Start with six chromosomes. How many are in each product of mitosis and of meiosis? What happens at fertilisation?"
+    ],
+    "hint": [
+      "কোষের সংখ্যা আর প্রতি কোষের সংখ্যা আলাদা করে লেখো।",
+      "Record cell number separately from chromosome count per cell."
+    ],
+    "answer": [
+      "মাইটোসিসে ২টি কোষে ৬টি করে। মিয়োসিসে ৪টি কোষে ৩টি করে। ৩টি করে ক্রোমোজোমের দুটি জননকোষ মিললে জাইগোটে আবার ৬টি হয়।",
+      "Mitosis gives two cells with six each. Meiosis gives four with three each. Fusion of two gametes carrying three each restores six in the zygote."
+    ],
+    "video": "fWZpFUyTGNo"
+  },
 };
