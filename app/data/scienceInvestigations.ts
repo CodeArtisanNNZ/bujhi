@@ -195,4 +195,59 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "2EBR6atiDho"
   },
+  4: {
+    "question": [
+      "আলুর চোখ থেকে চারা আর শিমের বীজ থেকে চারা—শুরুটা কোথায় আলাদা?",
+      "A potato eye sprouts and a bean seed germinates. How did their beginnings differ?"
+    ],
+    "steps": [
+      [
+        [
+          "একটি গাছ থেকেই",
+          "From one parent"
+        ],
+        [
+          "আলুর চোখ কাণ্ডের কুঁড়ি। সঞ্চিত খাদ্য ব্যবহার করে কুঁড়ি থেকে নতুন গাছ হয়। আদার রাইজোম ও পাথরকুচির পাতার কুঁড়িও অঙ্গজ জননের উদাহরণ।",
+          "A potato eye is a stem bud. It draws on stored food to form a shoot. Ginger rhizomes and buds on Bryophyllum leaves also reproduce vegetatively."
+        ]
+      ],
+      [
+        [
+          "ফুল থেকে বীজ",
+          "From flower to seed"
+        ],
+        [
+          "পরাগধানী থেকে পরাগরেণু গর্ভমুণ্ডে পৌঁছানো হলো পরাগায়ন। পরাগনালি দিয়ে পুরুষ জননকোষ ডিম্বকের দিকে যায়। নিষেকের পর জাইগোট ভ্রূণ হয়, ডিম্বক বীজে ও সাধারণত ডিম্বাশয় ফলে পরিণত হয়।",
+          "Pollination transfers pollen from anther to stigma. A pollen tube carries male gametes towards the ovule. After fertilisation, the zygote develops into an embryo, the ovule into a seed and usually the ovary into a fruit."
+        ]
+      ],
+      [
+        [
+          "বীজের ভেতরের চারা",
+          "The seedling inside"
+        ],
+        [
+          "পানি শোষণে বীজ ফুলে ওঠে। উপযুক্ত তাপমাত্রা ও অক্সিজেন পেলে ভ্রূণ সঞ্চিত খাদ্য ব্যবহার করে। সাধারণত ভ্রূণমূল আগে বেরিয়ে চারাকে মাটিতে ধরে।",
+          "Water uptake swells the seed. At a suitable temperature, oxygen supports respiration as the embryo uses stored food. The embryonic root usually emerges first and anchors the seedling."
+        ]
+      ]
+    ],
+    "task": [
+      "বীজ ল্যাবে তাপমাত্রা ও অক্সিজেন একই রাখো। একবার পানি দিয়ে আরেকবার পানি ছাড়া চালাও। প্রথম কোন দৃশ্য দুটি ফলকে আলাদা করে লিখে রাখো।",
+      "Use the germination lab twice at the same temperature and oxygen setting. Change only water availability. Record the earliest visible difference."
+    ],
+    "check": [
+      "একটি আলুর টুকরায় চোখ আছে, অন্যটিতে শুধু সঞ্চিত খাদ্য। কোনটিতে নতুন কাণ্ড আশা করবে? এটি কি অঙ্কুরিত বীজ?",
+      "One potato piece has an eye, the other only storage tissue. Which should grow a shoot? Is it a germinating seed?"
+    ],
+    "hint": [
+      "নতুন কাণ্ডের শুরুর অংশটি চেনো।",
+      "Identify where the new shoot starts."
+    ],
+    "answer": [
+      "চোখযুক্ত অংশে কুঁড়ি আছে, সেটি থেকে কাণ্ড বাড়ে। এটি অঙ্গজ জনন। বীজের ক্ষেত্রে নিষেক থেকে তৈরি ভ্রূণ বাড়ে।",
+      "The piece with an eye contains a bud that forms a shoot. This is vegetative reproduction. A germinating seed grows from an embryo formed after fertilisation."
+    ],
+    "video": "DqvNicVFYbA"
+  },
 };
