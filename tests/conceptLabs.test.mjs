@@ -24,3 +24,5 @@ test("concept script parses and all key nodes exist",()=>{
  assert.doesNotThrow(()=>new vm.Script(read("concept-labs.js")));
  for(const id of ["concept-choice","concept-range","concept-play","concept-stop","concept-step","concept-reveal","concept-result","concept-formula","concept-why","concept-mistake"])assert.ok(read("index.html").includes('id="'+id+'"'),id);
 });
+
+test("representative formulas handle ties, forbidden values and compound growth",()=>{assert.match(ConceptMath.render("median",2,1).formula,/mode=2, 3/);assert.match(ConceptMath.render("median",8,1).formula,/mode=3, 8/);assert.match(ConceptMath.render("domain",2,1).formula,/undefined/);assert.match(ConceptMath.render("compound",2,1).formula,/1,210/);assert.match(ConceptMath.render("converse",14,1).formula,/degenerate/);});
