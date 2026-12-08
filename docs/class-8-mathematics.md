@@ -84,3 +84,7 @@ All eleven routes now render the same MathDiscoveryChapter shell, including the 
 ## Theme synchronization
 
 Math Buddy now reads the parent document's data-theme before paint and observes changes without reloading the iframe or resetting progress. Its styles use the site's actual light and dark surface, ink, border and accent tokens. Form fields, gallery, lesson cards, review panels and inline SVG simulation palettes switch together. Standalone access falls back to the saved theme or system preference. Static chapter illustrations retain their original artwork colors inside the themed cards. Automated tests cover bidirectional theme changes, standalone fallback and fixed light-background regressions; device browser appearance requires separate verification.
+
+## Dark wine visual refinement
+
+Mathematics dark mode uses a softer wine-charcoal palette, layered cards, gold lesson accents and more readable chart colors. Light mode is unchanged. Native Pattern content and embedded mathematics share the same dark surface tokens. Contrast tests check selected text and model-label color pairs against WCAG AA (4.5:1); this is not a complete accessibility or browser audit.

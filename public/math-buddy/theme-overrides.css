@@ -13,3 +13,34 @@ body,.full-chapter{background:var(--cream);color:var(--ink);font-family:"Bujhi B
 :root[data-theme="dark"] #model svg [fill="#f7dfaf"],:root[data-theme="dark"] #model svg [fill="#efd6aa"]{fill:var(--diagram-amber)}
 :root[data-theme="dark"] #model svg [fill="#cae2cf"],:root[data-theme="dark"] #model svg [fill="#b8d7c2"]{fill:var(--diagram-green)}
 :root[data-theme="dark"] #model svg [fill="#eec4be"],:root[data-theme="dark"] #model svg [fill="#eecaa8"]{fill:var(--diagram-red)}
+
+/* Dark wine study-room: layered surfaces, warm accents and readable diagrams. */
+:root[data-theme="dark"] :is(.story-mystery,.chapter-lab,.chapter-gallery-tile,.story-transfer,.practice-panel,.textbook-panel,.concept-panel,.visual-tile){background:linear-gradient(145deg,var(--paper),color-mix(in srgb,var(--paper) 88%,var(--cream)));border-color:var(--line);box-shadow:0 7px 22px #120b112e,inset 0 1px 0 #ffffff08}
+:root[data-theme="dark"] .chapter-lab{border-top-color:var(--card-edge)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual){background-color:var(--canvas);background-image:radial-gradient(#b38b9b24 .65px,transparent .65px);background-size:20px 20px;border:1px solid #5a414c}
+:root[data-theme="dark"] .chapter-canvas{padding:clamp(5px,1vw,15px)}
+:root[data-theme="dark"] .chapter-number{color:var(--gold);border-top-color:var(--gold)}
+:root[data-theme="dark"] :is(.chapter-kicker,.story-copy small,.transfer-head small){color:var(--gold)}
+:root[data-theme="dark"] .chapter-lab-heading h3{font-size:1.3rem}
+:root[data-theme="dark"] .chapter-muted{color:var(--muted)}
+:root[data-theme="dark"] .chapter-formula{border:1px solid #664b59;border-radius:9px;padding:12px 15px;background:var(--surface);color:var(--ink);font-size:1.12rem;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .chapter-challenge{background:linear-gradient(145deg,var(--challenge-bg),var(--paper));border-color:var(--card-edge);border-left:3px solid var(--gold);box-shadow:0 5px 15px #120b1124}
+:root[data-theme="dark"] .chapter-reasoning .chapter-detail{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:var(--paper)}
+:root[data-theme="dark"] .chapter-reasoning .chapter-detail summary{color:var(--red)}
+:root[data-theme="dark"] .chapter-detail[open]{border-color:var(--card-edge)}
+:root[data-theme="dark"] :is(.chapter-mini-rail,#discovery-tabs){border-radius:12px}
+:root[data-theme="dark"] .chapter-mini-rail{background:var(--paper);border:1px solid var(--line)}
+:root[data-theme="dark"] .chapter-mini-rail button b{color:var(--muted)}
+:root[data-theme="dark"] .chapter-playback button:not(:first-child){background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] :is(.story-start,.chapter-challenge button,.chapter-playback button:first-child,#discovery-tabs button[aria-pressed=true],#concept-play){background:var(--accent-solid);color:var(--on-accent);border-color:#bd6070;box-shadow:inset 0 1px 0 #ffffff14}
+:root[data-theme="dark"] :is(.chapter-gallery-tile,.visual-tile):hover{border-color:var(--red)}
+:root[data-theme="dark"] :is(input,select,textarea):not([type=range]){background:var(--cream);border-color:var(--control-line)}
+:root[data-theme="dark"] input[type=range]{accent-color:var(--gold)}
+:root[data-theme="dark"] .chapter-controls output{color:var(--gold)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [stroke="#4f3e36"]{stroke:#d8c0c4}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [stroke="#6b8fa3"]{stroke:var(--diagram-blue-line)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [stroke="#e5bd7e"]{stroke:var(--diagram-amber-line)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [stroke="#80a68c"]{stroke:var(--diagram-green-line)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [stroke="#c5786f"]{stroke:var(--diagram-red-line)}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#e9d1c8"]{fill:#69404d}
+:root[data-theme="dark"] :is(.chapter-canvas,.chapter-tile-art,.visual-mini,#concept-visual) svg [fill="#e5bd7e77"]{fill:#795423aa}
