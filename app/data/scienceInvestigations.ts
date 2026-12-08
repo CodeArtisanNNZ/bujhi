@@ -130,4 +130,69 @@ export const investigations: Record<number, Investigation> = {
     ],
     "video": "fWZpFUyTGNo"
   },
+  3: {
+    "question": [
+      "স্থির পানিতে রং সমান হয়ে গেলে কি কণাগুলো থামে?",
+      "When dye looks evenly spread in still water, do its particles stop?"
+    ],
+    "steps": [
+      [
+        [
+          "ব্যাপনে দুটি দৃশ্য",
+          "Two snapshots of diffusion"
+        ],
+        [
+          "শুরুতে এক কোণে বেশি রং। কণা এলোমেলোভাবে সব দিকে চলে, তাই শুরুতে বেশি কণা রঙিন অঞ্চল ছেড়ে যায়। পরে দুই দিকের চলাচল চললেও নিট পরিবর্তন প্রায় শূন্য।",
+          "Dye starts crowded in one corner. Random motion in all directions initially carries more particles out of the crowded region than into it. Once evenly spread, crossings continue with nearly zero net change."
+        ]
+      ],
+      [
+        [
+          "পর্দা পেরোয় কে?",
+          "What crosses the membrane?"
+        ],
+        [
+          "সমান শুরুর চাপে এমন পর্দা ভাবো যা পানি যেতে দেয়, চিনি আটকে রাখে। দুই দিকেই পানি যায়। পাতলা দ্রবণ থেকে ঘন দ্রবণে নিট পানি যায়। এটিই অভিস্রবণ।",
+          "At equal starting pressure, imagine a membrane permeable to water but not sugar. Water crosses both ways, with net movement from dilute to concentrated solution. This is osmosis."
+        ]
+      ],
+      [
+        [
+          "মূল থেকে পাতা",
+          "From root to leaf"
+        ],
+        [
+          "মাটি থেকে পানি মূলরোমে ঢোকে। জাইলেম পানি ও দ্রবীভূত খনিজ পাতায় বহন করে। খনিজ আয়ন গ্রহণ আর পানির অভিস্রবণ আলাদা প্রক্রিয়া।",
+          "Water enters root hairs from soil. Xylem carries water and dissolved minerals towards leaves. Mineral ion uptake and water movement by osmosis are distinct processes."
+        ]
+      ],
+      [
+        [
+          "পাতা থেকে বাতাস",
+          "From leaf to air"
+        ],
+        [
+          "পাতার ভেতরে পানি বাষ্প হয় ও প্রধানত পত্ররন্ধ্র দিয়ে বের হয়। এই প্রস্বেদন জাইলেমে পানির স্তম্ভকে টেনে তুলতে সাহায্য করে।",
+          "Water evaporates inside the leaf and vapour exits mainly through stomata. This loss helps pull a column of water upwards through xylem."
+        ]
+      ]
+    ],
+    "task": [
+      "ব্যাপন ল্যাবে একই শুরুর ঘনত্ব রেখে দুই তাপমাত্রায় সমান সময় দেখো। রঙের বিস্তার তুলনা করো। এরপর অধ্যায়ের অভিস্রবণ মডেলে শুধু যে পদার্থটি পর্দা পেরোয় তার তীর আঁকো।",
+      "Keep starting concentration fixed in the diffusion lab. Compare the spread after equal times at two temperatures. In the chapter’s osmosis model, draw arrows for the substance that can cross."
+    ],
+    "check": [
+      "কিশমিশ বিশুদ্ধ পানিতে ফুলল, আর পানিতে কালি ছড়াল। কোন ক্ষেত্রে পর্দা জরুরি? কেন?",
+      "A raisin swells in fresh water and dye spreads in a glass. Which explanation requires a membrane?"
+    ],
+    "hint": [
+      "কোন ক্ষেত্রে দ্রবের বদলে পানির নিট গতির কথা বলছ?",
+      "In which case are you tracking net water movement?"
+    ],
+    "answer": [
+      "কিশমিশে ভেতরের দ্রবণ বেশি ঘন, তাই কোষঝিল্লি দিয়ে নিট পানি ঢোকে। কালির ব্যাপন বোঝাতে পর্দা লাগে না।",
+      "The raisin contains a more concentrated solution, so water enters across cell membranes overall. Dye can diffuse without a membrane."
+    ],
+    "video": "2EBR6atiDho"
+  },
 };
