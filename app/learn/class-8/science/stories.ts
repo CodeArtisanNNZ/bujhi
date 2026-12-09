@@ -50,4 +50,11 @@ export const stories: Partial<Record<number, FieldStory>> = {
     example: ["বাড়তি বলটি প্রোটন হলে আর নিউট্রন হলে কি একই সিদ্ধান্ত হবে?","Would an extra proton and an extra neutron lead to the same identification?"],
     evidence: ["মডেলে প্রোটন অপরিবর্তিত রেখে একটি নিউট্রন বাড়াও, তারপর শুরুতে ফিরে একটি প্রোটন বাড়াও। প্রতি বার মৌলের পরিচয় ও ভরসংখ্যা লেখো। রঙের অর্থ না জানলে শুধু ছবির ওপর কতটুকু ভরসা করা যায়?","Add a neutron with protons fixed. Reset and add a proton instead. Record identity and mass number each time. How much could the picture alone tell you without its key?"],
   },
+  7: {
+    title: ["চাঁদে ব্যাগ খুলল কে?","Who unpacked the bag on the Moon?"],
+    narrative: ["বুঝি একটা কল্পপরীক্ষা দিল। মুখবন্ধ স্কুলব্যাগ পৃথিবীতে স্প্রিং মিটারে ঝোলানো হলো। চাঁদে একই মিটারে সেই ব্যাগ ঝোলালে কাঁটা অনেক কম উঠল। রুবা বলল, ‘বই হারিয়েছে!’ কিন্তু ব্যাগের সিল অক্ষত।","Bujhi proposes a thought experiment. Hang a sealed schoolbag from a spring scale on Earth. Hang it from the same scale on the Moon and the reading drops. “Some books are missing!” says Ruba. The seal is still intact."],
+    invitation: ["বই না হারিয়েও পাঠ বদলাতে পারে কি? মিটারটা আসলে কী মাপছে তা কীভাবে বুঝবে?","Could the reading change with every book still inside? How could you tell what the scale measures?"],
+    example: ["একই ভর রেখে শুধু জায়গা বদলালে নিউটনের পাঠ কী হয়?","What happens to the reading in newtons if only the location changes?"],
+    evidence: ["মডেলে ব্যাগের ভর স্থির রেখে পৃথিবী ও চাঁদের পাঠ লেখো। তারপর পৃথিবীতেই ভর কমাও। দুই কারণেই পাঠ কমতে পারে—শুধু একটি পাঠ দেখে কারণ বলা যায় কি?","Keep the bag’s mass fixed in the model and record both locations. Then reduce the mass on Earth. Both changes can lower the reading. Could one reading alone identify its cause?"],
+  },
 };
