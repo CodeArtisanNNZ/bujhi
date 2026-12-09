@@ -16,7 +16,7 @@ export const stories: Partial<Record<number, FieldStory>> = {
     evidence: ["দিনের আলোয় তোলা কাছের ছবি দুটো পাশাপাশি রাখো। একটি ডানায় পালক, অন্যটিতে আঙুলের মাঝে পাতলা চামড়া। এবার নিজের প্রশ্নে ফিরে দেখো—ছবিতে তার উত্তর আছে, নাকি অন্য প্রমাণ দরকার?","Compare daylight close-ups. One wing has feathers, the other a thin membrane between long fingers. Return to your own question. Can a picture answer it, or would you need different evidence?"],
   },
   2: {
-    title: ["কালির দাগটা কোথায় গেল?","Where did the ink mark go?"],
+    title: ["রাতারাতি লম্বা শিকড়","The root that grew overnight"],
     narrative: ["রিমা জানালায় রাখা পেঁয়াজের শিকড়ের ছবি তুলেছিল। পরদিন শিকড় লম্বা, কিন্তু গতকালের ছবির কোন অংশটা বেড়েছে বোঝা যাচ্ছে না। বুঝি ছবিতে স্কেলটা দেখিয়ে বলল, ‘পুরো দৈর্ঘ্য তো জানলাম। ভেতরে কী ঘটেছে কী করে জানব?’","Rima photographed an onion root by the window. The next morning it is longer, but she cannot tell which part grew. Bujhi points to the ruler in the photo. “We know the length. What would tell us what happened inside?”"],
     invitation: ["ডগার কাছে আর একটু ওপরে কী তুলনা করলে নতুন কিছু জানতে পারবে?","What could you compare near the tip and farther up to learn something the ruler cannot tell you?"],
     example: ["সব জায়গায় কি একই সংখ্যক কোষ বিভাজনের মাঝপথে দেখা যায়?","Are equal numbers of cells caught dividing in every region?"],
@@ -57,4 +57,26 @@ export const stories: Partial<Record<number, FieldStory>> = {
     example: ["একই ভর রেখে শুধু জায়গা বদলালে নিউটনের পাঠ কী হয়?","What happens to the reading in newtons if only the location changes?"],
     evidence: ["মডেলে ব্যাগের ভর স্থির রেখে পৃথিবী ও চাঁদের পাঠ লেখো। তারপর পৃথিবীতেই ভর কমাও। দুই কারণেই পাঠ কমতে পারে—শুধু একটি পাঠ দেখে কারণ বলা যায় কি?","Keep the bag’s mass fixed in the model and record both locations. Then reduce the mass on Earth. Both changes can lower the reading. Could one reading alone identify its cause?"],
   },
+  8: {
+  "title": [
+    "চেইনে বাদামি দাগ",
+    "A brown mark on the chain"
+  ],
+  "narrative": [
+    "বৃষ্টির পর সাইকেলের চেইনে বাদামি দাগ। তানভীর বলল, ‘রাস্তার কাদা।’ ভেজা কাপড়ে কিছুটা উঠল, কিন্তু খাঁজে খসখসে স্তর রয়ে গেল। বুঝি দোকানের নতুন চেইনটা পাশে রাখল।",
+    "After the rain, Tanvir spots brown patches on his bicycle chain. “Road mud,” he says. A damp cloth lifts some of it, but a rough layer stays in the grooves. Bujhi holds a new chain alongside it."
+  ],
+  "invitation": [
+    "কাদা লেগেছে, নাকি ধাতুর ওপর নতুন পদার্থ তৈরি হয়েছে? কী প্রশ্ন করলে পার্থক্য ধরতে পারবে?",
+    "What question could distinguish deposited dirt from a new substance forming on the metal?"
+  ],
+  "example": [
+    "কাদা ছাড়াই পরিষ্কার লোহায় এমন স্তর তৈরি হতে পারে কি?",
+    "Could a similar layer form on clean iron without mud?"
+  ],
+  "evidence": [
+    "একই রকম পরিষ্কার লোহার টুকরোর একটি শুকনো আর একটি স্যাঁতসেঁতে বাতাসে রেখে কয়েক দিনের ছবি তুলনা করো। কোন ফল কাদার ব্যাখ্যাকে দুর্বল করবে?",
+    "Compare photographs of matching clean iron pieces kept in dry and damp air for several days. Which result would weaken the mud explanation?"
+  ]
+},
 };
