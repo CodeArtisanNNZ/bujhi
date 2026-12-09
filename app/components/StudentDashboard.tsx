@@ -1,5 +1,6 @@
 "use client";
 import BookTitle from "./BookTitle";
+import WeeklyStudy from "./WeeklyStudy";
 import {useLanguage} from "./useLanguage";
 import {bookTitle} from "../i18n";
 import ResponsiveImage from "./ResponsiveImage";
@@ -222,6 +223,7 @@ export default function StudentDashboard(){
       </div>
     </section>
 
+    <WeeklyStudy/>
     {panel&&<div className={styles.overlay} onMouseDown={event=>{if(event.currentTarget===event.target)setPanel(null)}}>
       <section className={styles.panel}>
         <button type="button" className={styles.closeButton} onClick={()=>setPanel(null)} aria-label="Close"><X/></button>

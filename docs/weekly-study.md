@@ -1,0 +1,5 @@
+# Weekly study journal
+Curriculum reference: https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c
+Assessment guidance: https://nctb.gov.bd/pages/notices/6922e919dbfbab28ce0abfac
+Uses the repository's 2026 textbook catalog, and transcribed Class 8 chapter guides. Other grades use textbook-linked school-defined chapter/page ranges; not full chapter-level coverage. Default core books are provisional: students select their actual electives and school exam coverage. Weekly self-checks are formative, self-marked, not official exam scores. Age, gender and location do not determine academic ability.
+A seven-day plan starts at first dashboard visit; six study days and a self-check on day seven. Missed/incorrect tasks are prioritized on the next plan. Daily streak is earned through marking a scheduled lesson complete or submitting a self-check, not login. Dhaka calendar dates. Storage uses the signed-in Supabase user's auth metadata (no schema migration or extra service); user-editable data is suitable only for personal practice, not high-stakes grading. Raw practice answers are not persisted.
