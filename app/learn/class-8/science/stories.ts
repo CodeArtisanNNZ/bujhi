@@ -145,4 +145,26 @@ export const stories: Partial<Record<number, FieldStory>> = {
     "Sketch the waterline and both parts from two positions. Trace the light from water towards the eye in the model. What result would change your first explanation?"
   ]
 },
+  12: {
+  "title": [
+    "এক ছবিতে ঝড় কোন দিকে?",
+    "Which way is the storm moving?"
+  ],
+  "narrative": [
+    "খবরে বঙ্গোপসাগরের ওপর সাদা মেঘের পাক দেখা গেল। রাফি বলল, ‘ওটা উত্তরে আসছে।’ বুঝি ছবির সময়টা ঢেকে বলল, ‘পাকটা কোথায় বলতে পারি। কিন্তু কোন দিকে যাচ্ছে বললে কী দেখে?’",
+    "The weather bulletin shows a white swirl above the Bay of Bengal. “It’s heading north,” says Rafi. Bujhi covers the timestamp. “I can point to where the swirl is. Which part tells you where it’s going?”"
+  ],
+  "invitation": [
+    "দিক বোঝার জন্য উপগ্রহের কাছে আর কী চাইবে?",
+    "What else would you ask the satellite for before stating a direction?"
+  ],
+  "example": [
+    "একই মানচিত্রে এক ঘণ্টা পর মেঘের কেন্দ্র কোথায় থাকবে?",
+    "Where will the centre appear an hour later on the same map?"
+  ],
+  "evidence": [
+    "পরপর তোলা ছবিতে উপকূলরেখা মিলিয়ে কেন্দ্র চিহ্নিত করো। কেন্দ্রের চারপাশে মেঘ ঘোরা আর কেন্দ্র সরে যাওয়ার জন্য আলাদা তীর আঁকো।",
+    "Align the coastlines in consecutive images and mark each centre. Draw separate arrows for clouds turning around the centre and for the centre moving across the map."
+  ]
+},
 };
