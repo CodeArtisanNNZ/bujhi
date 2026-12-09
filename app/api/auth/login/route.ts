@@ -1,3 +1,4 @@
+import {setSession} from "../../../lib/session";
 import {NextResponse} from "next/server";
 
 const url=process.env.SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL||"https://enaaebxrrqnyfnwigwkz.supabase.co";
@@ -14,7 +15,6 @@ export async function POST(request:Request){
  const data=await response.json();
  if(!response.ok)return NextResponse.json({error:data.error_description||data.msg||data.message||"Email or password is incorrect."},{status:response.status});
  const result=NextResponse.json({ok:true});
- result.cookies.set("bujhi_access_token",data.access_token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:data.expires_in||3600});
- if(data.refresh_token)result.cookies.set("bujhi_refresh_token",data.refresh_token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:60*60*24*30});
+ if(data.access_token)setSession(result,data);
  return result;
 }

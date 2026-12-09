@@ -1,6 +1,7 @@
 "use client";
 import BookTitle from "./BookTitle";
 import WeeklyStudy from "./WeeklyStudy";
+import StudentProfile,{type StudentProfileData} from "./StudentProfile";
 import {useLanguage} from "./useLanguage";
 import {bookTitle} from "../i18n";
 import ResponsiveImage from "./ResponsiveImage";
@@ -18,7 +19,7 @@ import {
   studentBookCatalog,studentClassKey,studentClassLabels,type NctbBook
 } from "../data/nctbBooks";
 
-type Profile={full_name?:string;role?:string;class_level?:string};
+type Profile=StudentProfileData;
 type Drink="boba"|"tea"|"coffee"|"water"|"lemonade";
 type Panel="notes"|"practice"|null;
 
@@ -35,6 +36,7 @@ export default function StudentDashboard(){
   const router=useRouter();
   const sceneRef=useRef<HTMLElement|null>(null);
   const[profile,setProfile]=useState<Profile>({class_level:"8"});
+  const[userId,setUserId]=useState("");
   const[profileReady,setProfileReady]=useState(false);
   const[selectedBookId,setSelectedBookId]=useState("");
   const[deskLightOn,setDeskLightOn]=useState(true);
@@ -51,7 +53,8 @@ export default function StudentDashboard(){
           location.replace("/login?role=student");
           return;
         }
-        const data=await response.json() as {profile?:Profile};
+        const data=await response.json() as {profile?:Profile;user?:{id:string}};
+        if(data.user?.id)setUserId(data.user.id);
         if(data.profile?.role==="teacher"){
           location.replace("/teacher-dashboard");
           return;
@@ -123,6 +126,7 @@ export default function StudentDashboard(){
   }
 
   return <main className={`${styles.page} ${deskLightOn?"":styles.pageDim}`}>
+    {userId&&<div className={styles.profileDock}><StudentProfile profile={profile} userId={userId} onSave={p=>setProfile(prev=>({...prev,...p}))}/></div>}
     <section ref={sceneRef} className={styles.referenceDesk} aria-label={`Bujhi ${studentClassLabels[classKey]} study desk`}>
       <div className={styles.dynamicClass}>
         <div className={styles.classPill}>
@@ -132,7 +136,7 @@ export default function StudentDashboard(){
       </div>
 
       <div className={styles.dynamicProfile}>
-        <span><UsersRound/></span><strong data-user-content={profile.full_name?true:undefined}>{firstName}</strong>
+        <strong data-user-content={profile.full_name?true:undefined}>{firstName}</strong>
         <button type="button" onClick={logout} aria-label="Log out"><LogOut/></button>
       </div>
 
@@ -223,7 +227,7 @@ export default function StudentDashboard(){
       </div>
     </section>
 
-    <WeeklyStudy/>
+    <WeeklyStudy key={classKey}/>
     {panel&&<div className={styles.overlay} onMouseDown={event=>{if(event.currentTarget===event.target)setPanel(null)}}>
       <section className={styles.panel}>
         <button type="button" className={styles.closeButton} onClick={()=>setPanel(null)} aria-label="Close"><X/></button>

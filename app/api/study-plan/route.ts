@@ -1,5 +1,5 @@
 
-import {cookies} from "next/headers";
+import {sessionToken} from "../../lib/session";
 import {NextResponse} from "next/server";
 import {studentClassKey} from "../../data/nctbBooks";
 import {newState,rollover,todayDhaka,applyAction,type StudyState} from "../../lib/weekly-study";
@@ -9,7 +9,7 @@ const reply=(data:object,status=200)=>NextResponse.json(data,{status,headers:{"C
 async function handle(request:Request,write:boolean){
  try{
   if(write&&(request.headers.get("origin")!==new URL(request.url).origin||request.headers.get("content-type")?.split(";")[0]!=="application/json"))return reply({error:"Invalid origin"},403);
-  const token=(await cookies()).get("bujhi_access_token")?.value;
+  const token=await sessionToken();
   if(!token)return reply({error:"Sign in again"},401);
   const headers={apikey:key,Authorization:"Bearer "+token,"Content-Type":"application/json"};
   const res=await fetch(url+"/auth/v1/user",{headers,cache:"no-store"});

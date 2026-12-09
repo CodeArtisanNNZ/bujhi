@@ -48,6 +48,7 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
  useEffect(()=>{
   const q=new URLSearchParams(window.location.search);
   setRole(q.get("role")==="teacher"?"teacher":"student");
+  if(kind==="login")void fetch("/api/me",{cache:"no-store"}).then(async r=>{if(r.ok){const d=await r.json();window.location.replace(d.profile?.role==="teacher"?"/teacher-dashboard":"/student-dashboard")}}).catch(()=>{});
  },[]);
 
  function tell(text:string){setNote(text)}

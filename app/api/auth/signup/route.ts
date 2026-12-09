@@ -1,3 +1,4 @@
+import {setSession} from "../../../lib/session";
 import {NextResponse} from "next/server";
 import {studentSignupDetails} from "../../../lib/student-signup";
 import {cookies} from "next/headers";
@@ -20,7 +21,7 @@ export async function POST(request:Request){
  if(!email||password.length<6||!fullName)return NextResponse.json({error:"Please complete all required fields."},{status:400});
  let studentDetails = {};
  if(role==="student"){
-  try { studentDetails=studentSignupDetails(body); }
+  try { studentDetails=studentSignupDetails(body); if(!body.school_name?.trim()||!body.age||!body.location?.trim())throw new Error("Enter your school, age and district."); }
   catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Invalid student details."},{status:400});}
  }
  if(awareEnabled()){
@@ -45,7 +46,6 @@ export async function POST(request:Request){
  const data=await response.json();
  if(!response.ok)return NextResponse.json({error:data.msg||data.error_description||data.message||"Could not create account."},{status:response.status});
  const result=NextResponse.json({ok:true,needsConfirmation:!data.access_token});
- if(data.access_token)result.cookies.set("bujhi_access_token",data.access_token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:data.expires_in||3600});
- if(data.refresh_token)result.cookies.set("bujhi_refresh_token",data.refresh_token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:60*60*24*30});
+ if(data.access_token)setSession(result,data);
  return result;
 }

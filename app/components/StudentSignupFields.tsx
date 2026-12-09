@@ -10,9 +10,9 @@ export default function StudentSignupFields() {
     text("Other","অন্যান্য"), text("Prefer not to say","জানাতে চাই না")
   ];
   return <>
-    <label><span>{text("School name","স্কুলের নাম")}</span><input className="plain-input" name="school_name" maxLength={160} autoComplete="organization"/></label>
-    <label><span>{text("City or district","শহর বা জেলা")}</span><input className="plain-input" name="location" maxLength={100} autoComplete="address-level2"/></label>
-    <label><span>{text("Age in years","বয়স (বছর)")}</span><input className="plain-input" name="age" type="number" inputMode="numeric" min={1} max={120} step={1}/></label>
+    <label><span>{text("School name","স্কুলের নাম")}</span><input className="plain-input" required name="school_name" maxLength={160} autoComplete="organization"/></label>
+    <label><span>{text("City or district","শহর বা জেলা")}</span><input className="plain-input" required name="location" maxLength={100} autoComplete="address-level2"/></label>
+    <label><span>{text("Age in years","বয়স (বছর)")}</span><input className="plain-input" required name="age" type="number" inputMode="numeric" min={1} max={120} step={1}/></label>
     <label><span>{text("Gender (optional)","লিঙ্গ (ঐচ্ছিক)")}</span><select className="plain-input" name="gender" defaultValue="">
       <option value="">{text("Choose an option","বেছে নাও")}</option>
       {genderOptions.map((value,i)=><option key={value} value={value}>{genders[i]}</option>)}
