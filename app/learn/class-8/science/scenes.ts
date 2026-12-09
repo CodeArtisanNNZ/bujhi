@@ -78,4 +78,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["লেবুর রস অম্লীয়। নীল লিটমাস লাল হবে।","Lemon juice is acidic. Blue litmus turns red."],["অম্লে লাল লিটমাস লালই থাকে। এবার অন্য রঙের কাগজটি ভাবো।","Red litmus stays red in acid. Consider the other strip."]],
     correct: 0,
   },
+  11: {
+    alt: ["পানিভরা গ্লাসে আংশিক ডোবানো পেন্সিল।","A pencil partly submerged in a glass of water."],
+    question: ["পেন্সিলটা না সরিয়েই বাঁকা দেখায়। কোন পথ বদলেছে?","The pencil looks bent without moving. What changed direction?"],
+    answers: [["পেন্সিলের কাঠ","The wood of the pencil"],["চোখে আসা আলোকরশ্মি","Light reaching the eye"]],
+    feedback: [["পেন্সিল তুলে দেখলে সোজাই পাবে। পানি ও বাতাসের সীমায় কী ঘটে?","The pencil is straight when lifted out. What happens at the water–air boundary?"],["পানি থেকে বাতাসে তির্যকভাবে যাওয়া আলো প্রতিসরিত হয়। তাই ডোবা অংশটি অন্য জায়গায় দেখা যায়।","Light crossing obliquely from water to air refracts. The submerged part appears displaced."]],
+    correct: 1,
+  },
 };
