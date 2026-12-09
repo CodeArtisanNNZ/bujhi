@@ -92,4 +92,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["সময় অনুযায়ী মেঘের অবস্থান মেলালে সরার দিক বোঝা যায়।","Compare cloud positions across time to infer the direction of travel."],["কপি দুটিতে অবস্থান একই। সরার দিক ধরতে সময়ের পরিবর্তন দরকার।","The copies have identical positions. To infer motion you need a time difference."]],
     correct: 0,
   },
+  13: {
+    alt: ["থালায় ভাত, ডাল, ডিম ও শাক।","A plate of rice, lentils, egg and greens."],
+    question: ["আজ ডিম নেই। এই থালার কোন খাবারটি আমিষের একটি ভালো উৎস?","No egg today. Which food on this plate is still a good protein source?"],
+    answers: [["রান্নার তেল","Cooking oil"],["ডাল","Lentils"]],
+    feedback: [["তেল প্রধানত স্নেহ দেয়। এবার শস্যদানার পাশে থাকা ডালটির কথা ভাবো।","Oil supplies mostly fat. Think about the pulses served alongside the rice."],["ডাল আমিষের পাশাপাশি শর্করা ও আঁশ দেয়। একটি খাবারে একাধিক পুষ্টি উপাদান থাকে।","Lentils supply protein as well as carbohydrate and fibre. One food can contribute several nutrients."]],
+    correct: 1,
+  },
 };
