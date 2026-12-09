@@ -36,4 +36,11 @@ export const stories: Partial<Record<number, FieldStory>> = {
     example: ["আলুর যে-কোনো অংশেই কি অঙ্কুর হয়, নাকি চোখ থাকা দরকার?","Can any part of a potato sprout, or does the piece need an eye?"],
     evidence: ["সমান আকারের চোখযুক্ত ও চোখবিহীন কয়েকটি টুকরোর পর্যবেক্ষণ তুলনা করো। আলো ও আর্দ্রতা একই রাখো। প্রথম অঙ্কুরের জায়গা চিহ্নিত করো। শিমের ক্ষেত্রে খুঁজে দেখো ভ্রূণটি কোথায় ছিল।","Compare observations of several equally sized pieces with and without eyes under the same light and moisture. Mark where shoots first appear. In the bean, look for the original position of the embryo."],
   },
+  5: {
+    title: ["টবটা ঘুরিয়ে দেওয়ার পর","After the pot was turned"],
+    narrative: ["সকালে জানালার দিকে ঝুঁকে থাকা চারার টবটি অর্ধেক ঘুরিয়ে দিল রাফি। পাঁচ মিনিট পরে পুরোনো বাঁকটা একই রইল। দুদিন পরে ডগা আবার জানালার দিকে। বুঝি দুই দিনের ছবিতে টবের আঁকা তারাচিহ্নটা মিলিয়ে দেখল।","Rafi turns a pot halfway around. Five minutes later the shoot keeps its old bend. Two days later its tip points towards the window again. Bujhi lines up a star painted on the pot in the two photos."],
+    invitation: ["পুরোনো কাণ্ড ঘুরেছে, নাকি নতুন বৃদ্ধির দিক বদলেছে—কী দেখে আলাদা করবে?","Did the old stem turn, or did new growth change direction? What observation could tell them apart?"],
+    example: ["ডগার কাছে দুই পাশের সমান দূরত্বের চিহ্ন কি পরে সমান থাকে?","Would equally spaced marks on opposite sides near the tip stay equally far apart?"],
+    evidence: ["শুরুর ও পরের বড় করা ছবি একই মাপে রাখো। কোন পাশে চিহ্নের ব্যবধান বেশি বেড়েছে দেখো। সময় লিখে রাখলে এই ধীর সাড়ার সঙ্গে স্নায়ুর দ্রুত সাড়াও তুলনা করা যায়।","Compare enlarged before-and-after photos at the same scale. See which side’s marks spread farther apart. Recording elapsed time also lets you compare this slow response with a rapid nerve response."],
+  },
 };
