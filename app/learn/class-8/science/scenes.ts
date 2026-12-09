@@ -43,4 +43,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["একটি বাঁকানো রেখার বাইরের পাশটা বেশি লম্বা। চারার বাইরের বাঁকটি কোন দিকে?","The outside of a bend is longer. Which side forms the outside of this curve?"],["ছায়ার পাশে বেশি প্রসারণ কাণ্ডকে আলোর দিকে বাঁকায়।","Greater elongation on the shaded side bends the shoot towards light."]],
     correct: 1,
   },
+  6: {
+    alt: ["রঙিন গোলক দিয়ে তৈরি পরমাণুর শিক্ষামডেল।","A classroom atom model made with coloured spheres."],
+    question: ["কেন্দ্র থেকে একটি নিউট্রন সরালাম। কোন সংখ্যাটি বদলাবে?","Remove one neutron from the nucleus. Which number changes?"],
+    answers: [["ভরসংখ্যা","Mass number"],["পারমাণবিক সংখ্যা","Atomic number"]],
+    feedback: [["ভরসংখ্যা প্রোটন ও নিউট্রনের যোগফল। একটি নিউট্রন সরালে সেটি এক কমে।","Mass number counts protons plus neutrons. Removing one neutron lowers it by one."],["পারমাণবিক সংখ্যা শুধু প্রোটন গোনে। আমি কোন কণাটি সরিয়েছিলাম?","Atomic number counts only protons. Which particle did I remove?"]],
+    correct: 0,
+  },
 };
