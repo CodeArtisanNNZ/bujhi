@@ -167,4 +167,26 @@ export const stories: Partial<Record<number, FieldStory>> = {
     "Align the coastlines in consecutive images and mark each centre. Draw separate arrows for clouds turning around the centre and for the centre moving across the map."
   ]
 },
+  13: {
+  "title": [
+    "পেট ভরেছে, তারপর?",
+    "What does “I’m full” tell us?"
+  ],
+  "narrative": [
+    "দুপুরে তৃষা ভাতের পাশে ডাল আর শাক নিল। পাশে বসা বন্ধু শুধু ভাত নিয়ে বলল, ‘আমারও তো পেট ভরেছে।’ খালি থালা দুটো দেখে বুঝি ভাবল, খাওয়া শেষ বোঝা যায়। কিন্তু খাবার দুটো দেহকে কী দিয়েছে?",
+    "At lunch Trisha serves rice, lentils and greens. Her friend eats rice and says, “I’m full too.” Looking at their empty plates, Bujhi can tell both have finished. What can the plates tell her about what each meal provided?"
+  ],
+  "invitation": [
+    "দুজনের পুষ্টি নিয়ে সিদ্ধান্তে পৌঁছানোর আগে কী জানতে চাইবে?",
+    "What would you ask before drawing a conclusion about either student’s nutrition?"
+  ],
+  "example": [
+    "সমান পরিমাণ ভাতের সঙ্গে ডাল যোগ করলে কোন পুষ্টি উপাদানের উৎস বাড়ে?",
+    "If the rice portion stays the same, what nutrient sources does adding lentils bring?"
+  ],
+  "evidence": [
+    "উপাদান ও পরিমাণ লিখে দুটি কাল্পনিক থালা তুলনা করো। ডালের আমিষ ও আঁশ চিহ্নিত করো। কোন প্রশ্নের উত্তর এক বেলার তথ্য দিয়ে দেওয়া যায়?",
+    "Compare two model plates with written ingredients and portions. Identify protein and fibre from lentils. Which questions can one lunch actually answer?"
+  ]
+},
 };
