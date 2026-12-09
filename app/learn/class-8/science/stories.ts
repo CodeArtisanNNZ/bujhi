@@ -29,4 +29,11 @@ export const stories: Partial<Record<number, FieldStory>> = {
     example: ["টেবিল স্থির রেখে একই জায়গায় রং দিলে কি রঙিন অঞ্চলটা সময়ের সঙ্গে বড় হয়?","If the table stays still, does a drop placed in the same spot spread over time?"],
     evidence: ["সমান তাপমাত্রার দুই গ্লাসে সমান রং দাও। একটি স্থির রাখো, অন্যটি একবার নাড়ো। একই সময়ে ছবি তুলো। নাড়া মেশার গতি বাড়ায় কি না এবং নাড়া ছাড়াও রং ছড়ায় কি না—দুটি ফল আলাদা করে দেখো।","Use equal drops and water at the same temperature. Leave one glass still and stir the other once. Photograph both at matching times. Separate two findings: whether stirring speeds mixing and whether colour spreads without stirring."],
   },
+  4: {
+    title: ["রান্নাঘরের আলমারিতে চারা","A shoot in the kitchen cupboard"],
+    narrative: ["আলমারি খুলতেই ইরা দেখে আলুর গায়ে গোলাপি অঙ্কুর। পাশে বাটিতে ভেজানো শিমেও একটা সাদা ডগা। সে দুটোই আঁকল, কিন্তু আলুর ছবির নিচে ‘বীজ’ লিখতে গিয়ে থামল। এখানে তো কেউ বীজ বোনেনি।","Ira opens the cupboard. A potato has pink shoots. A soaked bean in a bowl has a white tip. She sketches both, then pauses before writing “seed” beneath the potato. Nobody planted a seed here."],
+    invitation: ["নতুন গাছের শুরুর জায়গা নিয়ে ছবিদুটো তোমাকে কী প্রশ্ন করতে বাধ্য করে?","What do the two sketches make you wonder about where a new plant begins?"],
+    example: ["আলুর যে-কোনো অংশেই কি অঙ্কুর হয়, নাকি চোখ থাকা দরকার?","Can any part of a potato sprout, or does the piece need an eye?"],
+    evidence: ["সমান আকারের চোখযুক্ত ও চোখবিহীন কয়েকটি টুকরোর পর্যবেক্ষণ তুলনা করো। আলো ও আর্দ্রতা একই রাখো। প্রথম অঙ্কুরের জায়গা চিহ্নিত করো। শিমের ক্ষেত্রে খুঁজে দেখো ভ্রূণটি কোথায় ছিল।","Compare observations of several equally sized pieces with and without eyes under the same light and moisture. Mark where shoots first appear. In the bean, look for the original position of the embryo."],
+  },
 };
