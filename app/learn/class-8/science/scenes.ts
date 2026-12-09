@@ -36,4 +36,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["আলুর চোখ কাণ্ডের কুঁড়ি। পাশের শিমের চারাটি বীজের ভ্রূণ থেকে জন্মায়।","The eye is a stem bud. The neighbouring bean seedling grows from a seed embryo."],["আলু একটি স্ফীত কাণ্ড। তার গায়ে ছোট চোখগুলো খুঁজে দেখো।","A potato is a swollen stem. Look for the small eyes on its surface."]],
     correct: 0,
   },
+  5: {
+    alt: ["জানালার আলোর দিকে হেলে থাকা সবুজ চারা।","A green shoot leaning towards a sunlit window."],
+    question: ["কাণ্ডটা আলোর দিকে বাঁকতে কোন পাশ বেশি লম্বা হয়েছে?","Which side of the shoot elongated more to bend it towards the light?"],
+    answers: [["আলোর দিক","The lit side"],["ছায়ার দিক","The shaded side"]],
+    feedback: [["একটি বাঁকানো রেখার বাইরের পাশটা বেশি লম্বা। চারার বাইরের বাঁকটি কোন দিকে?","The outside of a bend is longer. Which side forms the outside of this curve?"],["ছায়ার পাশে বেশি প্রসারণ কাণ্ডকে আলোর দিকে বাঁকায়।","Greater elongation on the shaded side bends the shoot towards light."]],
+    correct: 1,
+  },
 };
