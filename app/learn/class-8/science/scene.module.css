@@ -14,3 +14,10 @@
 .notes summary{cursor:pointer;font-size:.9rem;color:var(--red);font-weight:650}
 .notes p{line-height:1.65}
 @media(max-width:720px){.scene{grid-template-columns:1fr}.picture{max-width:420px;width:100%;justify-self:center}.guide img{width:64px}}
+.story{font-size:1.03rem;line-height:1.75;margin:.9rem 0}
+.ask{display:grid;gap:.65rem;line-height:1.55}
+.ask textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.65rem;resize:vertical;max-width:100%;box-sizing:border-box}
+.inquiry{border-bottom:1px solid var(--line);padding:.65rem 0;line-height:1.55}
+.inquiry summary{cursor:pointer;font-weight:650;color:var(--red)}
+.inquiry p{margin:.6rem 0}
+.inquiry+.notes{margin-top:.7rem}
