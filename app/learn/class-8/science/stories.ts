@@ -101,4 +101,26 @@ export const stories: Partial<Record<number, FieldStory>> = {
     "Trace the drawing. Change only the switch position in the model. If the lamp lights, how well does Nila’s battery explanation hold up?"
   ]
 },
+  10: {
+  "title": [
+    "নামহীন দুই নমুনা",
+    "Two samples without labels"
+  ],
+  "narrative": [
+    "বুঝির ভার্চুয়াল ল্যাবে দুটি স্বচ্ছ নমুনার নাম ঢাকা। লাল লিটমাস দুটিতেই লাল রইল। ‘একই দ্রবণ!’ বলল ইরা। আরেক শিক্ষার্থী নীল কাগজটা তুলে নিল।",
+    "In Bujhi’s virtual lab the names of two clear samples are hidden. Red litmus stays red in both. “Same solution!” says Ira. Another student reaches for the blue strips."
+  ],
+  "invitation": [
+    "একটি পরীক্ষায় একই ফল পেলেই কি নমুনা দুটো এক? আর কী জানতে চাইবে?",
+    "Does a matching result in one test mean the samples are identical? What would you ask next?"
+  ],
+  "example": [
+    "একটি অম্লীয় আর অন্যটি নিরপেক্ষ হলেও কি প্রথম ফল একই হতো?",
+    "Could an acid and a neutral solution give the same first result?"
+  ],
+  "evidence": [
+    "নীল লিটমাসের ফল আগে অনুমান করো, পরে মডেলে মেলাও। ভিন্ন ফল কী প্রমাণ করবে? একই ফল পেলেও কি দ্রবণের সঠিক নাম জানা যাবে?",
+    "Predict the blue-litmus results, then compare with the model. What would different results establish? Could matching results reveal the exact substances?"
+  ]
+},
 };
