@@ -64,4 +64,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["লোহা পানি ও অক্সিজেনের উপস্থিতিতে বিক্রিয়া করে মরিচা তৈরি করেছে।","Iron reacted in the presence of water and oxygen to form rust."],["ঘষে সরানো ভৌত কাজ। প্রশ্নটি ভেবে দেখো স্তরটি কীভাবে তৈরি হয়েছিল।","Scraping is physical. Think about how the layer formed before it was scraped."]],
     correct: 0,
   },
+  9: {
+    alt: ["ব্যাটারি ও বাতির বর্তনীতে নিচের সুইচটি খোলা।","A battery and lamp circuit with an open switch at the bottom."],
+    question: ["নিচের ফাঁকটা দেখো। বাতি জ্বালাতে কী লাগবে?","Look at the gap at the bottom. What does the lamp need to light?"],
+    answers: [["শুধু লম্বা তার","Just a longer wire"],["অন্য প্রান্তে ফেরার পূর্ণ পথ","A complete return path"]],
+    feedback: [["তার যতই লম্বা হোক, পথ খোলা থাকলে স্থায়ী ধারা চলবে না।","However long the wire is, an open path cannot sustain current."],["সুইচ বন্ধ করলে ফাঁকটি জোড়া লাগে। তখন ব্যাটারি থেকে বাতি হয়ে ফেরার পথ সম্পূর্ণ।","Closing the switch bridges the gap and completes the path through the lamp and back to the battery."]],
+    correct: 1,
+  },
 };
