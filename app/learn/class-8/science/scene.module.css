@@ -1,0 +1,16 @@
+.scene{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,32px);margin-bottom:24px;padding:clamp(12px,2vw,22px);border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink)}
+.picture{overflow:hidden;border-radius:12px;background:#e5dcc4;aspect-ratio:1}
+.picture img{display:block;width:100%;height:100%;object-fit:cover}
+.dialog{min-width:0}
+.guide{display:flex;align-items:center;gap:10px}
+.guide img{width:clamp(55px,7vw,86px);height:auto;flex:none}
+.guide span{font-weight:700;color:var(--red);font-size:.85rem}
+.guide h2{margin:.25rem 0;font-size:clamp(1.12rem,2vw,1.55rem);line-height:1.4}
+.choices{display:grid;gap:8px;margin:16px 0}
+.choices button{text-align:start;font:inherit;font-weight:600;line-height:1.5;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:.6rem .9rem;cursor:pointer}
+.choices button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 3px 0 var(--red)}
+.choices button:focus-visible,.notes summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.feedback{line-height:1.65;font-size:.95rem;margin:.5rem 0 1rem}
+.notes summary{cursor:pointer;font-size:.9rem;color:var(--red);font-weight:650}
+.notes p{line-height:1.65}
+@media(max-width:720px){.scene{grid-template-columns:1fr}.picture{max-width:420px;width:100%;justify-self:center}.guide img{width:64px}}
