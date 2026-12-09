@@ -43,4 +43,11 @@ export const stories: Partial<Record<number, FieldStory>> = {
     example: ["ডগার কাছে দুই পাশের সমান দূরত্বের চিহ্ন কি পরে সমান থাকে?","Would equally spaced marks on opposite sides near the tip stay equally far apart?"],
     evidence: ["শুরুর ও পরের বড় করা ছবি একই মাপে রাখো। কোন পাশে চিহ্নের ব্যবধান বেশি বেড়েছে দেখো। সময় লিখে রাখলে এই ধীর সাড়ার সঙ্গে স্নায়ুর দ্রুত সাড়াও তুলনা করা যায়।","Compare enlarged before-and-after photos at the same scale. See which side’s marks spread farther apart. Recording elapsed time also lets you compare this slow response with a rapid nerve response."],
   },
+  6: {
+    title: ["লেবেল খসে যাওয়া মডেল","The model with a missing label"],
+    narrative: ["বিজ্ঞান মেলায় দুটি পরমাণুর মডেলের নাম খুলে পড়েছে। একটির কেন্দ্রে অন্যটির চেয়ে একটি বল বেশি। ‘তাহলে মৌলও আলাদা,’ বলল একজন। বুঝি বলল, ‘আগে রঙের চাবিটা দেখি। সব বল কি একই জিনিস বোঝায়?’","At the science fair two atom models have lost their labels. One nucleus has one more bead than the other. “Different elements, then,” says a visitor. Bujhi looks for the colour key. “Do all the beads stand for the same thing?”"],
+    invitation: ["নাম ফেরত বসানোর আগে কোন তথ্য জানতে চাইবে? কেন?","What information would you ask for before replacing the labels, and why?"],
+    example: ["বাড়তি বলটি প্রোটন হলে আর নিউট্রন হলে কি একই সিদ্ধান্ত হবে?","Would an extra proton and an extra neutron lead to the same identification?"],
+    evidence: ["মডেলে প্রোটন অপরিবর্তিত রেখে একটি নিউট্রন বাড়াও, তারপর শুরুতে ফিরে একটি প্রোটন বাড়াও। প্রতি বার মৌলের পরিচয় ও ভরসংখ্যা লেখো। রঙের অর্থ না জানলে শুধু ছবির ওপর কতটুকু ভরসা করা যায়?","Add a neutron with protons fixed. Reset and add a proton instead. Record identity and mass number each time. How much could the picture alone tell you without its key?"],
+  },
 };
