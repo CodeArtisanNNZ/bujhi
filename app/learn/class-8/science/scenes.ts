@@ -85,4 +85,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["পেন্সিল তুলে দেখলে সোজাই পাবে। পানি ও বাতাসের সীমায় কী ঘটে?","The pencil is straight when lifted out. What happens at the water–air boundary?"],["পানি থেকে বাতাসে তির্যকভাবে যাওয়া আলো প্রতিসরিত হয়। তাই ডোবা অংশটি অন্য জায়গায় দেখা যায়।","Light crossing obliquely from water to air refracts. The submerged part appears displaced."]],
     correct: 1,
   },
+  12: {
+    alt: ["পৃথিবীর মেঘের ওপর কক্ষপথে আবহাওয়া উপগ্রহ।","A weather satellite in orbit above clouds."],
+    question: ["ঝড় কোন দিকে সরছে বুঝতে কোন ছবি চাইবে?","Which pictures would let you track the storm’s motion?"],
+    answers: [["একই জায়গার ভিন্ন সময়ের ছবি","The same region at different times"],["একই সময়ের একই ছবির দুটি কপি","Two copies of the same instant"]],
+    feedback: [["সময় অনুযায়ী মেঘের অবস্থান মেলালে সরার দিক বোঝা যায়।","Compare cloud positions across time to infer the direction of travel."],["কপি দুটিতে অবস্থান একই। সরার দিক ধরতে সময়ের পরিবর্তন দরকার।","The copies have identical positions. To infer motion you need a time difference."]],
+    correct: 0,
+  },
 };
