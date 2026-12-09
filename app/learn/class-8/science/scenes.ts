@@ -99,4 +99,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["তেল প্রধানত স্নেহ দেয়। এবার শস্যদানার পাশে থাকা ডালটির কথা ভাবো।","Oil supplies mostly fat. Think about the pulses served alongside the rice."],["ডাল আমিষের পাশাপাশি শর্করা ও আঁশ দেয়। একটি খাবারে একাধিক পুষ্টি উপাদান থাকে।","Lentils supply protein as well as carbohydrate and fibre. One food can contribute several nutrients."]],
     correct: 1,
   },
+  14: {
+    alt: ["ধানগাছে ঘাসফড়িং ও কাছেই একটি ব্যাঙ।","A grasshopper and a frog among rice plants."],
+    question: ["ব্যাঙ ঘাসফড়িং খেলে শক্তির তীরটা কোন দিকে আঁকবে?","When a frog eats a grasshopper, which way should the energy arrow point?"],
+    answers: [["ঘাসফড়িং → ব্যাঙ","Grasshopper → frog"],["ব্যাঙ → ঘাসফড়িং","Frog → grasshopper"]],
+    feedback: [["ঘাসফড়িংয়ের দেহে সঞ্চিত শক্তির কিছু অংশ খাওয়ার মাধ্যমে ব্যাঙ পায়।","By eating the grasshopper, the frog receives some of the energy stored in its body."],["তীরটি কে কাকে ধরল তা দেখায় না। খাবারে থাকা শক্তি শেষে কার কাছে যায়?","The arrow tracks energy transfer. Which animal receives energy from the food?"]],
+    correct: 0,
+  },
 };
