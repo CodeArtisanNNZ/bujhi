@@ -50,4 +50,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["ভরসংখ্যা প্রোটন ও নিউট্রনের যোগফল। একটি নিউট্রন সরালে সেটি এক কমে।","Mass number counts protons plus neutrons. Removing one neutron lowers it by one."],["পারমাণবিক সংখ্যা শুধু প্রোটন গোনে। আমি কোন কণাটি সরিয়েছিলাম?","Atomic number counts only protons. Which particle did I remove?"]],
     correct: 0,
   },
+  7: {
+    alt: ["চাঁদের পৃষ্ঠে একটি ব্যাগ, পেছনে পৃথিবী।","A bag on the Moon with Earth in the distance."],
+    question: ["পৃথিবী থেকে একই ব্যাগ এখানে আনলে কোন মিটার কম দেখাবে?","Bring the same bag here from Earth. Which measurement decreases?"],
+    answers: [["ভর, কিলোগ্রামে","Mass in kilograms"],["ওজন, নিউটনে","Weight in newtons"]],
+    feedback: [["ব্যাগ থেকে কিছুই সরানো হয়নি। ভর একই থাকে। কোন মাপটি মহাকর্ষের ওপর নির্ভর করে?","Nothing was removed from the bag, so its mass is unchanged. Which measurement depends on gravity?"],["চাঁদে অভিকর্ষজ ত্বরণ কম। তাই একই ভরের ব্যাগের ওপর মহাকর্ষ বল কম।","The Moon’s gravitational acceleration is lower, so the force on the same mass is smaller."]],
+    correct: 1,
+  },
 };
