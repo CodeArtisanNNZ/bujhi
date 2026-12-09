@@ -127,7 +127,7 @@ export default function StudentDashboard(){
       <div className={styles.dynamicClass}>
         <div className={styles.classPill}>
           <strong>{studentClassLabels[classKey]}</strong>
-          <span>NCTB 2026 · {books.length} books</span>
+          <span>NCTB 2026 · {books.length} books</span><a href="#weekly-study" style={{color:"inherit",fontSize:12,textDecoration:"underline"}}>{language==="bn"?"সাপ্তাহিক পড়ার খাতা":"Weekly study journal"}</a>
         </div>
       </div>
 

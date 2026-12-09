@@ -19,11 +19,12 @@ export default function WeeklyStudy(){
   }catch(e){setError(e instanceof Error?e.message:"Could not load study plan")}finally{setBusy(false);inFlight.current=false}
  }
  useEffect(()=>{void request();const refresh=()=>{if(document.visibilityState==="visible")void request()};document.addEventListener("visibilitychange",refresh);const interval=window.setInterval(refresh,60000);return()=>{document.removeEventListener("visibilitychange",refresh);clearInterval(interval)}},[]);
+ useEffect(()=>{setAnswers({});setRevealed({})},[state?.week.start]);
  if(!state)return <section className={styles.sheet}><h2>{tr("Your weekly study journal","সাপ্তাহিক পড়ার খাতা")}</h2><p role="status">{error||tr("Preparing your personalized plan…","তোমার পড়ার পরিকল্পনা তৈরি হচ্ছে…")}</p>{error&&<button onClick={()=>void request()} disabled={busy}>Retry / আবার চেষ্টা</button>}</section>;
  const {week,config,grade}=state, books=studentBookCatalog[grade],day=distance(week.start,today),marks=Object.values(week.marks),score=marks.filter(Boolean).length;
  const dateLabel=(d:string)=>new Date(d+"T00:00:00Z").toLocaleDateString(bn?"bn-BD":"en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
  const bookName=(id:string)=>{const b=books.find(x=>x.id===id);return bn?b?.title:b?.englishTitle};
- return <section className={styles.sheet} aria-label="Weekly study plan">
+ return <section id="weekly-study" className={styles.sheet} aria-label="Weekly study plan">
   <header className={styles.header}><div><small>BUJHI / NCTB 2026 · {grade}</small><h2>{tr("My weekly study journal","আমার সাপ্তাহিক পড়ার খাতা")}</h2><p>{dateLabel(week.start)} – {dateLabel(addDays(week.start,6))}</p></div><div className={styles.streak}><b>🔥 {streak(state.days,today)}</b><span>{tr("Day streak","দিনের ধারাবাহিকতা")}</span></div></header>
   <div className={styles.stats}><div><b>{week.done.length}/{week.tasks.length}</b><span>{tr("Lessons completed","পাঠ শেষ")}</span></div><div><b>{marks.length?Math.round(score/marks.length*100)+"%":"—"}</b><span>{tr("Self-check score","নিজের যাচাই")}</span></div><div><b>{state.review.length}</b><span>{tr("To revisit","আবার পড়তে হবে")}</span></div></div>
   <progress max={Math.max(1,week.tasks.length)} value={week.done.length} aria-label="Weekly completion"/>

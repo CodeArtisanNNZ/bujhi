@@ -23,7 +23,15 @@ export function cleanConfig(grade:StudentClassKey,raw:unknown):Config{
  const books=Array.isArray(r.books)?[...new Set(r.books.filter(b=>typeof b==="string"&&allowed.includes(b)))]:[];
  if(!books.length)throw Error("Choose at least one subject");
  const scope:Record<string,string>={};
- for(const b of books){const s=r.scope?.[b];if(typeof s==="string"&&s.trim())scope[b]=s.trim().slice(0,100)}
+ for(const b of books){const s=r.scope?.[b];if(typeof s==="string"&&s.trim()){
+  const value=s.trim().slice(0,100);
+  const all=grade==="8"?studyBooks.find(x=>x.id===b)?.entries||[]:[];
+  if(all.length){
+   if(!/^\d+(?:\s*[-,]\s*\d+)*$/.test(value))throw Error("Use chapter numbers, e.g. 1-3,5, for "+b);
+   for(const segment of value.split(",")){const [a,z]=segment.split("-").map(Number);if(a<1||a>all.length||(z!==undefined&&(z<a||z>all.length)))throw Error("Chapter range is outside the textbook: "+b)}
+  }
+  scope[b]=value;
+ }}
  return {books,midterm:validDate(r.midterm)?r.midterm:"",final:validDate(r.final)?r.final:"",scope};
 }
 function entries(grade:StudentClassKey,book:string,scope:string|undefined){
@@ -39,7 +47,13 @@ export function makeWeek(s:StudyState,start:string):Week{
  const weeks=deadline?Math.max(1,Math.ceil(distance(start,deadline)/7)):12;
  const queues=s.config.books.map(book=>{
   const e=entries(s.grade,book,s.config.scope[book]);const catalog=studentBookCatalog[s.grade].find(b=>b.id===book)!;
-  if(!e.length)return [{id:book+":textbook",book,chapter:0,title:s.config.scope[book]||catalog.title,day:0,href:catalog.pdfPath,revision:false}];
+  if(!e.length){
+   const sections=(s.config.scope[book]||"").split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+   const units=sections.length?sections:[catalog.title];
+   const all=units.map((title,index)=>({id:book+":textbook:"+index,book,chapter:0,title,day:0,href:catalog.pdfPath,revision:s.review.includes(book+":textbook:"+index)}));
+   const pending=all.filter(t=>!s.learned.includes(t.id)||s.review.includes(t.id));
+   return (pending.length?pending.sort((a,b)=>Number(b.revision)-Number(a.revision)):all).slice(0,Math.min(3,Math.max(1,Math.ceil(units.length/weeks))));
+  }
   const remaining=e.filter(x=>!s.learned.includes(book+":"+x.number)||s.review.includes(book+":"+x.number));
   const ordered=[...remaining.filter(x=>s.review.includes(book+":"+x.number)),...remaining.filter(x=>!s.review.includes(book+":"+x.number))];
   const count=Math.max(1,Math.ceil(ordered.length/weeks));
