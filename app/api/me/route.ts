@@ -1,3 +1,4 @@
+import {studentFields} from "../../lib/student-signup";
 import {cookies} from "next/headers";
 import {NextResponse} from "next/server";
 
@@ -21,9 +22,12 @@ export async function GET(){
   class_level:metadata.class_level??null,
   subject:metadata.subject??null
  };
+ const profile=storedProfile||fallbackProfile;
+ const studentDetails=profile.role==="student"
+  ?Object.fromEntries(studentFields.map(field=>[field,metadata[field]??null])):{};
  return NextResponse.json({
   user:{id:user.id,email:user.email},
-  profile:storedProfile||fallbackProfile,
+  profile:{...profile,...studentDetails},
   profileSource:storedProfile?"profiles":"auth_metadata"
  });
 }

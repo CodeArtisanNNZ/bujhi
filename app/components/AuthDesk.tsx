@@ -1,4 +1,7 @@
 "use client";
+import signupStyles from "./student-signup.module.css";
+import StudentSignupFields from "./StudentSignupFields";
+import {studentFields} from "../lib/student-signup";
 import ResponsiveImage from "./ResponsiveImage";
 import Link from "next/link";
 import {useTheme} from "./SiteShell";
@@ -76,8 +79,11 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
   setLoading(true);
   try{
    const endpoint=kind==="signup"?"/api/auth/signup":"/api/auth/login";
+   const fields = new FormData(e.currentTarget);
+   const studentDetails = kind==="signup" && role==="student"
+    ? Object.fromEntries(studentFields.map(key=>[key,fields.get(key)])) : {};
    const payload=kind==="signup"
-    ?{email:cleanEmail,password,fullName:fullName.trim(),role,classLevel,subject:subject.trim(),...(awareAuthEnabled?{otp}:{})}
+    ?{email:cleanEmail,password,fullName:fullName.trim(),role,classLevel,...studentDetails,subject:subject.trim(),...(awareAuthEnabled?{otp}:{})}
     :{email:cleanEmail,password};
 
    const response=await fetch(endpoint,{
@@ -151,7 +157,7 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
  return <main className={`auth-page ${light?"lamp-on":"lamp-off"}`}>
 
 
-  <section className="desk-scene">
+  <section className={`desk-scene ${role==="student"?signupStyles.studentScene:""}`}>
    <ResponsiveImage loading="eager" fetchPriority="high" sizes="100vw" className="desk-art desk-art-desktop" src="/auth-desk-clean.png" alt="A study desk with a lamp, globe and books"/>
    <ResponsiveImage loading="eager" fetchPriority="high" sizes="100vw" className="desk-art desk-art-mobile" src="/auth-desk-mobile.webp" alt="A warm study desk with a red lamp, globe, books and plant"/>
 
@@ -182,6 +188,7 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
      <label><span>Password</span><div><LockKeyhole/><input required type={show?"text":"password"} minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters"/><button type="button" onClick={()=>setShow(!show)} aria-label="Show password">{show?<EyeOff/>:<Eye/>}</button></div></label>
 
      {role==="student"&&<label><span>Class</span><select className="plain-input" value={classLevel} onChange={e=>setClassLevel(e.target.value)}><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9 · uses Class 9 to 10 books</option><option value="10">Class 10 · uses Class 9 to 10 books</option></select></label>}
+     {role==="student"&&<StudentSignupFields/>}
      {role==="teacher"&&<label><span>Subject</span><input className="plain-input" value={subject} onChange={e=>setSubject(e.target.value)} placeholder="For example: Science"/></label>}
 
      {error&&<p className="auth-error">{error}</p>}

@@ -1,0 +1,8 @@
+@media (min-width: 901px) {
+  .studentScene > article {
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin: 24px 5vw 24px auto;
+  }
+}

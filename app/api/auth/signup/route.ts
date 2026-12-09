@@ -1,4 +1,5 @@
 import {NextResponse} from "next/server";
+import {studentSignupDetails} from "../../../lib/student-signup";
 import {cookies} from "next/headers";
 import {awareEnabled,normalizeEmail,readChallenge,callAware,challengeCookie,challengeOptions,sameOrigin,response as awareResponse} from "../../../lib/aware-auth";
 
@@ -17,6 +18,11 @@ export async function POST(request:Request){
  const classLevel=role==="student"?String(body.classLevel||"8"):null;
  const subject=role==="teacher"?String(body.subject||"").trim():null;
  if(!email||password.length<6||!fullName)return NextResponse.json({error:"Please complete all required fields."},{status:400});
+ let studentDetails = {};
+ if(role==="student"){
+  try { studentDetails=studentSignupDetails(body); }
+  catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Invalid student details."},{status:400});}
+ }
  if(awareEnabled()){
   const code=body.otp;
   if(typeof code!=="string"||!/^\d{6}$/.test(code))return awareResponse({error:"Enter your six-digit verification code."},400);
@@ -34,7 +40,7 @@ export async function POST(request:Request){
  const response=await fetch(`${url}/auth/v1/signup`,{
   method:"POST",
   headers:{"Content-Type":"application/json",apikey:key},
-  body:JSON.stringify({email,password,data:{full_name:fullName,role,class_level:classLevel,subject}})
+  body:JSON.stringify({email,password,data:{full_name:fullName,role,class_level:classLevel,subject,...studentDetails}})
  });
  const data=await response.json();
  if(!response.ok)return NextResponse.json({error:data.msg||data.error_description||data.message||"Could not create account."},{status:response.status});
