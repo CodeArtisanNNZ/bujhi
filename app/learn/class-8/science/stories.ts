@@ -123,4 +123,26 @@ export const stories: Partial<Record<number, FieldStory>> = {
     "Predict the blue-litmus results, then compare with the model. What would different results establish? Could matching results reveal the exact substances?"
   ]
 },
+  11: {
+  "title": [
+    "ভাঙেনি যে পেন্সিল",
+    "The pencil that never broke"
+  ],
+  "narrative": [
+    "গ্লাসে পেন্সিল রেখে লাবণী আঁকতে বসেছে। পানির কিনারায় পেন্সিলটা যেন এক পাশে সরে গেছে। তুলে দেখল একদম সোজা। আবার ডোবাতেই একই দৃশ্য। এবার সে পেন্সিল ধরল না, শুধু নিজের চোখের জায়গা বদলাল।",
+    "Laboni sketches a pencil standing in water. At the waterline it seems to jump sideways. She lifts it out. Perfectly straight. Back in the water, the jump returns. This time she moves only her eyes."
+  ],
+  "invitation": [
+    "বস্তু বদলেছে, নাকি দেখার অবস্থা বদলেছে? কোন প্রশ্নটি পরীক্ষা করবে?",
+    "What could you ask to distinguish a change in the object from a change in how you see it?"
+  ],
+  "example": [
+    "পেন্সিল ও গ্লাস স্থির রেখে দেখার কোণ বদলালে আপাত সরণ কি বদলায়?",
+    "Does the apparent shift change when only the viewing angle changes?"
+  ],
+  "evidence": [
+    "দুটি অবস্থান থেকে পানির রেখা ও পেন্সিলের দুই অংশ আঁকো। মডেলে পানি থেকে চোখে আসা রশ্মির পথ অনুসরণ করো। কোন ফল তোমার প্রথম ব্যাখ্যা বদলাবে?",
+    "Sketch the waterline and both parts from two positions. Trace the light from water towards the eye in the model. What result would change your first explanation?"
+  ]
+},
 };
