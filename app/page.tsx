@@ -65,18 +65,97 @@ export default function Home(){
    </article></div>
   </section>
   <section className="touch-strip"><button onClick={openRandomThought} title="Open one of 1,000 learning facts"><BookOpen/><span>Open a thought</span></button><button onClick={openRandomQuiz}><Brain/><span>Try a hidden quiz</span></button><button onClick={openRandomThought} title="Find one of 1,000 tiny facts"><span>Find a tiny fact</span></button><button onClick={()=>{location.href="/login?role=student"}}><FlaskConical/><span>Open your learning desk</span></button></section>
-  <section className="promise" data-no-translate>
-   <p className="eyebrow">{thoughtLang==="bn"?"পাঠ্যবইয়ের বাইরেও শেখা":"Learning beyond the textbook"}</p>
-   <h2>{thoughtLang==="bn"?"এমন পাঠ, যা বইয়ের বাইরেও যায়।":"Lessons that go beyond the book."}</h2>
-   <div>
-    <article><b>01</b><h3>{thoughtLang==="bn"?"দেখুন":"See it"}</h3><p>{thoughtLang==="bn"?"কঠিন বিষয়কে এমন দৃশ্যে দেখুন, যা ধাপে ধাপে সহজে অনুসরণ করা যায়।":"Turn difficult topics into visuals you can actually follow."}</p></article>
-    <article><b>02</b><h3>{thoughtLang==="bn"?"বুঝুন":"Understand it"}</h3><p>{thoughtLang==="bn"?"প্রতিটি পাঠকে এমন উদাহরণের সঙ্গে মিলিয়ে বুঝুন, যা ধারণাটিকে আরও পরিষ্কার করে।":"Connect each lesson to examples that make the idea clearer."}</p></article>
-    <article><b>03</b><h3>{thoughtLang==="bn"?"চেষ্টা করুন":"Try it"}</h3><p>{thoughtLang==="bn"?"ছোট ছোট কাজের মাধ্যমে শেখা বিষয়কে আরও ভালোভাবে মনে রাখুন।":"Use small activities to make what you learned stick."}</p></article>
-   </div>
-   <Link href="/about">{thoughtLang==="bn"?"কেন বুঝি?":"Why Bujhi? exists"} <ArrowRight/></Link>
-  </section>
+  <LearningExperiment bangla={thoughtLang==="bn"}/>
   <footer className="site-footer"><div className="bujhi-brand-lockup"><Link className="brand" href="/"><ResponsiveImage sizes="38px" src="/optimized/bujhi-icon-96.webp" alt=""/>Bujhi</Link><CivicEngagementMark/></div><p>Built around the way students actually learn.</p><nav className="site-socials" aria-label="Bujhi social media"><a href="https://www.facebook.com/profile.php?id=61595613561444" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.instagram.com/projectbujhi/" target="_blank" rel="noopener noreferrer">Instagram</a></nav><div className={styles.footerMeta}><span className={styles.visitorStats} role="status" aria-live="polite" title={thoughtLang==="bn"?"গণনা শুরু হওয়ার পর থেকে পেজ খোলা ও একই ব্রাউজারের আনুমানিক ইউনিক সংখ্যা।":"Counts start from this counter launch. Unique means a browser keeping the same first-party cookie."}>{visitorStats?(thoughtLang==="bn"?`পেজ খোলা: ${visitorStats.opens.toLocaleString("bn-BD")} · ইউনিক ব্রাউজার: ${visitorStats.uniqueBrowsers.toLocaleString("bn-BD")}`:`Page opens: ${visitorStats.opens.toLocaleString()} · Unique browsers: ${visitorStats.uniqueBrowsers.toLocaleString()}`):(visitorUnavailable?(thoughtLang==="bn"?"ভিজিটর পরিসংখ্যান পাওয়া যাচ্ছে না":"Visitor stats unavailable"):(thoughtLang==="bn"?"ভিজিটর পরিসংখ্যান দেখা হচ্ছে…":"Checking visitor statistics…"))}</span><span>© 2026 Bujhi?</span></div></footer>
   {quiz&&<div className="modal" onMouseDown={e=>{if(e.target===e.currentTarget){setQuiz(false);setAnswer(null)}}}><section data-no-translate><button className="close" onClick={()=>{setQuiz(false);setAnswer(null)}}><X/></button><div className="quiz-meta"><p className="eyebrow">{thoughtLang==="bn"?"গোপন ডেস্ক কুইজ":"Hidden desk quiz"}</p><span>{thoughtLang==="bn"?currentQuiz.categoryBn:currentQuiz.categoryEn} · {String(quizIndex+1).padStart(4,"0")} / 1000</span></div><h2>{thoughtLang==="bn"?currentQuiz.questionBn:currentQuiz.questionEn}</h2>{(thoughtLang==="bn"?currentQuiz.optionsBn:currentQuiz.optionsEn).map((item,i)=><button disabled={answer!==null} className={`quiz-option ${answer!==null?(i===currentQuiz.correct?"correct":answer===i?"wrong":""):""}`} key={`${quizIndex}-${i}`} onClick={()=>setAnswer(i)}>{item}</button>)}{answer!==null&&<div className={`result ${answer===currentQuiz.correct?"result-correct":"result-wrong"}`}><strong>{answer===currentQuiz.correct?(thoughtLang==="bn"?"ঠিক!":"Correct!"):(thoughtLang==="bn"?"আরেকটু ভাবি।":"Not quite.")}</strong><p>{thoughtLang==="bn"?currentQuiz.explanationBn:currentQuiz.explanationEn}</p></div>}<button className="quiz-next" onClick={openRandomQuiz}>{thoughtLang==="bn"?"আরেকটি কুইজ":"Another quiz"} <ArrowRight/></button></section></div>}
   {toast&&<div className="toast">{toast}</div>}
  </main>
+}
+
+function LearningExperiment({bangla}:{bangla:boolean}){
+ const [height,setHeight]=useState(50);
+ const [prediction,setPrediction]=useState<"longer"|"shorter"|null>(null);
+ const lightY=100-height*.55;
+ const shadowEnd=200+80*67/(133-lightY);
+ const t=(bn:string,en:string)=>bangla?bn:en;
+ return <section className="learning-experiment" aria-labelledby="learning-experiment-title" data-no-translate>
+  <div className="experiment-heading">
+   <span>{t("বইয়ের বাইরের পাতা","Beyond the textbook")}</span>
+   <h2 id="learning-experiment-title">{t("একটু নেড়েচেড়ে দেখি?","What happens if…?")}</h2>
+   <p>{t("উত্তর মুখস্থ করার আগে, নিজেই উত্তরটা খুঁজে দেখো।","Before memorising an answer, find it for yourself.")}</p>
+  </div>
+  <div className="experiment-spread">
+   <div className="experiment-figure">
+    <div className="figure-label"><span>{t("আজকের ছোট্ট পরীক্ষা","A little experiment")}</span><span>{t("আলো ও ছায়া","Light & shadow")}</span></div>
+    <svg className="shadow-diagram" viewBox="0 0 390 236" role="img" aria-label={t("আলোর উচ্চতা বদলালে ছায়ার দৈর্ঘ্য বদলায়","The shadow changes length as the light source moves")}>
+     <defs>
+      <pattern id="experiment-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#b3a18b" strokeWidth=".5" opacity=".36"/></pattern>
+      <radialGradient id="experiment-glow"><stop stopColor="#ffdb87" stopOpacity=".8"/><stop offset="1" stopColor="#ffdb87" stopOpacity="0"/></radialGradient>
+     </defs>
+     <rect width="390" height="236" fill="#f9f1e1"/>
+     <rect width="390" height="236" fill="url(#experiment-grid)"/>
+     <path d="M120 28V200" stroke="#a99a84" strokeDasharray="3 5" fill="none"/>
+     <path d={`M120 ${lightY}L${shadowEnd} 200H200Z`} fill="#edbd59" opacity=".26"/>
+     <path d={`M120 ${lightY}L${shadowEnd} 200`} stroke="#b26a20" strokeWidth="1.5" strokeDasharray="5 4" fill="none"/>
+     <path d={`M120 ${lightY}L200 200`} stroke="#b26a20" strokeWidth="1" opacity=".65"/>
+     <circle cx="120" cy={lightY} r="34" fill="url(#experiment-glow)"/>
+     <circle cx="120" cy={lightY} r="8" fill="#ffcb51" stroke="#ad681e" strokeWidth="1.5"/>
+     <path d="M22 200H368" stroke="#756657" strokeWidth="1.5"/>
+     <path d={`M200 200H${shadowEnd}`} stroke="#6b3126" strokeWidth="8" strokeLinecap="round"/>
+     <path d="M200 197V145" stroke="#a4291b" strokeWidth="10" strokeLinecap="round"/>
+     <path d="M195 145L200 133L205 145Z" fill="#c39c66"/><path d="M198 138L200 133L202 138Z" fill="#382b23"/>
+     <path d={`M200 214v7m0-3H${shadowEnd}m0-4v7`} stroke="#8f3227" strokeWidth="1" fill="none"/>
+     <text x={(200+shadowEnd)/2} y="233" textAnchor="middle" fill="#7c3228" fontSize="10" fontFamily="inherit">{t("ছায়া","Shadow")}</text>
+     <text x="120" y="17" textAnchor="middle" fill="#6f5540" fontSize="11" fontFamily="inherit">{t("আলোর উৎস","Light source")}</text>
+    </svg>
+    <div className="experiment-control">
+     <label htmlFor="experiment-light">{t("আলোটা ওপরে-নিচে সরাও","Move the light up and down")}</label>
+     <input id="experiment-light" type="range" min="0" max="100" value={height} onChange={e=>setHeight(Number(e.target.value))} aria-valuetext={t(`আলোর উচ্চতা ${height.toLocaleString("bn-BD")} শতাংশ`,`Light height ${height} percent`)}/>
+     <div className="range-labels"><span>{t("নিচে","Lower")}</span><span>{t("ওপরে","Higher")}</span></div>
+    </div>
+   </div>
+   <div className="experiment-notes">
+    <div className="mascot-note"><img src="/mascot/bujhi-pointer-320.webp" alt="" width="320" height="390" loading="lazy"/><p>{t("বলো তো, আলোটা নিচে নামালে ছায়া কী হবে?","Can you guess what happens to the shadow when the light moves lower?")}</p></div>
+    <div className="prediction" role="group" aria-label={t("তোমার অনুমান","Your prediction")}>
+     <button type="button" aria-pressed={prediction==="longer"} onClick={()=>setPrediction("longer")}>{t("লম্বা হবে","It gets longer")}</button>
+     <button type="button" aria-pressed={prediction==="shorter"} onClick={()=>setPrediction("shorter")}>{t("ছোট হবে","It gets shorter")}</button>
+    </div>
+    <p className="experiment-feedback" aria-live="polite">{prediction===null?t("একটা উত্তর বেছে নাও, তারপর আলো সরিয়ে মিলিয়ে দেখো।","Make a prediction, then move the light to test it."):prediction==="longer"?t("ঠিক ধরেছ! আলো নিচে নামলে ছায়া লম্বা হয়।","Exactly! Lowering the light makes the shadow longer."):t("আবার দেখো—আলো নিচে নামিয়ে ছায়ার দৈর্ঘ্য খেয়াল করো।","Try again—lower the light and watch the length of the shadow.")}</p>
+    <div className="margin-note"><h3>{t("এমন হয় কেন?","Why does that happen?")}</h3><p>{t("আলো সরলরেখায় চলে। আলোর উৎস নিচে নামলে পেন্সিলের মাথা ছুঁয়ে যাওয়া আলোকরশ্মি মাটিতে আরও দূরে পৌঁছায়। তাই ছায়া লম্বা হয়।","Light travels in straight lines. As the source moves lower, the ray passing the pencil’s tip reaches farther along the ground. The shadow grows longer.")}</p></div>
+   </div>
+  </div>
+  <div className="experiment-end"><p>{t("দেখা, বোঝা, চেষ্টা করা—একই পাঠে।","See it, make sense of it, try it—all in the same lesson.")}</p><Link href="/about">{t("কেন বুঝি?","Why Bujhi?")} <ArrowRight size={18}/></Link></div>
+  <style jsx>{`
+   .learning-experiment{max-width:1180px;margin:auto;padding:clamp(68px,8vw,110px) max(20px,3vw);color:var(--ink)}
+   .experiment-heading{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:end;margin-bottom:30px}
+   .experiment-heading>span{grid-column:1/-1;color:var(--red);font-size:.79rem;font-weight:700;letter-spacing:.06em}
+   .experiment-heading h2{font:600 clamp(2.2rem,4.8vw,4.5rem)/1.12 "Fraunces","Bujhi Bangla",serif;letter-spacing:-.035em;margin:12px 0 0}
+   .experiment-heading>p{font-size:1.05rem;line-height:1.75;color:var(--muted);max-width:380px;margin:0 0 4px}
+   .experiment-spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);border:1px solid #c9b8a2;background:#fff9ed;color:#30241c;box-shadow:4px 5px 0 #d2bda53b;position:relative}
+   .experiment-figure{min-width:0;padding:clamp(16px,3vw,32px);border-right:1px solid #cfbba2}
+   .figure-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;font-size:.78rem;color:#765c49;font-weight:700;margin-bottom:12px}
+   .figure-label span:first-child{color:#9b2018}
+   .shadow-diagram{display:block;width:100%;height:auto;border:1px solid #ddc9ac}
+   .experiment-control{padding:18px 3px 2px}
+   .experiment-control label{display:block;font-weight:700;font-size:.95rem}
+   .experiment-control input{display:block;width:100%;height:32px;accent-color:#990000;cursor:ew-resize;margin:8px 0 0}
+   .range-labels{display:flex;justify-content:space-between;color:#775f4d;font-size:.78rem}
+   .experiment-notes{min-width:0;padding:clamp(20px,3.5vw,40px);background:repeating-linear-gradient(0deg,transparent 0 31px,#d7c4a722 32px),#f6e9d4}
+   .mascot-note{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:18px}
+   .mascot-note img{width:72px;height:auto;object-fit:contain}
+   .mascot-note p{font:600 clamp(1.1rem,1.65vw,1.45rem)/1.5 "Fraunces","Bujhi Bangla",serif;margin:0;color:#87261f}
+   .prediction{display:flex;flex-wrap:wrap;gap:8px}
+   .prediction button{padding:10px 13px;min-height:44px;border:1px solid #9f5a46;background:#fff9ed;color:#79231a;font-weight:700;text-align:left;border-radius:2px}
+   .prediction button:hover,.prediction button[aria-pressed=true]{background:#91251d;color:#fff9ed;border-color:#91251d}
+   .prediction button:focus-visible,.experiment-control input:focus-visible{outline:2px solid #91251d;outline-offset:3px}
+   .experiment-feedback{min-height:3.5em;font-size:.91rem;line-height:1.65;margin:12px 0 22px;color:#604a3c}
+   .margin-note{border-top:1px solid #b89b7e;padding-top:15px}
+   .margin-note h3{font:600 1.3rem/1.4 "Fraunces","Bujhi Bangla",serif;color:#86251d;margin:0 0 8px}
+   .margin-note p{font-size:.95rem;line-height:1.8;margin:0;color:#48382c}
+   .experiment-end{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+   .experiment-end p{margin:0;color:var(--muted);line-height:1.6}
+   .experiment-end :global(a){display:inline-flex;align-items:center;gap:7px;color:var(--red);font-weight:700;border-bottom:1px solid currentColor;padding:5px 0}
+   @media(max-width:760px){.experiment-heading{grid-template-columns:1fr;gap:8px}.experiment-heading>p{margin:4px 0 0}.experiment-spread{grid-template-columns:1fr}.experiment-figure{border-right:0;border-bottom:1px solid #cfbba2}.experiment-feedback{min-height:0}.mascot-note{grid-template-columns:56px minmax(0,1fr)}.mascot-note img{width:56px}}
+  `}</style>
+ </section>
 }
