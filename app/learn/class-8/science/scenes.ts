@@ -71,4 +71,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["তার যতই লম্বা হোক, পথ খোলা থাকলে স্থায়ী ধারা চলবে না।","However long the wire is, an open path cannot sustain current."],["সুইচ বন্ধ করলে ফাঁকটি জোড়া লাগে। তখন ব্যাটারি থেকে বাতি হয়ে ফেরার পথ সম্পূর্ণ।","Closing the switch bridges the gap and completes the path through the lamp and back to the battery."]],
     correct: 1,
   },
+  10: {
+    alt: ["লেবু, নমুনা ও লাল-নীল নির্দেশক কাগজ।","Lemon, samples and red and blue indicator strips."],
+    question: ["লেবুর রসে কোন কাগজের রং বদলানো দেখবে?","Which paper would change colour in lemon juice?"],
+    answers: [["নীল লিটমাস","Blue litmus"],["লাল লিটমাস","Red litmus"]],
+    feedback: [["লেবুর রস অম্লীয়। নীল লিটমাস লাল হবে।","Lemon juice is acidic. Blue litmus turns red."],["অম্লে লাল লিটমাস লালই থাকে। এবার অন্য রঙের কাগজটি ভাবো।","Red litmus stays red in acid. Consider the other strip."]],
+    correct: 0,
+  },
 };
