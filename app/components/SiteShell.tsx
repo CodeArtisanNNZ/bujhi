@@ -12,11 +12,15 @@ type Theme="light"|"dark";
 type Role="student"|"teacher";
 const ThemeContext=createContext({theme:"light" as Theme,toggleTheme:()=>{}});
 export const useTheme=()=>useContext(ThemeContext);
+export type SessionView={user:{id:string};profile:{role?:string;full_name?:string;class_level?:string;school_name?:string;location?:string;age?:number;gender?:string;next_midterm_date?:string;next_final_date?:string}};
+const SessionContext=createContext<{session:SessionView|null;ready:boolean}>({session:null,ready:false});
+export const useStudentSession=()=>useContext(SessionContext);
 
 export default function SiteShell({children}:{children:React.ReactNode}){
   const [theme,setTheme]=useState<Theme>("light");
   const [open,setOpen]=useState(false);
   const [role,setRole]=useState<Role|null>(null);
+  const [session,setSession]=useState<SessionView|null>(null),[ready,setReady]=useState(false);
   const [lang,setLang]=useState("en");
   const menuButton=useRef<HTMLButtonElement>(null);
   const header=useRef<HTMLElement>(null);
@@ -51,8 +55,8 @@ export default function SiteShell({children}:{children:React.ReactNode}){
     const controller=new AbortController();
     fetch("/api/me",{signal:controller.signal,cache:"no-store"})
       .then(response=>response.ok?response.json():null)
-      .then(data=>setRole(data?.profile?.role==="teacher"?"teacher":data?.profile?.role==="student"?"student":null))
-      .catch(()=>{});
+      .then(data=>{setSession(data);setRole(data?.profile?.role==="teacher"?"teacher":data?.profile?.role==="student"?"student":null);setReady(true)})
+      .catch(()=>{setReady(true)});
     return()=>controller.abort();
   },[path]);
 
@@ -99,8 +103,7 @@ export default function SiteShell({children}:{children:React.ReactNode}){
     {href:"/",label:bn?"হোম":"Home"},
     {href:"/about",label:bn?"আমাদের সম্পর্কে":"About Us"},
     {href:"/research",label:bn?"বুঝির পেছনের গবেষণা":"Research Behind Bujhi"},
-    {href:"/register",label:bn?"সাইন আপ":"Sign Up"},
-    {href:"/login",label:bn?"লগইন":"Login"},
+    ...(!role?[{href:"/register",label:bn?"সাইন আপ":"Sign Up"},{href:"/login",label:bn?"লগইন":"Login"}]:[]),
     ...(role==="teacher"?[{href:"/teacher-dashboard",label:bn?"শিক্ষকের ডেস্ক":"Teacher Desk"}]
       :role==="student"?[{href:"/student-dashboard",label:bn?"শিক্ষার্থীর ডেস্ক":"Student Desk"}]
       :[{href:"/login?role=student",label:bn?"শিক্ষার্থীর ডেস্ক":"Student Desk"},{href:"/login?role=teacher",label:bn?"শিক্ষকের ডেস্ক":"Teacher Desk"}])
@@ -121,7 +124,7 @@ export default function SiteShell({children}:{children:React.ReactNode}){
         </div>
       </div>
     </header>
-    <div id="bujhi-content" tabIndex={-1}>{children}</div>
+    <SessionContext.Provider value={{session,ready}}><div id="bujhi-content" tabIndex={-1}>{children}</div></SessionContext.Provider>
     <BujhiPeek/>
   </ThemeContext.Provider>;
 }

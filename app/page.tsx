@@ -1,4 +1,6 @@
 "use client";
+import {useStudentSession} from "./components/SiteShell";
+import StudentHome from "./components/StudentHome";
 import ResponsiveImage from "./components/ResponsiveImage";
 import SolarSystemPreview from "./components/SolarSystemPreview";
 import CellZoomPreview from "./components/CellZoomPreview";
@@ -16,6 +18,12 @@ import CivicEngagementMark from "./components/CivicEngagementMark";
 // Deployment refresh: Bangladesh map rotation
 let visitorCountRequested=false;
 export default function Home(){
+ const {session,ready}=useStudentSession();
+ if(!ready)return <main style={{minHeight:"60vh",display:"grid",placeItems:"center",color:"var(--muted)"}}>Bujhi…</main>;
+ if(session?.profile?.role==="student")return <StudentHome key={session.user.id} session={session}/>;
+ return <PublicHome/>;
+}
+function PublicHome(){
  const[lampOn,setLampOn]=useState(true);
  const[running,setRunning]=useState(true);const[homeDemo,setHomeDemo]=useState<"solar"|"cell"|"map"|null>(null);const[toast,setToast]=useState("");const[quiz,setQuiz]=useState(false);const[quizIndex,setQuizIndex]=useState(0);const[answer,setAnswer]=useState<number|null>(null);const[lastThoughtIndex,setLastThoughtIndex]=useState(-1);const[thoughtLang,setThoughtLang]=useState<"en"|"bn">("en");const[visitorStats,setVisitorStats]=useState<{opens:number;uniqueBrowsers:number}|null>(null);const[visitorUnavailable,setVisitorUnavailable]=useState(false);
  function note(text:string){setToast(text);window.setTimeout(()=>setToast(""),4200)}

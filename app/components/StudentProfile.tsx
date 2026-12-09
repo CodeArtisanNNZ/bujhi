@@ -2,6 +2,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import {Camera,Settings,X,UserRound} from "lucide-react";
+import SchoolLocationFields from "./SchoolLocationFields";
 import {useLanguage} from "./useLanguage";
 import {genderOptions,dhakaToday} from "../lib/student-signup";
 import styles from "./student-profile.module.css";
@@ -26,8 +27,7 @@ export default function StudentProfile({profile,userId,onSave}:{profile:StudentP
  {open&&<div className={styles.overlay} onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}><section role="dialog" aria-modal="true" aria-labelledby="student-profile-title" className={styles.dialog}><button className={styles.close} onClick={()=>setOpen(false)} aria-label="Close"><X/></button><h2 id="student-profile-title">{t("My profile","আমার প্রোফাইল")}</h2><p>{t("Make your study desk yours.","নিজের পড়ার ডেস্ক সাজিয়ে নাও।")}</p>
  <form onSubmit={save}><div className={styles.avatar}>{pendingPhoto?<img src={pendingPhoto} alt="Profile preview"/>:<UserRound size={45}/>}<label><Camera size={18}/>{t("Choose photo","ছবি বেছে নাও")}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>void image(e.target.files?.[0])}/></label>{pendingPhoto&&<button type="button" onClick={()=>setPendingPhoto("")}>{t("Remove","মুছে ফেলো")}</button>}</div><small>{t("Photo stays in this browser only. Other profile details sync to your account.","ছবি শুধু এই ব্রাউজারে থাকে। অন্য তথ্য অ্যাকাউন্টে সংরক্ষিত হয়।")}</small>
  {field("full_name",t("Full name","পুরো নাম"),"text",true)}
- {field("school_name",t("School name","স্কুলের নাম"),"text",true)}
- {field("location",t("District or city","জেলা বা শহর"),"text",true)}
+ <SchoolLocationFields initialLocation={draft.location} initialSchool={draft.school_name} onChange={(location,school_name)=>setDraft(prev=>({...prev,location,school_name}))}/>
  {field("age",t("Age","বয়স"),"number",true)}
  <label>{t("Class","শ্রেণি")}<select value={draft.class_level||"8"} onChange={e=>setDraft({...draft,class_level:e.target.value})}>{["6","7","8","9","10","9-10"].map(n=><option key={n} value={n}>{n}</option>)}</select></label>
  <label>{t("Gender (optional)","লিঙ্গ (ঐচ্ছিক)")}<select value={draft.gender||""} onChange={e=>setDraft({...draft,gender:e.target.value})}><option value="">{t("Not specified","উল্লেখ নেই")}</option>{genderOptions.map((g,i)=><option key={g} value={g}>{(bn?["নারী","পুরুষ","নন-বাইনারি","অন্যান্য","জানাতে চাই না"]:["Female","Male","Nonbinary","Other","Prefer not to say"])[i]}</option>)}</select></label>
