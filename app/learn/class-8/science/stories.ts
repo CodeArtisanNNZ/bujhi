@@ -79,4 +79,26 @@ export const stories: Partial<Record<number, FieldStory>> = {
     "Compare photographs of matching clean iron pieces kept in dry and damp air for several days. Which result would weaken the mud explanation?"
   ]
 },
+  9: {
+  "title": [
+    "ব্যাটারি নতুন, বাতি নিভে",
+    "A new battery and a dark lamp"
+  ],
+  "narrative": [
+    "স্কুলের প্রদর্শনীতে ব্যাটারি বদলানোর পরও ছোট বাতিটা জ্বলল না। নীলা আরেকটা ব্যাটারি আনতে যাচ্ছিল। বুঝি বর্তনীর ছবিতে আঙুল রাখল, ‘তারটা কোথায় গিয়ে থেমেছে দেখেছ?’",
+    "At the school exhibition a miniature lamp stays dark even after Nila fits a new battery. She reaches for another one. Bujhi puts a finger on the circuit drawing. “Have you followed the wire all the way round?”"
+  ],
+  "invitation": [
+    "কোন অংশ বদলানোর আগে কী জানতে চাইবে?",
+    "What would you ask before replacing anything?"
+  ],
+  "example": [
+    "ব্যাটারির এক প্রান্ত থেকে বাতি হয়ে আরেক প্রান্তে অবিচ্ছিন্ন পথ আছে কি?",
+    "Is there a continuous path from one terminal through the lamp to the other?"
+  ],
+  "evidence": [
+    "ছবিতে পথটি অনুসরণ করো। মডেলে শুধু সুইচের অবস্থান বদলাও। যদি বাতি জ্বলে, ব্যাটারি নিয়ে নীলার অনুমান কতটা টিকবে?",
+    "Trace the drawing. Change only the switch position in the model. If the lamp lights, how well does Nila’s battery explanation hold up?"
+  ]
+},
 };
