@@ -42,6 +42,7 @@ export default function StudyBookReader({book:sourceBook,bookOptions,initialChap
  useEffect(()=>{const n=nodes.current[selected];const r=rail.current;if(n&&r)r.scrollTo({left:Math.max(0,n.offsetLeft-(r.clientWidth-n.offsetWidth)/2),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});},[selected]);
  function select(index:number,scroll=false){
   const next=Math.max(0,Math.min(book.entries.length-1,index));
+  if(book.id==="science"&&next===1){window.location.assign("/learn/class-8/science/chapter-2");return;}
   if(book.id==="mathematics"&&next===0){window.location.assign("/learn/class-8/mathematics/chapter-1");return;}
   setSelected(next);setActiveSection("summary");setPickerOpen(false);
   window.history.replaceState(null,"",`/learn/class-8/${book.id}/chapter-${next+1}`);
