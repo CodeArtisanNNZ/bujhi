@@ -29,4 +29,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["দুই দিকে সমান হারে কণা যেতে পারে। তাতে রং একই রকম দেখালেও কণাগুলো থামে না।","Equal rates of crossing can keep the colour uniform while individual particles continue moving."],["একটি কণা তখনও এলোমেলো পথে চলে। ল্যাবে সমান ঘনত্ব বেছে চলাচল দেখো।","An individual particle still moves randomly. Choose equal concentrations in the lab and watch."]],
     correct: 1,
   },
+  4: {
+    alt: ["অঙ্কুরিত আলু ও শিকড় বের হওয়া শিমবীজ।","A sprouting potato and a germinating bean."],
+    question: ["আলুর নতুন কাণ্ডটা কোথা থেকে বেরোয়?","Where does a potato’s new shoot start?"],
+    answers: [["আলুর চোখের কুঁড়ি থেকে","A bud in the potato eye"],["আলুর ভেতরে লুকানো বীজ থেকে","A seed hidden inside the potato"]],
+    feedback: [["আলুর চোখ কাণ্ডের কুঁড়ি। পাশের শিমের চারাটি বীজের ভ্রূণ থেকে জন্মায়।","The eye is a stem bud. The neighbouring bean seedling grows from a seed embryo."],["আলু একটি স্ফীত কাণ্ড। তার গায়ে ছোট চোখগুলো খুঁজে দেখো।","A potato is a swollen stem. Look for the small eyes on its surface."]],
+    correct: 0,
+  },
 };
