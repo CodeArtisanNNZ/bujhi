@@ -57,4 +57,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["ব্যাগ থেকে কিছুই সরানো হয়নি। ভর একই থাকে। কোন মাপটি মহাকর্ষের ওপর নির্ভর করে?","Nothing was removed from the bag, so its mass is unchanged. Which measurement depends on gravity?"],["চাঁদে অভিকর্ষজ ত্বরণ কম। তাই একই ভরের ব্যাগের ওপর মহাকর্ষ বল কম।","The Moon’s gravitational acceleration is lower, so the force on the same mass is smaller."]],
     correct: 1,
   },
+  8: {
+    alt: ["মরিচা পড়া ও পরিষ্কার ধাতব সাইকেলের চেইন।","Rusty and clean metal bicycle chains."],
+    question: ["বাদামি স্তরটি ঘষে সরানো যায়। স্তরটি তৈরি হওয়া কোন পরিবর্তন?","The brown layer can be scraped off. What kind of change formed it?"],
+    answers: [["রাসায়নিক","Chemical"],["শুধু ভৌত","Only physical"]],
+    feedback: [["লোহা পানি ও অক্সিজেনের উপস্থিতিতে বিক্রিয়া করে মরিচা তৈরি করেছে।","Iron reacted in the presence of water and oxygen to form rust."],["ঘষে সরানো ভৌত কাজ। প্রশ্নটি ভেবে দেখো স্তরটি কীভাবে তৈরি হয়েছিল।","Scraping is physical. Think about how the layer formed before it was scraped."]],
+    correct: 0,
+  },
 };
