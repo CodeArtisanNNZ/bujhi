@@ -15,4 +15,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["বাদুড়ের ডানায় আঙুলের মাঝে চামড়ার পর্দা। এবার চড়ুইয়ের ডানার কিনারা দেখো।","A bat’s wing has skin stretched between its fingers. Look at the edge of the sparrow’s wing."],["চড়ুইয়ের পালক তাকে পাখি হিসেবে চেনায়। উড়তে পারা দিয়ে দুটোকে আলাদা করা যেত না।","The sparrow’s feathers identify it as a bird. Flight alone could not distinguish the two."]],
     correct: 1,
   },
+  2: {
+    alt: ["অণুবীক্ষণ যন্ত্রের পাশে পেঁয়াজের শিকড়।","Onion roots beside a microscope."],
+    question: ["শিকড় লম্বা হচ্ছে। ডগার কোষে কোন বিভাজন খুঁজব?","The root is growing longer. Which division should we look for near its tip?"],
+    answers: [["মাইটোসিস","Mitosis"],["মিয়োসিস","Meiosis"]],
+    feedback: [["মাইটোসিসে নতুন দেহকোষ তৈরি হয়। পরে কোষগুলো লম্বা হয়েও শিকড়ের দৈর্ঘ্য বাড়ায়।","Mitosis adds new body cells. Elongation of those cells also lengthens the root."],["মিয়োসিসে ক্রোমোজোমের সংখ্যা অর্ধেক হয়। শিকড়ের নতুন দেহকোষে আগের সংখ্যাটিই দরকার।","Meiosis halves the chromosome count. New root cells need to keep the original count."]],
+    correct: 0,
+  },
 };
