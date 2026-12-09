@@ -22,4 +22,11 @@ export const stories: Partial<Record<number, FieldStory>> = {
     example: ["সব জায়গায় কি একই সংখ্যক কোষ বিভাজনের মাঝপথে দেখা যায়?","Are equal numbers of cells caught dividing in every region?"],
     evidence: ["একই বিবর্ধনে ডগার কাছে ও দূরের সমান এলাকার অণুবীক্ষণচিত্র নাও। প্রতি ৫০টি কোষের মধ্যে কতটি বিভাজনরত গুনে দেখো। শিকড় লম্বা হওয়ার আরেকটি কারণ খুঁজতে এবার কোষের দৈর্ঘ্য তুলনা করো।","Compare equal areas in micrographs at the same magnification. Count how many of 50 cells in each region are dividing. To investigate a second reason for growth, compare cell lengths."],
   },
+  3: {
+    title: ["কেউ তো চামচ নাড়েনি","Nobody stirred the glass"],
+    narrative: ["বুঝির সামনে এক গ্লাস পানিতে এক ফোঁটা নীল রং পড়ল। প্রথমে সরু নীল রেখা, পরে পুরো গ্লাস ফিকে নীল। সায়ন বলল, ‘টেবিলটা নিশ্চয়ই নড়েছিল।’ মীনা বলল, ‘স্থির থাকলেও হতো।’ দুজনেই একই দৃশ্য দেখেছে।","A drop of blue dye falls into Bujhi’s glass of water. A narrow blue trail appears, then the whole glass turns pale blue. “The table must have shaken,” says Sayan. “It would happen even on a still table,” says Mina. Both saw the same glass."],
+    invitation: ["দুজনের কথার মধ্যে পার্থক্য ধরার মতো কোন প্রশ্ন করবে?","What question could help distinguish their two explanations?"],
+    example: ["টেবিল স্থির রেখে একই জায়গায় রং দিলে কি রঙিন অঞ্চলটা সময়ের সঙ্গে বড় হয়?","If the table stays still, does a drop placed in the same spot spread over time?"],
+    evidence: ["সমান তাপমাত্রার দুই গ্লাসে সমান রং দাও। একটি স্থির রাখো, অন্যটি একবার নাড়ো। একই সময়ে ছবি তুলো। নাড়া মেশার গতি বাড়ায় কি না এবং নাড়া ছাড়াও রং ছড়ায় কি না—দুটি ফল আলাদা করে দেখো।","Use equal drops and water at the same temperature. Leave one glass still and stir the other once. Photograph both at matching times. Separate two findings: whether stirring speeds mixing and whether colour spreads without stirring."],
+  },
 };
