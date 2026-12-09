@@ -22,4 +22,11 @@ export const scenes: Record<number, Scene> = {
     feedback: [["মাইটোসিসে নতুন দেহকোষ তৈরি হয়। পরে কোষগুলো লম্বা হয়েও শিকড়ের দৈর্ঘ্য বাড়ায়।","Mitosis adds new body cells. Elongation of those cells also lengthens the root."],["মিয়োসিসে ক্রোমোজোমের সংখ্যা অর্ধেক হয়। শিকড়ের নতুন দেহকোষে আগের সংখ্যাটিই দরকার।","Meiosis halves the chromosome count. New root cells need to keep the original count."]],
     correct: 0,
   },
+  3: {
+    alt: ["পানিতে নীল রঙের একটি ফোঁটা ছড়াচ্ছে।","A drop of blue dye spreading through water."],
+    question: ["রং সমানভাবে ছড়িয়ে গেলে একটি কণাকে দেখলে কী দেখতে পাবে?","Once the colour looks even, what would you see if you could follow one particle?"],
+    answers: [["কণাটি থেমে গেছে","It has stopped"],["কণাটি এখনও চলছে","It is still moving"]],
+    feedback: [["দুই দিকে সমান হারে কণা যেতে পারে। তাতে রং একই রকম দেখালেও কণাগুলো থামে না।","Equal rates of crossing can keep the colour uniform while individual particles continue moving."],["একটি কণা তখনও এলোমেলো পথে চলে। ল্যাবে সমান ঘনত্ব বেছে চলাচল দেখো।","An individual particle still moves randomly. Choose equal concentrations in the lab and watch."]],
+    correct: 1,
+  },
 };
