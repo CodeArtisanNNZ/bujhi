@@ -189,4 +189,26 @@ export const stories: Partial<Record<number, FieldStory>> = {
     "Compare two model plates with written ingredients and portions. Identify protein and fibre from lentils. Which questions can one lunch actually answer?"
   ]
 },
+  14: {
+  "title": [
+    "ধানখেতে ব্যাঙ ডাকেনি",
+    "A quiet evening in the paddy"
+  ],
+  "narrative": [
+    "গত বর্ষায় দাদুর ধানখেতে সন্ধ্যা হলেই ব্যাঙ ডাকত। আজ চুপচাপ। পাতায় ঘাসফড়িং দেখে মীরা বলল, ‘ব্যাঙ কমে গেছে।’ বুঝি ঘড়ি দেখে বলল, ‘আজ তো আমরা ঘণ্টাখানেক আগেই এসেছি।’",
+    "Last monsoon Mira heard frogs every evening in her grandfather’s paddy. Today it is quiet. She spots a grasshopper and says, “There must be fewer frogs now.” Bujhi checks her watch. “We came an hour earlier today.”"
+  ],
+  "invitation": [
+    "ব্যাঙ কমেছে, নাকি দেখার সময় বদলেছে? এমন কী প্রশ্ন করবে যার উত্তর মাঠে খুঁজতে পারবে?",
+    "How could you frame a field question that separates fewer frogs from a different observation time?"
+  ],
+  "example": [
+    "একই জায়গায় একই সময়ে সমান সময় ধরে দেখলে কয়দিনে কত ব্যাঙ দেখা বা শোনা যায়?",
+    "How many frogs are seen or heard across several visits to the same place at the same hour for the same duration?"
+  ],
+  "evidence": [
+    "সময় ও বৃষ্টির তথ্যসহ পর্যবেক্ষণ লেখো। এক সন্ধ্যার নীরবতা থেকে ব্যাঙের সংখ্যা জানা যায় না। তারপর খাদ্যজালের মডেলে ব্যাঙ কমিয়ে ঘাসফড়িংয়ের কী হতে পারে অনুমান করো। মাঠে দেখা আর মডেলের অনুমান আলাদা করে লেখো।",
+    "Record time and rainfall with each observation. One silent evening cannot establish a population count. Then reduce frogs in the food-web model and predict what happens to grasshoppers. Record that prediction separately from the field observations."
+  ]
+},
 };
