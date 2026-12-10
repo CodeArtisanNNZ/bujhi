@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {Hand, Layers, Bandage, Phone} from "lucide-react";
 import {useEffect,useRef,useState} from "react";
 import {useLanguage} from "../../../components/useLanguage";
 import s from "./home.module.css";
@@ -16,6 +17,7 @@ const supplies=[
  [["ব্যান্ডেজ","Roll bandage"],["ড্রেসিং যথাস্থানে ধরে রাখে। খুব আঁটসাঁট করে বাঁধবে না।","Holds a dressing in place. Avoid wrapping tightly."]],
  [["জরুরি যোগাযোগ","Emergency contacts"],["পরিবারের যোগাযোগ ও ঠিকানা লিখে রাখো। বাংলাদেশে জরুরি সেবার নম্বর ৯৯৯।","Keep family contacts and the address handy. Bangladesh’s emergency service number is 999."]]
 ];
+const kitIcons=[Hand,Layers,Bandage,Phone];
 const decisions=[
  [["ছোট আঘাত, কাটা ও কাঁটা","Bruises, cuts and splinters"],["ছোট কাটা পরিষ্কার পানিতে ধুয়ে পরিষ্কার ড্রেসিং দিয়ে ঢাকতে বড়দের সাহায্য নাও। কালশিটেতে কাপড়ে মোড়া ঠান্ডা প্যাক ব্যবহার করা যায়। গভীর কাঁটা বা ক্ষতে গেঁথে থাকা বস্তু টেনে তুলবে না। প্রচুর রক্তপাত হলে দ্রুত জরুরি সাহায্য ডাকো।","Ask an adult to help rinse and cover a small cut. A wrapped cold pack can soothe a bruise. Leave deeply embedded objects in place. Get emergency help for heavy bleeding."]],
  [["হুল, চোখ বা কানে কিছু ঢোকা","Stings and objects in eyes or ears"],["হুল ফোটার পর শ্বাসকষ্ট বা মুখ-গলা ফুললে জরুরি সাহায্য ডাকো। চোখে আলগা ধুলো পড়লে ঘষবে না, পরিষ্কার পানি দিয়ে ধুতে সাহায্য নাও। চোখ বা কানে আটকে থাকা কিছু বের করতে কাঠি ঢোকাবে না।","Breathing trouble or swelling of the mouth or throat after a sting needs emergency help. For loose dust in an eye, avoid rubbing and get help rinsing with clean water. Never probe an eye or ear to remove a stuck object."]],
@@ -36,6 +38,7 @@ export default function HomeSafety({pdf}:{pdf:string}){
  useEffect(()=>{const sections=Array.from(root.current?.querySelectorAll<HTMLElement>("[data-stage]")??[]);
  const update=()=>{let active=0;sections.forEach((node,i)=>{if(node.getBoundingClientRect().top<=window.innerHeight*.4)active=i});setCurrent(active)};
  update();window.addEventListener("scroll",update,{passive:true});return()=>window.removeEventListener("scroll",update)},[]);
+ const Tool=kit===null?null:kitIcons[kit];
  const props=(i:number)=>({id:"step-"+i,"data-stage":i,"data-active":current===i,className:s.stage});
  return <main className={s.page} lang={lang} data-no-translate><div className={s.wrap} ref={root}>
  <Link href="/learn/class-8/home-science">← {t("বইয়ের সূচিপত্র","Book contents")}</Link>
@@ -47,6 +50,7 @@ export default function HomeSafety({pdf}:{pdf:string}){
  <div aria-live="polite">{spot!==null&&<p className={s.feedback}><b>{hazards[spot].label[k]} · </b>{hazards[spot].tip[k]}</p>}</div>
  <p>{t("নিজের ঘরে তাকাও। আলো, চলার পথ, ধারালো জিনিস বা চুলার পাশে এমন কী আছে যা আগেই বদলানো যায়?","Look around your own room. What could be changed in advance about lighting, walkways, sharp tools or the area near the stove?")}</p></section>
  <section {...props(1)}><h2>{t("ফার্স্ট এইড বাক্স খুলে দেখি","Open the first-aid box")}</h2><p>{t("দুর্ঘটনা ঠেকানো এক কাজ। ঘটার পর জীবন রক্ষা, অবস্থার অবনতি ঠেকানো এবং চিকিৎসা পৌঁছানো পর্যন্ত আরাম দেওয়া প্রাথমিক চিকিৎসার উদ্দেশ্য। একটি সরঞ্জাম বেছে তার কাজ দেখো।","Prevention comes before an injury. First aid aims to preserve life, prevent deterioration and give comfort until medical care arrives. Choose a supply to discover its purpose.")}</p>
+ <div className={s.caseArt} aria-hidden="true"><div className={s.boxLid}/>{Tool&&<span key={kit} className={s.toolTile}><Tool size={30}/></span>}<div className={s.boxBase}>✚</div></div>
  <div className={s.actions}>{supplies.map((v,i)=><button key={i} aria-pressed={kit===i} onClick={()=>setKit(i)}>{v[0][k]}</button>)}</div><div aria-live="polite">{kit!==null&&<p className={s.feedback}>{supplies[kit][1][k]}</p>}</div></section>
  <section {...props(2)}><h2>{t("কখন বড়দের ও জরুরি সাহায্য ডাকবে?","When should you call for help?")}</h2><p>{t("প্রথমে নিজের নিরাপত্তা দেখো। কী ঘটেছে দেখে ঠিক করো কার সাহায্য দরকার। পরিস্থিতি বেছে পড়ো।","Check your own safety first. Use what you observe to decide whose help is needed. Choose a situation.")}</p>{decisions.map(([title,body])=><details key={title[1]}><summary>{title[k]}</summary><p>{body[k]}</p></details>)}</section>
  <section {...props(3)}><h2>{t("তুমি হলে কী করতে?","What would you do?")}</h2>{quiz.map((v,i)=><div key={i}><h3>{n(i+1)}. {v.q[k]}</h3><div className={s.actions}>{v.a.map((a,j)=><button key={j} aria-pressed={answers[i]===j} onClick={()=>setAnswers(old=>({...old,[i]:j}))}>{a[k]}</button>)}</div><div aria-live="polite">{answers[i]!==undefined&&<p className={s.feedback}>{answers[i]===v.key?t("ঠিক। ","Correct. "):t("আবার ভাবো। ","Try again. ")}{v.why[k]}</p>}</div></div>)}
