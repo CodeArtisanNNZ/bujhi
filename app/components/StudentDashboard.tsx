@@ -12,7 +12,7 @@ import RotatingDeskGlobe from "./RotatingDeskGlobe";
 import {useEffect,useMemo,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 import {
-  FileText,LogOut,PenLine,Play,StickyNote,UsersRound,X
+  BookOpen,FileText,LogOut,PenLine,Play,StickyNote,UsersRound,X
 } from "lucide-react";
 import styles from "../dashboard/dashboard.module.css";
 import {
@@ -43,6 +43,8 @@ export default function StudentDashboard(){
   const[drink,setDrink]=useState<Drink>("tea");
   const[drinkOpen,setDrinkOpen]=useState(false);
   const[panel,setPanel]=useState<Panel>(null);
+  const[journalOpen,setJournalOpen]=useState(false);
+  const journalRef=useRef<HTMLDivElement>(null);
   const[note,setNote]=useState("");
 
   useEffect(()=>{
@@ -88,6 +90,14 @@ export default function StudentDashboard(){
     setSelectedBookId(current=>books.some(book=>book.id===current)?current:books[0]?.id||"");
   },[books]);
 
+  function scrollToJournal(){
+    journalRef.current?.scrollIntoView({block:"start",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+
+  useEffect(()=>{
+    if(journalOpen)scrollToJournal();
+  },[journalOpen]);
+
   async function logout(){
     try{await fetch("/api/auth/logout",{method:"POST"})}catch{}
     try{
@@ -131,7 +141,7 @@ export default function StudentDashboard(){
       <div className={styles.dynamicClass}>
         <div className={styles.classPill}>
           <strong>{studentClassLabels[classKey]}</strong>
-          <span>NCTB 2026 · {books.length} books</span><a href="#weekly-study" style={{color:"inherit",fontSize:12,textDecoration:"underline"}}>{language==="bn"?"সাপ্তাহিক পড়ার খাতা":"Weekly study journal"}</a>
+          <span>NCTB 2026 · {books.length} books</span><a href="#study-journal-panel" onClick={event=>{event.preventDefault();if(journalOpen)scrollToJournal();else setJournalOpen(true)}} style={{color:"inherit",fontSize:12,textDecoration:"underline"}}>{language==="bn"?"সাপ্তাহিক পড়ার খাতা":"Weekly study journal"}</a>
         </div>
       </div>
 
@@ -171,10 +181,11 @@ export default function StudentDashboard(){
         <small>Every book has its own PDF + Learn Lesson page.</small>
       </div>
 
-      <nav className={styles.actionHotspots} aria-label="Study tools">
+      <nav className={styles.actionHotspots} aria-label="Study tools" style={{gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 140px),1fr))"}}>
         <button type="button" onClick={()=>openBook(selectedBook)}><FileText size={18}/>Selected book</button>
         <button type="button" onClick={()=>setPanel("practice")}><PenLine size={18}/>Practice</button>
         <button type="button" onClick={()=>setPanel("notes")}><StickyNote size={18}/>My notes</button>
+        <button type="button" onClick={()=>setJournalOpen(open=>!open)} aria-expanded={journalOpen} aria-controls="study-journal-panel" data-no-translate style={journalOpen?{background:"var(--accent-solid)",color:"#fff"}:undefined}><BookOpen size={18} aria-hidden="true"/><span>{language==="bn"?"আমার পড়ার খাতা":"My Study Journal"}</span></button>
       </nav>
 
       <div className={styles.deskSurface} aria-hidden="true"/>
@@ -227,7 +238,9 @@ export default function StudentDashboard(){
       </div>
     </section>
 
-    <WeeklyStudy key={classKey}/>
+    <div ref={journalRef} id="study-journal-panel" hidden={!journalOpen} style={{display:journalOpen?undefined:"none",scrollMarginTop:"calc(var(--nav-height, 76px) + 16px)"}}>
+      <WeeklyStudy key={classKey}/>
+    </div>
     {panel&&<div className={styles.overlay} onMouseDown={event=>{if(event.currentTarget===event.target)setPanel(null)}}>
       <section className={styles.panel}>
         <button type="button" className={styles.closeButton} onClick={()=>setPanel(null)} aria-label="Close"><X/></button>
