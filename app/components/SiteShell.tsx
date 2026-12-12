@@ -101,6 +101,7 @@ export default function SiteShell({children}:{children:React.ReactNode}){
   const bn=lang==="bn";
   const links=[
     {href:"/",label:bn?"হোম":"Home"},
+    ...(role==="student"?[{href:"/my-home",label:bn?"আমার হোম":"My Home"}]:[]),
     {href:"/about",label:bn?"আমাদের সম্পর্কে":"About Us"},
     {href:"/research",label:bn?"বুঝির পেছনের গবেষণা":"Research Behind Bujhi"},
     ...(!role?[{href:"/register",label:bn?"সাইন আপ":"Sign Up"},{href:"/login",label:bn?"লগইন":"Login"}]:[]),

@@ -48,7 +48,7 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
  useEffect(()=>{
   const q=new URLSearchParams(window.location.search);
   setRole(q.get("role")==="teacher"?"teacher":"student");
-  if(kind==="login")void fetch("/api/me",{cache:"no-store"}).then(async r=>{if(r.ok){const d=await r.json();window.location.replace(d.profile?.role==="teacher"?"/teacher-dashboard":"/")}}).catch(()=>{});
+  if(kind==="login")void fetch("/api/me",{cache:"no-store"}).then(async r=>{if(r.ok){const d=await r.json();window.location.replace(d.profile?.role==="teacher"?"/teacher-dashboard":"/my-home")}}).catch(()=>{});
  },[]);
 
  function tell(text:string){setNote(text)}
@@ -123,7 +123,7 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
     :me.profile?.role==="student"
       ?"student"
       :role;
-   window.location.assign(actualRole==="teacher"?"/teacher-dashboard":"/");
+   window.location.assign(actualRole==="teacher"?"/teacher-dashboard":"/my-home");
   }catch{
    setError("Could not reach the Bujhi? account service. Please try again.");
   }finally{
