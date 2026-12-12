@@ -1,0 +1,47 @@
+{
+  "english-for-today:1:0": {
+    "local": "/english-photos/folk-song.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Baul_singing_his_folk_song.jpg/960px-Baul_singing_his_folk_song.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Baul_singing_his_folk_song.jpg",
+    "name": "Baul singer performing with an ektara in West Bengal",
+    "credit": "Ardour art",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "english-for-today:1:1": {
+    "local": "/english-photos/nakshi-kantha.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Nakshi_Kantha_craftswoman.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nakshi_Kantha_craftswoman.jpg",
+    "name": "A village craftswoman stitching Nakshi Kantha in Bangladesh",
+    "credit": "Faizul Latif Chowdhury",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "english-for-today:1:2": {
+    "local": "/english-photos/ethnic-communities.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Ful_Biju_of_the_Chakma_community.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ful_Biju_of_the_Chakma_community.jpg",
+    "name": "Chakma community celebrating Ful Biju in Rangamati, Bangladesh",
+    "credit": "MOHAMMAD SHAJAHAN Bangladesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "english-for-today:1:3": {
+    "local": "/english-photos/bangladeshi-cuisine.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Bangladeshi_pitha.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangladeshi_pitha.jpg",
+    "name": "Traditional homemade Bangladeshi pitha",
+    "credit": "Md. Nurunnabi",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "english-for-today:1:4": {
+    "local": "/english-photos/childrens-songs.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/School_Choir_LFPS.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:School_Choir_LFPS.jpg",
+    "name": "School children singing together in Bangalore, India",
+    "credit": "Gautampr",
+    "license": "Public domain",
+    "licenseUrl": ""
+  }
+}

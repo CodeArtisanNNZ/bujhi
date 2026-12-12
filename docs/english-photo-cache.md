@@ -1,0 +1,3 @@
+# Unit 1 fixed photographs
+
+Five fixed source photographs are recorded in the manifest with author, source and license. The build attempts to cache validated JPEG bytes in public/english-photos, and the component tries local, original source, and image optimization in that order. The five photos were individually opened and visually inspected. The supplied dance photo was not available as transferable image bytes through the repository connector; the ethnic communities lesson uses an openly licensed Ful Biju photograph instead. The other 77 topics still use the Commons search implementation. The build cache and deployed image rendering need verification.
