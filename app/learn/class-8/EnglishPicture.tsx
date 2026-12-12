@@ -9,6 +9,32 @@ type Meta={value?:string};
 type Info={url?:string;thumburl?:string;descriptionurl?:string;mime?:string;width?:number;height?:number;extmetadata?:Record<string,Meta>;metadata?:{name:string;value:unknown}[]};
 type Page={title?:string;index?:number;imageinfo?:Info[]};
 type Photo={url:string;page:string;name:string;credit:string;license:string;licenseUrl:string};
+const pinned:Record<string,Photo>={
+  "english-for-today:1:0": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Baul_singing_his_folk_song.jpg/1280px-Baul_singing_his_folk_song.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Baul_singing_his_folk_song.jpg",
+    "name": "Baul singer playing an ektara (West Bengal, India)",
+    "credit": "Ardour art",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "english-for-today:1:1": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Nakshi_Kantha_craftswoman.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nakshi_Kantha_craftswoman.jpg",
+    "name": "Bangladeshi craftswoman stitching Nakshi Kantha",
+    "credit": "Faizul Latif Chowdhury",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "english-for-today:1:3": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Bangladeshi_pitha.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangladeshi_pitha.jpg",
+    "name": "Traditional homemade Bangladeshi pitha",
+    "credit": "Md. Nurunnabi",
+    "license": "Public domain",
+    "licenseUrl": ""
+  }
+};
 const cache=new Map<string,Promise<Photo[]>>();
 function plain(value?:string){if(!value)return "";return new DOMParser().parseFromString(value,"text/html").body.textContent?.trim()||""}
 function safeUrl(v?:string){try{const u=new URL(v||"");return u.protocol==="https:"?u.href:""}catch{return ""}}
@@ -33,6 +59,7 @@ function photoFrom(p:Page,known:boolean):Photo|null{
  return url&&page?{url,page,name,credit:credit||"See source",license,licenseUrl}:null;
 }
 async function loadPhotos(key:string,query:string):Promise<Photo[]>{
+ if(pinned[key])return [pinned[key]];
  const cached=cache.get(key);if(cached)return cached;
  const request=(async()=>{
   const common={action:"query",format:"json",formatversion:"2",origin:"*",prop:"imageinfo",iiprop:"url|mime|size|extmetadata|metadata",iiurlwidth:"900",iiextmetadatafilter:"Artist|Credit|LicenseShortName|LicenseUrl|ImageDescription|Categories"};
@@ -54,8 +81,8 @@ async function loadPhotos(key:string,query:string):Promise<Photo[]>{
 export default function EnglishPicture({bookId,chapter,index,title,compact=false}:{bookId:"english-for-today"|"english-grammar";chapter:number;index:number;title:string;compact?:boolean}){
  const key=bookId+":"+chapter+":"+index;
  const query=(bookId==="english-for-today"?reading:grammar)[chapter-1]?.[index]||title+" photograph";
- const [photos,setPhotos]=useState<Photo[]>([]),[failed,setFailed]=useState(false),[current,setCurrent]=useState(0);
- useEffect(()=>{let active=true;setPhotos([]);setCurrent(0);setFailed(false);loadPhotos(key,query).then(p=>{if(active){setPhotos(p);setFailed(!p.length)}}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[key,query]);
+ const [photos,setPhotos]=useState<Photo[]>(()=>pinned[key]?[pinned[key]]:[]),[failed,setFailed]=useState(false),[current,setCurrent]=useState(0);
+ useEffect(()=>{let active=true;setPhotos(pinned[key]?[pinned[key]]:[]);setCurrent(0);setFailed(false);loadPhotos(key,query).then(p=>{if(active){setPhotos(p);setFailed(!p.length)}}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[key,query]);
  const photo=photos[current];
  const searchUrl="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search="+encodeURIComponent(query);
  return <div className={compact?s.realPhotoCompact:s.realPhoto}>
