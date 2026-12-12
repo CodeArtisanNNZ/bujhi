@@ -1,0 +1,3 @@
+# Real photography
+
+Replaces vector artwork with Wikimedia Commons photographs. All 82 activities have individually assigned topic queries; four file titles are directly sourced from Commons. Other images are selected at runtime using bitmap, license and camera/photography metadata filters; there is no claim of individually reviewed photo quality or relevance. Attribution and license are displayed for each photo. The remote source is required; if unavailable the UI offers a source-search link rather than drawing or generating an image. Browser verification and content review are pending. No photo files are bundled.
