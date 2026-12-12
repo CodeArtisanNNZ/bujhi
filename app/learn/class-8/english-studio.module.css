@@ -5,3 +5,5 @@
 
 /* Photographs retain their complete composition, with no dark letterbox. */
 .realPhoto img{height:auto;max-height:560px;min-height:0;aspect-ratio:auto;object-fit:contain;background:var(--paper)}.realPhotoCompact img{background:var(--paper);max-height:140px;object-fit:contain}.realPhoto .photoCredit{padding:9px 14px;border-top:1px solid var(--line)}
+
+.photoCredit button{padding:5px 8px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-weight:600}.realPhoto img{max-height:620px}.realPhotoCompact img{max-height:160px}.photoCredit a:focus-visible,.photoCredit button:focus-visible{outline:2px solid var(--red);outline-offset:2px}

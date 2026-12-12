@@ -2,14 +2,17 @@
 import {useEffect,useState} from "react";
 import s from "./english-studio.module.css";
 import pinnedPhotos from "./english-pinned-photos.json";
+import photoTopics from "./english-photo-topics.json";
+import cachedPhotos from "./english-cached-photos.json";
 
-const reading=[["Baul musician Bangladesh ektara","Nakshi Kantha embroidery Bangladesh","ethnic festival Bangladesh traditional clothing","Bangladesh traditional pitha food","children singing school choir Bangladesh"],["Bangladesh rice fish vegetables meal","lentils rice fruit vegetables food","fruit and water healthy lunch","vegetables cooking kitchen","seedling emerging soil"],["physical exercise outdoor walking","quiet garden bench trees","handwashing soap water","doctor examining patient clinic","handwritten letter envelope","children playing football field","family eating meal Bangladesh","students school committee classroom"],["book table of contents open book","English dictionary open book","dictionary alphabetical entries closeup","river bank landscape","students reading vocabulary classroom"],["small bird perched branch","rain green trees nature","brown bear sanctuary","students school garden seedlings","Bangladesh ethnic community cultural festival"],["airport check in counters","paper form pen writing","airport passport control counters","boarding passengers airport gate","airplane cabin seat belts","airplane cabin seats landing","Bangkok Suvarnabhumi Airport terminal","Thailand rural town market","Tha Kha floating market Thailand"],["pearl oyster shell photograph","Ama divers Japan diving","Bede people boats Bangladesh river","Bede boat community Bangladesh","refugee camp temporary shelters Bangladesh"],["school library Bangladesh students","historic printed newspaper","television news reporter microphone","job interview office desk","volunteer teaching children reading"],["wooden cart wheel","historic wooden wheel museum","racing car wheel","airplane taking off runway","aircraft wing experimental airplane","paper notebook bicycle wheel","clouds peaceful landscape"],["white dove perched branch","white dove garden bird","white dove flying","summer afternoon tree shade"],["women participating July 2024 Bangladesh student protest"]];
-const grammar=[["school classroom students reading","teacher carrying bag school","cups and glass of water table","red kite green field","person writing letter notebook","person walking in rain","students sharing notebook","pencil underneath book","rain outside classroom window"],["swimming pool swimmer"],["owl perched near house"],["three bags different sizes"],["wall clock school study desk"],["child swimming pool"],["open window room"],["students cleaning classroom"],["two people talking classroom"],["handwritten notebook word letters"],["question mark handwritten notebook"],["person writing draft notebook"],["handwritten formal letter envelope"],["laptop email writing desk"],["school garden students plants"]];
-const exact:Record<string,string>={"english-for-today:1:0":"File:A Baul Singer’s Journey.jpg","english-for-today:1:1":"File:Nakshi Kantha of Bangla.png","english-for-today:1:3":"File:The traditional Pitha of Bangladesh.jpg","english-for-today:6:8":"File:Samutsongkram Tha Kha Floating Market 1.jpg"};
 type Meta={value?:string};
 type Info={url?:string;thumburl?:string;descriptionurl?:string;mime?:string;width?:number;height?:number;extmetadata?:Record<string,Meta>;metadata?:{name:string;value:unknown}[]};
 type Page={title?:string;index?:number;imageinfo?:Info[]};
-type Photo={local?:string;url:string;page:string;name:string;credit:string;license:string;licenseUrl:string};
+type Photo={local?:string;url:string;page:string;name:string;credit:string;license:string;licenseUrl:string;source?:string};
+type Topic={query:string;titles:string[];reviewRequired?:boolean};
+const topics:Record<string,Topic>=photoTopics;
+const built:Record<string,Photo[]>=cachedPhotos;
+function savedPhotos(key:string){const list=[...(pinned[key]?[pinned[key]]:[]),...(built[key]||[])];return list.filter((p,i)=>list.findIndex(q=>q.page===p.page)===i);}
 const pinned:Record<string,Photo>=pinnedPhotos;
 const cache=new Map<string,Promise<Photo[]>>();
 function plain(value?:string){if(!value)return "";return new DOMParser().parseFromString(value,"text/html").body.textContent?.trim()||""}
@@ -35,7 +38,7 @@ function photoFrom(p:Page,known:boolean):Photo|null{
  return url&&page?{url,page,name,credit:credit||"See source",license,licenseUrl}:null;
 }
 async function loadPhotos(key:string,query:string):Promise<Photo[]>{
- if(pinned[key])return [pinned[key]];
+ const saved=savedPhotos(key);if(saved.length||topics[key]?.reviewRequired)return saved;
  const cached=cache.get(key);if(cached)return cached;
  const request=(async()=>{
   const common={action:"query",format:"json",formatversion:"2",origin:"*",prop:"imageinfo",iiprop:"url|mime|size|extmetadata|metadata",iiurlwidth:"900",iiextmetadatafilter:"Artist|Credit|LicenseShortName|LicenseUrl|ImageDescription|Categories"};
@@ -47,7 +50,7 @@ async function loadPhotos(key:string,query:string):Promise<Photo[]>{
    return (data.query?.pages||[]).sort((a,b)=>(a.index??0)-(b.index??0)).map(p=>photoFrom(p,known)).filter((p):p is Photo=>!!p);
   }
   let curated:Photo[]=[];
-  if(exact[key])try{curated=await fetchPages({titles:exact[key]},true)}catch{}
+  const titles=topics[key]?.titles||[];if(titles.length)try{curated=await fetchPages({titles:titles.map(t=>"File:"+t).join("|")},true)}catch{}
   if(curated.length)return curated;
   return fetchPages({generator:"search",gsrnamespace:"6",gsrlimit:"12",gsrsearch:query+" filetype:bitmap"},false);
  })();
@@ -56,13 +59,13 @@ async function loadPhotos(key:string,query:string):Promise<Photo[]>{
 }
 export default function EnglishPicture({bookId,chapter,index,title,compact=false}:{bookId:"english-for-today"|"english-grammar";chapter:number;index:number;title:string;compact?:boolean}){
  const key=bookId+":"+chapter+":"+index;
- const query=(bookId==="english-for-today"?reading:grammar)[chapter-1]?.[index]||title+" photograph";
- const [photos,setPhotos]=useState<Photo[]>(()=>pinned[key]?[pinned[key]]:[]),[failed,setFailed]=useState(false),[current,setCurrent]=useState(0),[attempt,setAttempt]=useState(0);
- useEffect(()=>{let active=true;setPhotos(pinned[key]?[pinned[key]]:[]);setCurrent(0);setAttempt(0);setFailed(false);loadPhotos(key,query).then(p=>{if(active){setPhotos(p);setFailed(!p.length)}}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[key,query]);
- const photo=photos[current];
+ const query=topics[key]?.query||title+" photograph";
+ const [photos,setPhotos]=useState<Photo[]>(()=>savedPhotos(key)),[failed,setFailed]=useState(false),[current,setCurrent]=useState(0),[attempt,setAttempt]=useState(0);
+ useEffect(()=>{let active=true;setPhotos(savedPhotos(key));setCurrent(0);setAttempt(0);setFailed(false);loadPhotos(key,query).then(p=>{if(active){setPhotos(p);setFailed(!p.length)}}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[key,query]);
+ const photo=photos[compact&&photos.length>1?(current+1)%photos.length:current];
  const variants=photo?[...(photo.local?[photo.local]:[]),photo.url,"/_next/image?url="+encodeURIComponent(photo.url)+"&w="+(compact?384:1080)+"&q=75"]:[];
  const searchUrl="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search="+encodeURIComponent(query);
  return <div className={compact?s.realPhotoCompact:s.realPhoto}>
-  {photo?<><img key={variants[attempt]} src={variants[attempt]} alt={photo.name.replace(/\.[^.]+$/,"")} loading={compact?"lazy":"eager"} decoding="async" onError={()=>{if(attempt+1<variants.length){setAttempt(v=>v+1);return}if(current+1<photos.length){setAttempt(0);setCurrent(v=>v+1)}else{setPhotos([]);setFailed(true)}}}/><div className={s.photoCredit}><a href={photo.page} target="_blank" rel="noopener noreferrer">{photo.credit} · Wikimedia Commons</a>{" · "}{photo.licenseUrl?<a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a>:photo.license}{" · "+photo.name+" · displayed at reduced size"}{!compact&&photos.length>1&&<button type="button" onClick={()=>{setAttempt(0);setCurrent(v=>(v+1)%photos.length)}}>Another photo</button>}</div></>:<div className={s.photoUnavailable} role="status">{failed?<><span>Photo unavailable for this lesson.</span><a href={searchUrl} target="_blank" rel="noopener noreferrer">Browse related photographs ↗</a></>:<span>Loading real photograph…</span>}</div>}
+  {photo?<><img key={variants[attempt]} src={variants[attempt]} alt={photo.name.replace(/\.[^.]+$/,"")} loading={compact?"lazy":"eager"} decoding="async" onError={()=>{if(attempt+1<variants.length){setAttempt(v=>v+1);return}if(current+1<photos.length){setAttempt(0);setCurrent(v=>v+1)}else{setPhotos([]);setFailed(true)}}}/><div className={s.photoCredit}><a href={photo.page} target="_blank" rel="noopener noreferrer">{photo.credit} · {photo.source||"Wikimedia Commons"}</a>{" · "}{photo.licenseUrl?<a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a>:photo.license}{" · "+photo.name+" · displayed at reduced size"}{!compact&&photos.length>1&&<button type="button" onClick={()=>{setAttempt(0);setCurrent(v=>(v+1)%photos.length)}}>Next photo ({current+1}/{photos.length}) →</button>}</div></>:<div className={s.photoUnavailable} role="status">{failed?<><span>Photo unavailable for this lesson.</span><a href={searchUrl} target="_blank" rel="noopener noreferrer">Browse related photographs ↗</a></>:<span>Loading real photograph…</span>}</div>}
  </div>
 }
