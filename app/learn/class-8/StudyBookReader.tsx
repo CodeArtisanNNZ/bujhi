@@ -32,6 +32,7 @@ export default function StudyBookReader({book:sourceBook,bookOptions,initialChap
  const ui=(bn:string,english:string)=>en?english:bn;
  const num=(n:number)=>n.toLocaleString(en?"en":"bn-BD",{useGrouping:false});
  const entry=book.entries[selected];
+ const isEnglish=book.id==="english-for-today"||book.id==="english-grammar";
  const isAtithirSmriti=book.id==="sahitya-kanika"&&entry.number===1;
  const entryWriters=class8ContributorsForReading(book.id,entry.number);
  const g=entry.guide;
@@ -66,7 +67,7 @@ export default function StudyBookReader({book:sourceBook,bookOptions,initialChap
   </nav><p className={styles.railHint} aria-live="polite">{ui("নম্বর বেছে বা সক্রিয় বৃত্তটি টেনে পাঠ বদলাও","Choose a number or drag the active circle")}<span>{num(selected+1)} / {num(book.entries.length)}</span></p></>}
   <section className={`${styles.workspace} ${isAtithirSmriti?styles.storyWorkspace:""}`} ref={panel}>
    <article className={styles.lessonContent} key={entry.number}>
-    {isAtithirSmriti?<AtithirSmritiStory/>:book.id==="science"&&scenes[entry.number]?<ScienceScene key={entry.number} chapter={entry.number} english={en} summary={g.summary}/>:<section id="study-summary" className={styles.lessonIntro}><div><p className={styles.eyebrow}>{entry.part||book.sectionLabel} {label}<span> · {ui("বইয়ের পৃষ্ঠা","Textbook pages")} {num(entry.pages[0])}–{num(entry.pages[1])}</span></p><h2>{entry.title}</h2>{book.id==="mathematics"?<details className={styles.mathNotes}><summary>{ui("অধ্যায়ের পরিচয় পড়ি","Read the chapter overview")}</summary><p className={styles.summary}>{g.summary}</p></details>:<p className={styles.summary}>{g.summary}</p>}</div><figure className={styles.lessonVisual}>{book.id==="mathematics"&&entry.number>1?<MathChapterArt chapter={entry.number} english={en}/>:<StudyVisual bookId={book.id} chapter={entry.number}/>}<figcaption>{entry.title}</figcaption></figure></section>}
+    {isAtithirSmriti?<AtithirSmritiStory/>:isEnglish?null:book.id==="science"&&scenes[entry.number]?<ScienceScene key={entry.number} chapter={entry.number} english={en} summary={g.summary}/>:<section id="study-summary" className={styles.lessonIntro}><div><p className={styles.eyebrow}>{entry.part||book.sectionLabel} {label}<span> · {ui("বইয়ের পৃষ্ঠা","Textbook pages")} {num(entry.pages[0])}–{num(entry.pages[1])}</span></p><h2>{entry.title}</h2>{book.id==="mathematics"?<details className={styles.mathNotes}><summary>{ui("অধ্যায়ের পরিচয় পড়ি","Read the chapter overview")}</summary><p className={styles.summary}>{g.summary}</p></details>:<p className={styles.summary}>{g.summary}</p>}</div><figure className={styles.lessonVisual}>{book.id==="mathematics"&&entry.number>1?<MathChapterArt chapter={entry.number} english={en}/>:<StudyVisual bookId={book.id} chapter={entry.number}/>}<figcaption>{entry.title}</figcaption></figure></section>}
     {(book.id==="english-for-today"||book.id==="english-grammar")&&<EnglishStudio key={book.id+entry.number} bookId={book.id} chapter={entry.number} pdfPath={book.pdfPath} pages={entry.pages}/>}
     {book.id==="mathematics"&&<MathBuddy chapter={entry.number}/>}
     {book.id==="science"&&<ScienceNotebook chapter={entry.number} english={en} page={entry.pages[0]+5}><ScienceInteractiveLabs chapter={entry.number}/></ScienceNotebook>}

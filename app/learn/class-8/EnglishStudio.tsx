@@ -12,7 +12,7 @@ export default function EnglishStudio({bookId,chapter,pdfPath,pages}:{bookId:"en
  const lessons=(bookId==="english-for-today"?reading:grammar)[chapter-1];
  const [index,setIndex]=useState(0);
  if(!lessons?.length)return null;
- return <section className={s.studio} aria-label="English practice studio">
+ return <section id="study-summary" className={s.studio} aria-label="English practice studio">
   <header className={s.heading}><div><small>BUJHI · ENGLISH STUDIO</small><h2>English is something you do.</h2><p>Hear it. Understand it. Use it. Come back to it.</p></div><img src="/mascot/bujhi-320.webp" width="72" height="88" alt=""/></header>
   <nav className={s.lessons} aria-label="Practice lessons">{lessons.map((item,i)=><button type="button" key={i} aria-pressed={index===i} onClick={()=>setIndex(i)}><small>{bookId==="english-for-today"?"Lesson "+(i+1):"Practice "+(i+1)}</small>{item[0]}</button>)}</nav>
   <Practice key={bookId+":"+chapter+":"+index} item={lessons[index]} reviewKey={"bujhi-english-review:"+bookId+":"+chapter+":"+index} pdfPath={pdfPath} pages={pages} bookId={bookId} chapter={chapter} index={index}/>
