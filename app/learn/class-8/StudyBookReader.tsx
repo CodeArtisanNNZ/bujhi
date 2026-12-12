@@ -16,6 +16,7 @@ import {scenes} from "./science/scenes";
 import ScienceNotebook from "./ScienceNotebook";
 import ScienceInteractiveLabs from "./ScienceInteractiveLabs";
 import styles from "./study.module.css";
+import EnglishStudio from "./EnglishStudio";
 
 export default function StudyBookReader({book:sourceBook,bookOptions,initialChapter}:{book:StudyBook;bookOptions:{id:string;title:string}[];initialChapter:number}){
  const [selected,setSelected]=useState(initialChapter-1);
@@ -66,9 +67,10 @@ export default function StudyBookReader({book:sourceBook,bookOptions,initialChap
   <section className={`${styles.workspace} ${isAtithirSmriti?styles.storyWorkspace:""}`} ref={panel}>
    <article className={styles.lessonContent} key={entry.number}>
     {isAtithirSmriti?<AtithirSmritiStory/>:book.id==="science"&&scenes[entry.number]?<ScienceScene key={entry.number} chapter={entry.number} english={en} summary={g.summary}/>:<section id="study-summary" className={styles.lessonIntro}><div><p className={styles.eyebrow}>{entry.part||book.sectionLabel} {label}<span> · {ui("বইয়ের পৃষ্ঠা","Textbook pages")} {num(entry.pages[0])}–{num(entry.pages[1])}</span></p><h2>{entry.title}</h2>{book.id==="mathematics"?<details className={styles.mathNotes}><summary>{ui("অধ্যায়ের পরিচয় পড়ি","Read the chapter overview")}</summary><p className={styles.summary}>{g.summary}</p></details>:<p className={styles.summary}>{g.summary}</p>}</div><figure className={styles.lessonVisual}>{book.id==="mathematics"&&entry.number>1?<MathChapterArt chapter={entry.number} english={en}/>:<StudyVisual bookId={book.id} chapter={entry.number}/>}<figcaption>{entry.title}</figcaption></figure></section>}
+    {(book.id==="english-for-today"||book.id==="english-grammar")&&<EnglishStudio key={book.id+entry.number} bookId={book.id} chapter={entry.number} pdfPath={book.pdfPath}/>}
     {book.id==="mathematics"&&<MathBuddy chapter={entry.number}/>}
     {book.id==="science"&&<ScienceNotebook chapter={entry.number} english={en} page={entry.pages[0]+5}><ScienceInteractiveLabs chapter={entry.number}/></ScienceNotebook>}
-    <details className={book.id==="mathematics"?styles.mathNotes:styles.nonMathNotes} open={book.id!=="mathematics"}><summary>{ui("অতিরিক্ত নোট ও মূল ধারণা","Extra notes and key ideas")}</summary><div className={styles.learningGrid}>
+    <details className={book.id==="mathematics"?styles.mathNotes:styles.nonMathNotes} open={book.id!=="mathematics"&&!book.id.startsWith("english")}><summary>{ui("অতিরিক্ত নোট ও মূল ধারণা","Extra notes and key ideas")}</summary><div className={styles.learningGrid}>
      <section className={styles.learningCard}><h3><Target/>{ui("এই পাঠ কী শেখাবে","What you’ll learn")}</h3><ul>{g.outcomes.map(item=><li key={item}>{item}</li>)}</ul></section>
      <section id="study-remember" className={styles.learningCard}><h3><Lightbulb/>{ui("মনে রাখো","Remember")}</h3><p>{g.remember}</p></section>
      <section id="study-questions" className={styles.learningCard}><h3><HelpCircle/>{ui("নিজেকে জিজ্ঞেস করো","Check yourself")}</h3><ol className={styles.questions}><li><span>{num(1)}</span><details><summary>{g.question}</summary><p>{g.answer}</p></details></li></ol></section>
