@@ -12,8 +12,9 @@ type Photo={local?:string;url:string;page:string;name:string;credit:string;licen
 type Topic={query:string;titles:string[];reviewRequired?:boolean};
 const topics:Record<string,Topic>=photoTopics;
 const built:Record<string,Photo[]>=cachedPhotos;
-function savedPhotos(key:string){const list=[...(pinned[key]?[pinned[key]]:[]),...(built[key]||[])];return list.filter((p,i)=>list.findIndex(q=>q.page===p.page)===i);}
+function savedPhotos(key:string){const primary=pinned[key],extra=built[key]||[];const preferred=primary?(extra.find(p=>p.page===primary.page)||primary):null;const list=[...(preferred?[preferred]:[]),...extra];return list.filter((p,i)=>list.findIndex(q=>q.page===p.page)===i);}
 const pinned:Record<string,Photo>=pinnedPhotos;
+export function lessonPhoto(bookId:string,chapter:number,index:number){return savedPhotos(bookId+":"+chapter+":"+index)[0]||null}
 const cache=new Map<string,Promise<Photo[]>>();
 function plain(value?:string){if(!value)return "";return new DOMParser().parseFromString(value,"text/html").body.textContent?.trim()||""}
 function safeUrl(v?:string){try{const u=new URL(v||"");return u.protocol==="https:"?u.href:""}catch{return ""}}
@@ -62,7 +63,7 @@ export default function EnglishPicture({bookId,chapter,index,title,compact=false
  const query=topics[key]?.query||title+" photograph";
  const [photos,setPhotos]=useState<Photo[]>(()=>savedPhotos(key)),[failed,setFailed]=useState(false),[current,setCurrent]=useState(0),[attempt,setAttempt]=useState(0);
  useEffect(()=>{let active=true;setPhotos(savedPhotos(key));setCurrent(0);setAttempt(0);setFailed(false);loadPhotos(key,query).then(p=>{if(active){setPhotos(p);setFailed(!p.length)}}).catch(()=>{if(active)setFailed(true)});return()=>{active=false}},[key,query]);
- const photo=photos[compact&&photos.length>1?(current+1)%photos.length:current];
+ const photo=photos[current];
  const variants=photo?[...(photo.local?[photo.local]:[]),photo.url,"/_next/image?url="+encodeURIComponent(photo.url)+"&w="+(compact?384:1080)+"&q=75"]:[];
  const searchUrl="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search="+encodeURIComponent(query);
  return <div className={compact?s.realPhotoCompact:s.realPhoto}>

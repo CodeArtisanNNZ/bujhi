@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from "react";
 import {Headphones,Volume2,Square,BookOpen,Mic,PenLine,RotateCcw,CheckCircle2} from "lucide-react";
 import {reading,grammar,type EnglishPractice} from "./englishPractice";
 import s from "./english-studio.module.css";
-import EnglishPicture from "./EnglishPicture";
+import EnglishPicture,{lessonPhoto} from "./EnglishPicture";
 
 type Review={stage:number;due:number};
 const gaps=[1,3,7,14,30];
@@ -11,11 +11,16 @@ const normal=(v:string)=>v.toLowerCase().trim().replace(/[.!?]+$/,"").replace(/\
 export default function EnglishStudio({bookId,chapter,pdfPath,pages}:{bookId:"english-for-today"|"english-grammar";chapter:number;pdfPath:string;pages:[number,number]}){
  const lessons=(bookId==="english-for-today"?reading:grammar)[chapter-1];
  const [index,setIndex]=useState(0);
+ const detail=useRef<HTMLDivElement>(null);
+ useEffect(()=>{const read=()=>{const n=Number(new URLSearchParams(window.location.search).get("lesson"));if(Number.isInteger(n)&&n>=1&&n<=(lessons?.length||0))setIndex(n-1);else setIndex(0)};read();window.addEventListener("popstate",read);return()=>window.removeEventListener("popstate",read)},[bookId,chapter,lessons]);
+ function choose(i:number){setIndex(i);const url=new URL(window.location.href);url.searchParams.set("lesson",String(i+1));window.history.replaceState(window.history.state,"",url);requestAnimationFrame(()=>detail.current?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}))}
  if(!lessons?.length)return null;
  return <section id="study-summary" className={s.studio} aria-label="English practice studio">
   <header className={s.heading}><div><small>BUJHI · ENGLISH STUDIO</small><h2>English is something you do.</h2><p>Hear it. Understand it. Use it. Come back to it.</p></div><img src="/mascot/bujhi-320.webp" width="72" height="88" alt=""/></header>
-  <nav className={s.lessons} aria-label="Practice lessons">{lessons.map((item,i)=><button type="button" key={i} aria-pressed={index===i} onClick={()=>setIndex(i)}><small>{bookId==="english-for-today"?"Lesson "+(i+1):"Practice "+(i+1)}</small>{item[0]}</button>)}</nav>
+  <nav className={s.photoLessons} aria-label="Choose a lesson">{lessons.map((item,i)=>{const photo=lessonPhoto(bookId,chapter,i);return <button type="button" key={i} aria-pressed={index===i} onClick={()=>choose(i)}>{photo&&<img src={photo.local||photo.url} alt="" loading={chapter===1&&bookId==="english-for-today"?"eager":"lazy"} decoding="async" onError={e=>{const img=e.currentTarget;if(!img.dataset.fallback&&photo.local&&photo.url){img.dataset.fallback="1";img.src=photo.url}else img.style.display="none"}}/>}<span><small>{bookId==="english-for-today"?"Lesson "+(i+1):"Practice "+(i+1)}</small><strong>{item[0]}</strong></span></button>})}</nav>
+  <div ref={detail} className={s.lessonDetail}>
   <Practice key={bookId+":"+chapter+":"+index} item={lessons[index]} reviewKey={"bujhi-english-review:"+bookId+":"+chapter+":"+index} pdfPath={pdfPath} pages={pages} bookId={bookId} chapter={chapter} index={index}/>
+  </div>
  </section>
 }
 function Practice({item,reviewKey,pdfPath,pages,bookId,chapter,index}:{item:EnglishPractice;reviewKey:string;pdfPath:string;pages:[number,number];bookId:"english-for-today"|"english-grammar";chapter:number;index:number}){

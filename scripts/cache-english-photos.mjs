@@ -17,7 +17,10 @@ async function download(photo){
  if(requested&&!/^[a-z0-9-]+\.(jpg|png|webp)$/.test(requested))return null;
  if(cache.has(photo.url))return cache.get(photo.url);
  const pending=(async()=>{try{
-  const res=await fetch(photo.url,{headers,signal:AbortSignal.timeout(10000)});
+  let res=await fetch(photo.url,{headers,signal:AbortSignal.timeout(10000)}).catch(()=>null);
+  // Reuse the already deployed fixed asset if the original host temporarily throttles us.
+  if((!res||!res.ok)&&requested&&Object.values(pinned).some(p=>p.url===photo.url&&p.local===photo.local))res=await fetch("https://www.bujhi.page"+photo.local,{headers,signal:AbortSignal.timeout(10000)}).catch(()=>null);
+  if(!res)throw Error("Image host unavailable");
   if(!res.ok)throw Error("HTTP "+res.status);
   const bytes=Buffer.from(await res.arrayBuffer());
   const ext=bytes[0]===255&&bytes[1]===216?"jpg":bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))?"png":bytes.subarray(0,4).toString()==="RIFF"&&bytes.subarray(8,12).toString()==="WEBP"?"webp":"";
@@ -58,7 +61,7 @@ async function worker(){
    let candidates=[];
    if(topic.titles.length)candidates=(await query({titles:topic.titles.map(t=>"File:"+t).join("|")})).map(p=>photoFrom(p,true)).filter(Boolean);
    if(!topic.reviewRequired&&candidates.length<2&&Date.now()<deadline)candidates.push(...(await query({generator:"search",gsrnamespace:"6",gsrlimit:"12",gsrsearch:topic.query+" filetype:bitmap"})).map(p=>photoFrom(p,false)).filter(Boolean));
-   const selected=[];for(const p of candidates){if(selected.length>=2||Date.now()>=deadline)break;if(p.page===pinned[key]?.page||selected.some(q=>q.page===p.page))continue;const local=await download(p);if(local)selected.push({...p,local})}
+   const selected=[];for(const p of candidates){if(selected.length>=2||Date.now()>=deadline)break;if(p.page===pinned[key]?.page||selected.some(q=>q.page===p.page))continue;const local=await download(p);selected.push(local?{...p,local}:p)}
    if(selected.length)output[key]=[...(output[key]||[]),...selected];
   }catch(e){console.warn("[English topic] "+key+": "+e.message)}
  }
