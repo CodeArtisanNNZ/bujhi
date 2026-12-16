@@ -29,6 +29,7 @@ export default function ResearchPage(){
 
   <nav className="research-subnav" aria-label="Research page sections">
    <a href="#research-overview">Overview</a>
+   <a href="#national-research">National Research Programme</a>
    <a href="#teacher-voices">Teacher Voices</a>
    <a href="#photo-gallery">Photo Gallery</a>
   </nav>
@@ -44,6 +45,15 @@ export default function ResearchPage(){
       <h3>{step.title}</h3>
       <p>{step.copy}</p>
     </article>)}
+   </div>
+  </section>
+
+  <section className="research-intro" id="national-research">
+   <div className="research-intro-title"><span>RESEARCH PROGRAMME · PROPOSED</span><h2>Beyond memorization.</h2><p>Evaluating interactive digital learning among secondary school students in Bangladesh.</p></div>
+   <div className="research-steps">
+    <article><b>01</b><h3>Study design</h3><p>Proposed Class 8 Science pilot comparing matched textbook and interactive learning sessions, with baseline, immediate and delayed comprehension assessments.</p></article>
+    <article><b>02</b><h3>Ethics before evidence</h3><p>Supervisor appointment, institutional review, school permission, parental consent and student assent are required before recruitment or data collection.</p></article>
+    <article><b>03</b><h3>Transparent findings</h3><p>We intend to publish methods, limitations and outcomes, including inconclusive findings. No effectiveness claims are made before evaluation.</p><Link href="/join-the-movement">Join the movement <ArrowRight/></Link></article>
    </div>
   </section>
 
