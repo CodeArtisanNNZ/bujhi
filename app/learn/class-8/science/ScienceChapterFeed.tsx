@@ -8,6 +8,7 @@ import {useLanguage} from "../../../components/useLanguage";
 import {investigations} from "../../../data/scienceInvestigations";
 import {scenes} from "./scenes";
 import {translate} from "../../../i18n";
+import ScienceFilm from "./films/ScienceFilm";
 import ScienceFeedHeader from "./ScienceFeedHeader";
 import ScienceInlineModels from "./ScienceInlineModels";
 import {class8BookContents} from "../../../data/class8BookContents";
@@ -23,7 +24,8 @@ export default function ScienceChapterFeed({chapter}:{chapter:number}){
  const count=bookOnly?pages.length:inv.steps.length+2;
  useEffect(()=>{setCurrent(0);const node=root.current;if(!node)return;const visible=new Map<Element,number>();const o=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)visible.set(e.target,e.intersectionRatio);else visible.delete(e.target)});const best=[...visible].sort((a,b)=>b[1]-a[1])[0];if(best)setCurrent(Number((best[0] as HTMLElement).dataset.scene))},{threshold:[0,.1,.3,.6]});node.querySelectorAll("[data-scene]").forEach(n=>o.observe(n));return()=>o.disconnect()},[bookOnly,chapter]);
  return <main className={styles.feed} lang={bn?"bn":"en"} data-no-translate><Script src="/science-chapter-book.js" type="module" strategy="afterInteractive"/><ScienceFeedHeader chapter={chapter} bn={bn} total={count} current={current} bookOnly={bookOnly} setBookOnly={setBookOnly}/>
- <section className={styles.intro}><div><small>{t("অষ্টম শ্রেণি · বিজ্ঞান","CLASS 8 · SCIENCE")}</small><h1>{bn?item.title:translate(item.title,"en")}</h1><p>{inv.question[lang]}</p><a className={styles.action} href="#discover">{t("স্ক্রল করে দেখি","Scroll to discover")} <ArrowDown size={18}/></a></div><img src="/mascot/bujhi-cutout-320.webp" alt="Bujhi"/></section>
+ <section className={styles.intro}><div><small>{t("অষ্টম শ্রেণি · বিজ্ঞান","CLASS 8 · SCIENCE")}</small><h1>{bn?item.title:translate(item.title,"en")}</h1><p>{inv.question[lang]}</p><a className={styles.action} href={bookOnly?"#discover":"#science-film"}>{t("স্ক্রল করে দেখি","Scroll to discover")} <ArrowDown size={18}/></a></div><img src="/mascot/bujhi-cutout-320.webp" alt="Bujhi"/></section>
+ {!bookOnly&&<div id="science-film" style={{scrollMarginTop:"calc(var(--nav-height,76px) + 80px)"}}><ScienceFilm bn={bn} chapter={chapter}/></div>}
  <div ref={root} id="discover" className={styles.feedBody}>
  {bookOnly?pages.map((p,i)=><section key={"book"+p} data-scene={i} className={styles.scene}><OriginalSciencePage page={p} bn={bn}/></section>):<>
  <section data-scene={0} className={styles.scene}><img className={styles.storyImage} src={"/science-scenes/chapter-"+chapter+".webp"} alt={scene.alt[lang]}/><h2>{scene.question[lang]}</h2><div className={styles.switches}>{scene.answers.map((a,i)=><button key={i} aria-pressed={answer===i} onClick={()=>setAnswer(i)}>{a[lang]}</button>)}</div>{answer!==null&&<p role="status">{scene.feedback[answer][lang]}</p>}</section>

@@ -3,6 +3,7 @@
 import {useState,useEffect,useRef} from "react";
 import Link from "next/link";
 import Script from "next/script";
+import ScienceFilm from "./films/ScienceFilm";
 import ScienceFeedHeader from "./ScienceFeedHeader";
 import {ArrowLeft,ArrowDown,ArrowRight,BookOpen,Check,Play,Pause,RotateCcw,FlaskConical} from "lucide-react";
 import {useLanguage} from "../../../components/useLanguage";
@@ -70,7 +71,8 @@ export default function ChapterTwoFeed(){
  useEffect(()=>{const root=feed.current;if(!root)return;const obs=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible[0])setCurrent(Number((visible[0].target as HTMLElement).dataset.scene))},{threshold:[.15,.3,.5]});root.querySelectorAll("[data-scene]").forEach(n=>obs.observe(n));return()=>obs.disconnect()},[bookOnly]);
  return <main className={styles.feed} data-no-translate lang={bn?"bn":"en"}><Script src="/science-chapter-book.js" type="module" strategy="afterInteractive"/>
  <ScienceFeedHeader chapter={2} bn={bn} current={current} total={bookOnly?11:scenes.length} bookOnly={bookOnly} setBookOnly={v=>{setCurrent(0);setBookOnly(v)}}/>
- <section className={styles.intro}><div><small>{t("অষ্টম শ্রেণি · বিজ্ঞান","CLASS 8 · SCIENCE")}</small><h1>{t("জীবের বৃদ্ধি ও বংশগতি","Growth and heredity")}</h1><p>{t("একটি কোষ থেকে শুরু। তারপর কী হয়?","One cell. What happens next?")}</p><a className={styles.action} href="#cell">{t("স্ক্রল করে দেখি","Scroll to discover")} <ArrowDown size={18}/></a></div><img src="/mascot/bujhi-cutout-320.webp" alt="Bujhi"/></section>
+ <section className={styles.intro}><div><small>{t("অষ্টম শ্রেণি · বিজ্ঞান","CLASS 8 · SCIENCE")}</small><h1>{t("জীবের বৃদ্ধি ও বংশগতি","Growth and heredity")}</h1><p>{t("একটি কোষ থেকে শুরু। তারপর কী হয়?","One cell. What happens next?")}</p><a className={styles.action} href={bookOnly?"#cell":"#science-film"}>{t("স্ক্রল করে দেখি","Scroll to discover")} <ArrowDown size={18}/></a></div><img src="/mascot/bujhi-cutout-320.webp" alt="Bujhi"/></section>
+ {!bookOnly&&<div id="science-film" style={{scrollMarginTop:"calc(var(--nav-height,76px) + 80px)"}}><ScienceFilm bn={bn} chapter={2}/></div>}
  <div ref={feed} id={bookOnly?"cell":undefined}>{bookOnly?Array.from({length:11},(_,i)=><section key={i} data-scene={i} className={styles.scene}><BookPage page={13+i} bn={bn}/></section>):scenes.map((s,i)=><section id={s.id} className={styles.scene} key={s.id} data-scene={i}><div className={styles.caption}><span>{String(i+1).padStart(2,"0")}</span><div><h2>{bn?s.bn:s.en}</h2><p>{bn?s.hookBn:s.hookEn}</p></div></div>
  {s.kind==="division"?<Division bn={bn}/>:s.kind==="growth"?<Growth bn={bn}/>:s.kind==="mitosis"?<Mitosis initial={s.stage||0} bn={bn}/>:s.kind==="meiosis"||s.kind==="zoom"||s.kind==="inherit"?<Embedded kind={s.kind} bn={bn}/>:null}
  {s.pages.map(p=><BookPage key={p} page={p} bn={bn}/>)}{s.kind==="exercise"&&<Challenge bn={bn}/>}
