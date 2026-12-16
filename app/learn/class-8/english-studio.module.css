@@ -9,3 +9,18 @@
 .photoCredit button{padding:5px 8px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-weight:600}.realPhoto img{max-height:620px}.realPhotoCompact img{max-height:160px}.photoCredit a:focus-visible,.photoCredit button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 .photoLessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;padding:6px 0 18px}.photoLessons button{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;padding:0;text-align:left;min-width:0;min-height:62px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;cursor:pointer}.photoLessons button img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface);display:block}.photoLessons button span{display:flex;flex-direction:column;gap:4px;padding:10px}.photoLessons button small{font-size:.7rem;color:var(--muted)}.photoLessons button strong{font-size:.9rem;line-height:1.35}.photoLessons button[aria-pressed=true]{outline:2px solid var(--red);outline-offset:1px;background:var(--surface)}.photoLessons button:focus-visible{outline:3px solid var(--red)}.lessonDetail{scroll-margin-top:calc(var(--nav-height,76px) + 16px)}@media(max-width:480px){.photoLessons{grid-template-columns:repeat(2,minmax(0,1fr))}.photoLessons button strong{font-size:.85rem}}
+
+.scene{margin:0;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scene img,.clueImage{width:100%;height:auto;display:block}
+.scene figcaption{padding:clamp(16px,2.5vw,32px)}
+.scene figcaption small:first-child{color:var(--red);font-weight:700;letter-spacing:.06em}
+.scene figcaption h3{font-size:clamp(1.3rem,2.2vw,1.85rem)}
+.clueImage{border-radius:7px}
+.flow .mission{border-top:3px solid var(--red)}
+.mission hr{border:0;border-top:1px dashed var(--line);margin:24px 0}
+.answerLine{padding:15px;background:var(--surface);font-size:1.18rem;line-height:1.6;border-radius:8px;min-height:60px}
+.tiles{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.tiles button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);box-shadow:0 2px var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tiles button:disabled{opacity:.42;box-shadow:none;cursor:default}
+.tiles button:enabled:hover,.tiles button:focus-visible{border-color:var(--red);color:var(--red)}
+@media(max-width:760px){.scene{grid-template-columns:1fr}.scene img{max-width:500px;margin:auto}}
