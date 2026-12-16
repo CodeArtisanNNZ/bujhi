@@ -1,3 +1,4 @@
+import ChapterLab from "../activities/ChapterLab";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {class8BgsPlans,findBgsPlan} from "../../../data/class8BgsPlans";
@@ -29,6 +30,7 @@ export default async function BgsChapterPlan({params}:{params:Promise<{chapter:s
       <p>{plan.question}</p>
       <div className={styles.stats}><span>{plan.englishTitle}</span><span>মোট {totalMinutes.toLocaleString("bn-BD")} মিনিট</span><span>৩টি শিখনধাপ</span></div>
     </header>
+    <ChapterLab chapter={plan.number}/>
     <section className={styles.panel}>
       <h2>শিখন শেষে তুমি পারবে</h2>
       <ul>{plan.outcomes.map(outcome=><li key={outcome}>{outcome}</li>)}</ul>

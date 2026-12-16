@@ -1,5 +1,6 @@
 "use client";
 
+import ChapterLab from "../activities/ChapterLab";
 import Link from "next/link";
 import {useEffect,useState} from "react";
 import {
@@ -983,6 +984,7 @@ export default function BgsChapterOne(){
         <div className={styles.heroStamp}><small>CHAPTER</small><b>০১</b></div>
       </section>
 
+      <ChapterLab chapter={1}/>
       {role==="teacher"&&<aside className={styles.teacherGuide}>
         <div><BookOpen/><strong>শিক্ষকের পাঠ পরিকল্পনা · ৪৫ থেকে ৫০ মিনিট</strong></div>
         <p><b>প্রথম সেশন:</b> উপনিবেশের ধারণা → অশোক থেকে সিরাজ → ইউরোপীয় বাণিজ্য → পলাশী। <b>দ্বিতীয় সেশন:</b> ১৭৬৫ থেকে ১৭৭৩ দ্বৈত শাসন → দুর্ভিক্ষ ও রাজস্বচাপ → গভর্নর জেনারেল → ১৮৫৮ থেকে ১৯৪৭ Crown rule ও তার সামাজিক-অর্থনৈতিক প্রভাব। প্রতিটি অংশে আগে শিক্ষার্থীর অনুমান নিন, পরে evidence reveal করুন। তারপর ১ থেকে ২ মিনিট থেমে ‘কল্পনা করো’ ও ‘জীবনের শিক্ষা’ অংশ নিয়ে কথা বলুন, শুধু তথ্য নয়, সততা, দায়িত্ব, সহমর্মিতা, ন্যায়বোধ ও সুস্থ দেশপ্রেমের সঙ্গে বিষয়টি যুক্ত করুন। <b>তৃতীয় সেশন:</b> ঔপনিবেশিক শিক্ষা ও মুদ্রণ → নবজাগরণের ব্যক্তিত্ব → সাহিত্য ও জাতীয় চেতনা → ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ ও রাজনৈতিক সংগঠন। <b>চতুর্থ সেশন:</b> স্বাধিকার আন্দোলন → ১৯৪০ লাহোর প্রস্তাব → ১৯৪৭ ভারত ও বাংলা বিভাগ → chapter-এর ৪টি কাজ guided practice হিসেবে সমাধান।</p>
@@ -1613,7 +1615,7 @@ export default function BgsChapterOne(){
       </section>}
 
       <footer className={styles.footer}>
-        <p>পাঠ কাঠামো: NCTB Class 8 Bangladesh and Global Studies · Chapter 1-এর আলোচিত অংশ। Lesson 4 to 7-এ দ্বৈত শাসন, ১৭৭০-এর দুর্ভিক্ষ, গভর্নর জেনারেল, British Crown rule, বাংলার নবজাগরণ, প্রধান সমাজসংস্কারক ও সাহিত্যিক, ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ timeline, ইংরেজ শাসনামলের প্রধান আন্দোলনের interactive chart, শহীদ ও বিপ্লবীদের real historical portrait tribute, স্বাধিকার আন্দোলনের পূর্ণ spotlight timeline, পাঠ ৮-এর লাহোর প্রস্তাব থেকে ১৯৪৭ interactive story এবং chapter-end ৪টি কাজের guided solutions যোগ করা হয়েছে। ঐতিহাসিক চিত্রগুলো মুক্ত লাইসেন্স / public-domain Wikimedia Commons উৎস থেকে দেখানো হয়েছে।</p>
+        <p>পাঠ কাঠামো: NCTB Class 8 Bangladesh and Global Studies · Chapter 1-এর আলোচিত অংশ। Lesson 4 to 7-এ দ্বৈত শাসন, ১৭৭০-এর দুর্ভিক্ষ, গভর্নর জেনারেল, British Crown rule, বাংলার নবজাগরণ, প্রধান সমাজসংস্কারক ও সাহিত্যিক, ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ timeline, ইংরেজ শাসনামলের প্রধান আন্দোলনের interactive chart, শহীদ ও বিপ্লবীদের real historical portrait tribute, স্বাধিকার আন্দোলনের পূর্ণ spotlight timeline, পাঠ ৮-এর লাহোর প্রস্তাব থেকে ১৯৪৭ interactive story এবং chapter-end ৪টি কাজের guided solutions যোগ করা হয়েছে। ভাবনার খেলার কল্পদৃশ্যটি এআই দিয়ে তৈরি। মূল পাঠের ঐতিহাসিক চিত্রগুলো মুক্ত লাইসেন্স / public-domain Wikimedia Commons উৎস থেকে দেখানো হয়েছে।</p>
       </footer>
     </div>
   </main>;
