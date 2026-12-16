@@ -235,7 +235,7 @@ export default function StudentDashboard(){
       <div className={styles.deskFooter}>
         <DeskCalendar className={styles.liveCalendar}/>
         <button type="button" className={styles.stickyHotspot} onClick={()=>setPanel("notes")} aria-label="Open sticky note">
-          <StickyNote size={19}/><strong>A thought to keep</strong><span data-user-content={note?true:undefined}>{note||"Write something you want to remember…"}</span>
+          <span data-user-content="true">{note}</span>
         </button>
       </div>
     </section>
