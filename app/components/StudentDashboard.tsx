@@ -234,16 +234,19 @@ export default function StudentDashboard(){
       </div>
       <div className={styles.deskFooter}>
         <DeskCalendar className={styles.liveCalendar}/>
-        <textarea
-          className={`${styles.stickyHotspot} ${styles.inlineStickyNote}`}
-          aria-label={language==="bn"?"স্টিকি নোট":"Sticky note"}
-          value={note}
-          onChange={event=>saveNote(event.target.value)}
-          maxLength={500}
-          data-no-translate
-          data-user-content="true"
-          spellCheck={false}
-        />
+        <label className={`${styles.stickyHotspot} ${styles.stickyNoteLabel}`} data-no-translate>
+          <strong className={styles.stickyNoteTitle}>Sticky Note</strong>
+          <textarea
+            className={styles.inlineStickyNote}
+            aria-label="Sticky Note"
+            value={note}
+            onChange={event=>saveNote(event.target.value)}
+            maxLength={500}
+            data-no-translate
+            data-user-content="true"
+            spellCheck={false}
+          />
+        </label>
       </div>
     </section>
 
