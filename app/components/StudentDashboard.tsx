@@ -163,7 +163,7 @@ export default function StudentDashboard(){
           style={{backgroundColor:book.accent}}
           onClick={()=>openBook(book)}
           onMouseEnter={()=>setSelectedBookId(book.id)}
-          aria-label={`Open $<BookTitle book={book}/>`}
+          aria-label={book.englishTitle}
           title={book.englishTitle}
         >
           <span className={styles.bookGlyph}>{book.glyph}</span>
@@ -181,7 +181,7 @@ export default function StudentDashboard(){
         <small>Every book has its own PDF + Learn Lesson page.</small>
       </div>
 
-      <nav className={styles.actionHotspots} aria-label="Study tools" style={{gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 140px),1fr))"}}>
+      <nav className={styles.actionHotspots} aria-label="Study tools">
         <button type="button" onClick={()=>openBook(selectedBook)}><FileText size={18}/>Selected book</button>
         <button type="button" onClick={()=>setPanel("practice")}><PenLine size={18}/>Practice</button>
         <button type="button" onClick={()=>setPanel("notes")}><StickyNote size={18}/>My notes</button>
