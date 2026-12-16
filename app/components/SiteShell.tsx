@@ -103,8 +103,8 @@ export default function SiteShell({children}:{children:React.ReactNode}){
     {href:"/",label:bn?"হোম":"Home"},
     ...(role==="student"?[{href:"/my-home",label:bn?"আমার হোম":"My Home"}]:[]),
     {href:"/about",label:bn?"আমাদের সম্পর্কে":"About Us"},
-    {href:"/research",label:bn?"বুঝির পেছনের গবেষণা":"Research Behind Bujhi"},
-    {href:"/join-the-movement",label:bn?"আন্দোলনে যোগ দিন":"Join the Movement"},
+    {href:"/research",label:bn?"বুঝির গবেষণা":"BUJHI Research"},
+    {href:"/join-the-movement",label:bn?"গবেষণায় যোগ দিন":"Join BUJHI Research"},
     ...(!role?[{href:"/register",label:bn?"সাইন আপ":"Sign Up"},{href:"/login",label:bn?"লগইন":"Login"}]:[]),
     ...(role==="teacher"?[{href:"/teacher-dashboard",label:bn?"শিক্ষকের ডেস্ক":"Teacher Desk"}]
       :role==="student"?[{href:"/student-dashboard",label:bn?"শিক্ষার্থীর ডেস্ক":"Student Desk"}]
