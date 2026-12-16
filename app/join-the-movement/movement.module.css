@@ -1,0 +1,10 @@
+.research{max-width:1120px;margin:auto;padding:72px 24px;text-align:center}
+.research>.eyebrow{color:var(--red)}
+.research h2{font:600 clamp(2rem,5vw,4rem)/1.1 "Fraunces","Bujhi Bangla",serif;margin:16px 0}
+.intro{max-width:620px;margin:0 auto 32px;color:var(--muted);line-height:1.7}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left}
+.tasks article{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.tasks svg{color:var(--red);width:30px;height:30px;stroke-width:1.5}
+.tasks h3{margin:16px 0 10px;font-size:1.3rem}
+.tasks p{color:var(--muted);line-height:1.7;margin:0}
+@media(max-width:700px){.research{padding:48px 20px}.tasks{grid-template-columns:1fr}.tasks article{padding:22px}}
