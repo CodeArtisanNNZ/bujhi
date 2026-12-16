@@ -451,3 +451,15 @@
   .orientationMessage .orientationHint{font-size:.85rem;margin:16px 0;color:var(--muted)}
   .orientationMessage a{display:inline-flex;align-items:center;min-height:44px;color:var(--red);text-decoration:underline;text-underline-offset:4px}
 }
+
+/* The note on the desk is itself the editor; no dialog is necessary. */
+.inlineStickyNote{
+  display:block;box-sizing:border-box;height:108px;min-height:0;
+  padding:10px 12px;resize:none;overflow:auto;overscroll-behavior:contain;
+  cursor:text;font:500 16px/1.5 "Bujhi Bangla",Georgia,serif;
+  color:var(--ink);caret-color:var(--red);white-space:pre-wrap;overflow-wrap:anywhere;
+  -webkit-appearance:none;appearance:none;
+}
+.inlineStickyNote:hover{transform:none}
+.inlineStickyNote:focus{outline:2px solid var(--red);outline-offset:2px;transform:none}
+@media(max-width:1366px){.inlineStickyNote{height:96px;min-height:0;padding:8px 10px}}
