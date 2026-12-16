@@ -295,3 +295,18 @@
   .footerMeta{align-items:center;text-align:center}
   .visitorStats{white-space:normal;font-size:.7rem}
 }
+
+@media(min-width:651px) and (max-width:1150px){
+  .stage{padding:44px clamp(24px,5vw,56px) 180px;gap:36px}
+  .copy{max-width:760px;justify-self:center;width:100%}
+  .stage .preview{justify-self:center;max-width:700px}
+  .lamp{width:180px;left:0;bottom:12px}
+  .heroMascot{width:125px;left:150px;bottom:24px}
+}
+@media(max-width:650px){
+  .copy h1,.copy :global(.eyebrow){max-width:100%}
+  .extras{flex-wrap:wrap;gap:10px}
+  .stage .preview{min-height:0;max-width:100%}
+  .stage .preview :global(.book-footer){overflow-wrap:break-word}
+}
+@media(max-width:1180px){.visitorStats{white-space:normal}.footerMeta{max-width:100%}}
