@@ -2,36 +2,47 @@
 
 import Link from "next/link";
 import { useLanguage } from "../components/useLanguage";
-import { BookOpen, FlaskConical, ClipboardCheck } from "lucide-react";
 import styles from "./movement.module.css";
 
 export default function MovementContent() {
   const bn = useLanguage() === "bn";
   const t = (en: string, bangla: string) => bn ? bangla : en;
-  const responsibilities = [
-    {Icon: BookOpen, title: t("Literature review", "সাহিত্য পর্যালোচনা"), description: t("Explore existing education research and identify gaps in how students learn.", "বিদ্যমান শিক্ষা গবেষণা পর্যালোচনা করে শিক্ষার্থীদের শেখার সমস্যাগুলো চিহ্নিত করুন।")},
-    {Icon: FlaskConical, title: t("Study design", "গবেষণা পদ্ধতি"), description: t("Help develop research questions and learning assessments under academic supervision.", "একাডেমিক তত্ত্বাবধানে গবেষণার প্রশ্ন ও শিখন মূল্যায়ন তৈরিতে সহায়তা করুন।")},
-    {Icon: ClipboardCheck, title: t("Evidence & analysis", "তথ্য ও বিশ্লেষণ"), description: t("Support approved data collection, analysis and transparent reporting.", "অনুমোদিত তথ্য সংগ্রহ, বিশ্লেষণ ও স্বচ্ছ প্রতিবেদন তৈরিতে সহায়তা করুন।")}
-  ];
-  return <main className="about-page" data-no-translate lang={bn ? "bn" : "en"}>
-    <section className="about-hero"><div>
-      <p className="eyebrow">{t("BUJHI Movement · Founding research cohort 2027", "বুঝি আন্দোলন · প্রতিষ্ঠাতা গবেষণা দল ২০২৭")}</p>
-      <h1>{t("Let's change the way Bangladesh learns.", "বাংলাদেশের শেখার পদ্ধতি বদলে দিই।")}</h1>
-      <p>{t("Less memorizing. More understanding. Join a youth-led effort to understand how children learn and make education more meaningful.", "মুখস্থ নয়, বুঝে শিখি। শিশুরা কীভাবে শেখে তা বুঝতে এবং শিক্ষাকে অর্থবহ করতে তরুণদের এই উদ্যোগে যোগ দিন।")}</p>
-    </div></section>
-    <section className={styles.research} aria-labelledby="research-role">
-      <p className="eyebrow">{t("Find your contribution", "আপনার অবদানের ক্ষেত্র")}</p>
-      <h2 id="research-role">{t("Join the research team.", "গবেষণা দলে যোগ দিন।")}</h2>
-      <p className={styles.intro}>{t("Our first founding cohort focuses exclusively on education research.", "আমাদের প্রথম প্রতিষ্ঠাতা দল শুধুমাত্র শিক্ষা গবেষণায় কাজ করবে।")}</p>
-      <div className={styles.tasks}>{responsibilities.map(({Icon,title,description})=><article key={title}><Icon aria-hidden="true"/><h3>{title}</h3><p>{description}</p></article>)}</div>
-    </section>
-    <section className="building">
-      <p className="eyebrow">{t("Founding cohort · In preparation", "প্রতিষ্ঠাতা দল · প্রস্তুতি চলছে")}</p>
-      <h2>{t("Build with purpose.", "উদ্দেশ্য নিয়ে কাজ করি।")}</h2>
-      <p>{t("Proposed commitment: 3–5 hours weekly for 12 weeks. Applicants must be 18 or older. Roles are unpaid, with training and agreed expense reimbursement where available.", "প্রস্তাবিত সময়: ১২ সপ্তাহ, প্রতি সপ্তাহে ৩–৫ ঘণ্টা। আবেদনকারীদের বয়স কমপক্ষে ১৮ বছর হতে হবে। এটি অবৈতনিক স্বেচ্ছাসেবা; প্রশিক্ষণ ও সামর্থ্য অনুযায়ী অনুমোদিত ব্যয় ফেরতের ব্যবস্থা থাকবে।")}</p>
-      <p>{t("Applications are not yet open. Recruitment will begin after safeguarding and privacy procedures are approved.", "আবেদন এখনো চালু হয়নি। শিশু সুরক্ষা ও গোপনীয়তা নীতিমালা অনুমোদনের পর নিয়োগ শুরু হবে।")}</p>
-      <p>{t("No unsupervised contact with children or unauthorized research collection is permitted.", "তত্ত্বাবধান ছাড়া শিশুদের সঙ্গে যোগাযোগ বা অনুমোদন ছাড়া গবেষণার তথ্য সংগ্রহ করা যাবে না।")}</p>
-      <Link href="/research">{t("Explore the research behind BUJHI", "বুঝির পেছনের গবেষণা দেখুন")}</Link>
-    </section>
+  return <main className={styles.page} data-no-translate lang={bn ? "bn" : "en"}>
+    <div className={styles.wrap}>
+      <div className={styles.masthead}><span>BUJHI / {t("RESEARCH FELLOWSHIP","গবেষণা উদ্যোগ")}</span><span>{t("Founding cohort · 2027","প্রথম গবেষণা দল · ২০২৭")}</span></div>
+      <header className={styles.hero}>
+        <div>
+          <h1>{t("How do children in Bangladesh learn?","বাংলাদেশের শিশুরা কীভাবে শেখে?")}</h1>
+          <p className={styles.lead}>{t("We want to find out with a team of curious university students and independent researchers. Our first study will examine whether interactive science lessons help secondary school students understand and remember concepts.","বিশ্ববিদ্যালয়ের শিক্ষার্থী ও গবেষণায় আগ্রহী তরুণদের নিয়ে আমরা এই প্রশ্নের উত্তর খুঁজতে চাই। আমাদের প্রথম গবেষণায় দেখা হবে, ইন্টারঅ্যাকটিভ বিজ্ঞান পাঠ মাধ্যমিকের শিক্ষার্থীদের বিষয় বুঝতে ও মনে রাখতে সাহায্য করে কি না।")}</p>
+          <div className={styles.actions}><Link className={styles.button} href="/research">{t("Read the research agenda","গবেষণার পরিকল্পনা দেখুন")} <span aria-hidden="true">↗</span></Link><a className={styles.textLink} href="#participation">{t("Participation details","অংশগ্রহণের বিস্তারিত")}</a></div>
+        </div>
+        <aside className={styles.note}>
+          <span className={styles.label}>{t("A question worth asking","একটি প্রশ্ন")}</span>
+          <h2>{t("Knowing the definition is not the same as understanding the idea.","সংজ্ঞা জানা আর বিষয়টি বোঝা এক কথা নয়।")}</h2>
+          <p>{t("A student may recite the definition of osmosis, but can they explain what happens to a raisin left in water? This difference is what we want to investigate.","একজন শিক্ষার্থী অভিস্রবণের সংজ্ঞা বলতে পারে। কিন্তু পানিতে কিশমিশ ভিজিয়ে রাখলে কেন ফুলে ওঠে, তা কি ব্যাখ্যা করতে পারে? এমন পার্থক্যই আমরা খতিয়ে দেখতে চাই।")}</p>
+        </aside>
+      </header>
+      <section className={styles.section} id="participation">
+        <div className={styles.split}>
+          <div><span className={styles.label}>{t("Working with us","আমাদের সঙ্গে কাজ")}</span><h2>{t("Inside the research team","গবেষণা দলের কাজ")}</h2><p className={styles.lead}>{t("No separate departments in this cohort. Everyone contributes to one shared research project according to their skills.","এবার আলাদা কোনো বিভাগ নেই। সবাই নিজের দক্ষতা অনুযায়ী একই গবেষণা প্রকল্পে কাজ করবেন।")}</p></div>
+          <ul className={styles.tasks}>
+            <li><strong>{t("Read and question","পড়া ও প্রশ্ন করা")}</strong><span>{t("Read relevant studies, compare their findings and identify unanswered questions.","প্রাসঙ্গিক গবেষণাপত্র পড়ে ফলাফল তুলনা করা এবং নতুন গবেষণার প্রশ্ন খুঁজে বের করা।")}</span></li>
+            <li><strong>{t("Prepare the study","গবেষণার প্রস্তুতি")}</strong><span>{t("Draft lesson materials and assessment questions with educators and an academic supervisor.","শিক্ষক ও গবেষণা তত্ত্বাবধায়কের সঙ্গে পাঠ ও মূল্যায়নের প্রশ্ন তৈরি করা।")}</span></li>
+            <li><strong>{t("Work with evidence","তথ্য নিয়ে কাজ")}</strong><span>{t("After ethics approval, help analyse approved data and write up the findings.","নৈতিক অনুমোদনের পর অনুমোদিত তথ্য বিশ্লেষণ ও গবেষণার ফলাফল লিখতে সাহায্য করা।")}</span></li>
+          </ul>
+        </div>
+      </section>
+      <section className={styles.section}>
+        <div className={styles.split}>
+          <div><span className={styles.label}>{t("2027 intake","২০২৭ সালের প্রথম দল")}</span><h2>{t("Joining BUJHI Research","বুঝি গবেষণা দলে যোগদান")}</h2><p className={styles.lead}>{t("We welcome people from different academic backgrounds. Prior publication experience is not required.","বিভিন্ন বিষয়ে পড়াশোনা করা আগ্রহীদের স্বাগত। আগে গবেষণাপত্র প্রকাশের অভিজ্ঞতা থাকা বাধ্যতামূলক নয়।")}</p></div>
+          <div><dl className={styles.facts}>
+            <div><dt>{t("Minimum age","ন্যূনতম বয়স")}</dt><dd>{t("18 years","১৮ বছর")}</dd></div>
+            <div><dt>{t("Weekly commitment","সাপ্তাহিক সময়")}</dt><dd>{t("3–5 hours (proposed)","৩–৫ ঘণ্টা (প্রস্তাবিত)")}</dd></div>
+            <div><dt>{t("Duration","মেয়াদ")}</dt><dd>{t("12 weeks (proposed)","১২ সপ্তাহ (প্রস্তাবিত)")}</dd></div>
+            <div><dt>{t("Arrangement","কাজের ধরন")}</dt><dd>{t("Unpaid volunteering","অবৈতনিক স্বেচ্ছাসেবা")}</dd></div>
+          </dl><p style={{marginTop:18}}>{t("Applications are not open yet. Recruitment will start after privacy and safeguarding arrangements are approved. Work involving children also requires ethics approval and appropriate consent.","আবেদন এখনো চালু হয়নি। গোপনীয়তা ও শিশু সুরক্ষার ব্যবস্থা অনুমোদনের পর নিয়োগ শুরু হবে। শিশুদের নিয়ে গবেষণার জন্য নৈতিক অনুমোদন ও যথাযথ সম্মতি প্রয়োজন।")}</p></div>
+        </div>
+      </section>
+    </div>
   </main>;
 }
