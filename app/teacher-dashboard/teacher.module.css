@@ -57,7 +57,7 @@
 .referenceDesk button:focus-visible,.deskBrand a:focus-visible{outline:3px solid #990000;outline-offset:4px}
 @keyframes steamRise{0%{opacity:0;transform:translateY(9px) scaleX(1)}40%{opacity:.7}100%{opacity:0;transform:translateY(-22px) scaleX(1.8)}}@keyframes plantSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}@keyframes cupChange{from{opacity:.2;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
 
-@media(max-width:1000px){.folderShelf{left:5%;width:90%;gap:14px}.classFolder{width:145px}.lamp{left:-20px;top:315px;width:305px;height:320px}.roomLightSwitch{left:4.5%;top:642px}.moneyPlant{right:0;width:164px;height:238px}.drinkArea{right:0;width:180px}.teacherNotebook{left:23%;width:53%}.actionHotspots{left:23%;width:53%}.stickyHotspot{right:18%;width:125px}.subjectGrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1180px){.folderShelf{left:5%;width:90%;gap:14px}.classFolder{width:145px}.lamp{left:-20px;top:315px;width:305px;height:320px}.roomLightSwitch{left:4.5%;top:642px}.moneyPlant{right:0;width:164px;height:238px}.drinkArea{right:0;width:180px}.teacherNotebook{left:23%;width:53%}.actionHotspots{left:23%;width:53%}.stickyHotspot{right:18%;width:125px}.subjectGrid{grid-template-columns:repeat(3,1fr)}}
 
 @media(prefers-reduced-motion:reduce){.page *,.page *:before,.page *:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 
@@ -82,14 +82,14 @@
 .liveCalendar :global(.deskCalendarGrid .deskCalendarToday){background:#8b201d;color:#fff7eb;box-shadow:0 2px 5px #8b201d38}
 .lamp{left:-1.2%!important;top:260px!important}
 
-@media(max-width:1000px){
+@media(max-width:1180px){
   .lamp{left:-18px!important;top:282px!important}
   .liveCalendar{top:505px;left:14.5%;width:118px;min-height:139px;padding-left:6px;padding-right:6px}
   .liveCalendar :global(.deskCalendarHeader){margin-left:-6px;margin-right:-6px}
 }
 
 /* Mobile desk: the shelf, notebook and tools grow with their content. */
-@media (max-width: 1000px) {
+@media (max-width:1180px) {
   .page { min-height: calc(100dvh - var(--nav-height)); }
   .referenceDesk {
     display: grid;
@@ -143,7 +143,7 @@
   .actionHotspots button { flex-direction: row; min-height: 48px; }
 }
 
-@media (max-width: 1000px) {
+@media (max-width:1180px) {
   .teacherBadge { grid-area: badge; width: 100%; height: auto; min-height: 48px; padding: 8px 10px; font-size: .875rem; line-height: 1.5; border-radius: 12px; }
   .teacherBadge svg { flex-shrink: 0; }
   .folderShelf { grid-area: shelf; width: 100%; height: 210px; justify-content: flex-start; gap: 12px; padding: 16px 6px 12px; border-bottom: 12px solid #aa7e52; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
@@ -194,3 +194,5 @@
   .actionHotspots { grid-template-columns: minmax(0,1fr); }
   .actionHotspots button { flex-direction: row; }
 }
+
+@media(max-width:1180px){.referenceDesk{height:auto;min-height:0}.folderShelf,.teacherNotebook,.actionHotspots{min-width:0;max-width:100%}.folderPanel,.notePanel{overflow:auto;overscroll-behavior:contain}}
