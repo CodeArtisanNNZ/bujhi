@@ -367,3 +367,68 @@
   .bookHotspots{overflow-x:auto;overflow-y:hidden}
 }
 @media(max-width:360px){.actionHotspots{grid-template-columns:minmax(0,1fr)}.actionHotspots button{flex-direction:row}}
+
+/* Compact tablet desk: return objects to the sides of the notebook. */
+@media (min-width:701px) and (max-width:1366px){
+  .referenceDesk{
+    display:grid;grid-template-columns:minmax(136px,.85fr) minmax(0,2.6fr) minmax(112px,.8fr);
+    grid-template-areas:"class class profile" "meta meta meta" "shelf shelf shelf"
+      "lamp notebook plant" "calendar actions globe" "calendar note drink";
+    gap:12px 14px;align-content:start;align-items:start;
+    width:100%;height:auto!important;min-height:0!important;padding:14px clamp(14px,2.5vw,28px) 24px!important;
+    overflow:visible;
+  }
+  .deskSurface{inset:0;border:0;background:repeating-linear-gradient(0deg,#72401c12 0 1px,transparent 1px 5px,#ffe0a017 6px 7px,transparent 7px 21px),linear-gradient(#d9b183,#ce9b63 43%,#af652f 74%,#b87742)}
+  .dynamicClass,.dynamicProfile,.shelfMeta,.bookHotspots,.studyNotebook,.actionHotspots{position:relative;inset:auto;min-width:0;max-width:100%}
+  .dynamicClass{grid-area:class;justify-self:start}.classPill{min-height:44px;width:auto;max-width:100%;color:var(--ink);background:var(--paper);padding:6px 12px}
+  .dynamicProfile{grid-area:profile;justify-self:end;display:flex;align-items:center;gap:8px}.dynamicProfile button{width:44px;height:44px;flex-shrink:0}
+  .shelfMeta{grid-area:meta;gap:8px;flex-wrap:wrap}.bookHotspots{grid-area:shelf;width:100%;height:clamp(136px,17vw,180px);padding:4px 5px 8px;border-bottom-width:10px;gap:6px}
+  .bookHotspots button,.bookHotspots button:nth-child(3n),.bookHotspots button:nth-child(4n){height:100%;min-width:44px;width:clamp(44px,5.4vw,60px);flex:0 0 clamp(44px,5.4vw,60px)}
+  .studyNotebook{grid-area:notebook;width:100%;min-height:0;padding:18px 16px 18px 34px;align-self:center}
+  .studyNotebook h1{font-size:clamp(21px,3vw,32px);overflow-wrap:break-word}
+  .studyNotebook button{min-height:44px;width:100%}
+  .actionHotspots{grid-area:actions;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .actionHotspots button{min-height:48px;padding:8px 6px;min-width:0;flex-direction:column;gap:4px;font-size:12px;overflow-wrap:break-word}
+  .deskScene,.deskFooter{display:contents}
+  .deskScene>.lamp{grid-area:lamp;position:relative;inset:auto!important;align-self:end;justify-self:center;width:100%;max-width:190px;height:clamp(132px,20vw,220px);max-height:none;transform:none}
+  .deskScene .roomLightSwitch{grid-area:lamp;position:relative;inset:auto!important;align-self:stretch;justify-self:stretch;width:100%;height:100%;min-height:44px;display:block;border:0;padding:0;background:transparent;box-shadow:none;backdrop-filter:none;transform:none}
+  .deskScene .roomLightTrack{display:none}
+  .deskScene>.moneyPlant{grid-area:plant;position:relative;inset:auto;justify-self:center;align-self:end;width:100%;max-width:140px;height:clamp(112px,17vw,180px);max-height:none}
+  .deskScene>.studentGlobe{grid-area:globe;position:relative!important;inset:auto!important;align-self:center;justify-self:center;display:flex;flex-direction:column;align-items:center;width:100%!important;max-width:112px;height:auto!important;transform:none;margin:0}
+  .studentGlobe :global(.login-globe-axis){width:min(100%,100px);height:auto;aspect-ratio:1;padding:5%;border-width:4px;margin:0 auto}
+  .studentGlobe :global(.login-globe-neck){width:8%;height:14px;margin-top:-2px}
+  .studentGlobe :global(.login-globe-base){width:64%;height:10px}
+  .studentGlobe :global(.login-globe-credit){position:static;font-size:7px;margin:4px 0 0;white-space:normal;text-align:center}
+  .drinkArea{grid-area:drink;position:relative;inset:auto;justify-self:center;width:100%;max-width:95px;height:88px;transform:none}
+  .drinkImageFrame{width:100%;height:84px;margin:0}.drinkLabel{display:none}
+  .drinkMenu{right:0;bottom:100%;width:min(220px,calc(100vw - 32px));max-height:60dvh;overflow:auto}
+  .liveCalendar{grid-area:calendar;position:relative;inset:auto;width:100%;max-width:190px;min-height:0;justify-self:center;padding:0 6px 7px}
+  .liveCalendar :global(.deskCalendarHeader){min-height:30px;height:auto;padding:5px 4px;margin:0 -6px 5px;gap:3px;flex-wrap:wrap;justify-content:center}
+  .liveCalendar :global(.deskCalendarHeader strong){font-size:11px}.liveCalendar :global(.deskCalendarHeader small){font-size:9px}
+  .liveCalendar :global(.deskCalendarWeekdays){font-size:9px;gap:1px}
+  .liveCalendar :global(.deskCalendarGrid){gap:1px}
+  .liveCalendar :global(.deskCalendarGrid)>span{height:clamp(16px,2vw,22px);font-size:10px}
+  .stickyHotspot{grid-area:note;position:relative;inset:auto;justify-self:end;width:min(100%,175px);min-height:75px;padding:9px 10px}
+  .stickyHotspot strong{font-size:12px;margin:4px 0}.stickyHotspot span{font-size:11px;-webkit-line-clamp:2}
+}
+@media(max-width:700px){
+  .referenceDesk{gap:10px;min-height:0!important;height:auto!important}
+  .bookHotspots{height:clamp(122px,29vw,158px)}
+  .studyNotebook{padding-block:12px}
+  .deskScene{min-height:110px;height:clamp(120px,35vw,190px);aspect-ratio:auto}
+  .deskScene>.lamp,.deskScene .roomLightSwitch{inset:0 auto auto 0!important;width:30%;height:88%}
+  .deskScene>.studentGlobe{inset:0 auto auto 35%!important;width:20%!important;max-width:92px}
+  .studentGlobe :global(.login-globe-neck){height:12px}
+  .studentGlobe :global(.login-globe-base){height:8px}
+  .deskScene>.moneyPlant{inset:0 0 auto auto;width:24%;height:80%;max-width:110px}
+  .drinkArea{width:15%;max-width:56px;height:50%;bottom:0;right:18%}
+  .deskFooter{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:10px;align-items:start}
+  .liveCalendar{max-width:190px;padding:0 5px 6px;justify-self:start}
+  .liveCalendar :global(.deskCalendarHeader){min-height:30px;padding:4px;margin:0 -5px 5px}
+  .liveCalendar :global(.deskCalendarHeader strong),.liveCalendar :global(.deskCalendarHeader small){font-size:10px}
+  .liveCalendar :global(.deskCalendarWeekdays){font-size:9px}
+  .liveCalendar :global(.deskCalendarGrid)>span{height:clamp(17px,4vw,22px);font-size:10px}
+  .stickyHotspot{max-width:155px;min-height:80px;padding:9px;justify-self:end}
+  .stickyHotspot strong{font-size:12px}.stickyHotspot span{font-size:11px;-webkit-line-clamp:2}
+}
+@media(max-width:350px){.deskFooter{grid-template-columns:minmax(0,1fr)}.stickyHotspot{justify-self:start}}
