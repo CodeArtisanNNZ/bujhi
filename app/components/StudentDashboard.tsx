@@ -8,6 +8,7 @@ import ResponsiveImage from "./ResponsiveImage";
 import CupSteam from "./CupSteam";
 import DeskCalendar from "./DeskCalendar";
 import RotatingDeskGlobe from "./RotatingDeskGlobe";
+import DeskOrientationGate from "./DeskOrientationGate";
 
 import {useEffect,useMemo,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
@@ -136,6 +137,7 @@ export default function StudentDashboard(){
   }
 
   return <main className={`${styles.page} ${deskLightOn?"":styles.pageDim}`}>
+    <DeskOrientationGate bangla={language==="bn"}/>
     {userId&&<div className={styles.profileDock}><StudentProfile profile={profile} userId={userId} onSave={p=>setProfile(prev=>({...prev,...p}))}/></div>}
     <section ref={sceneRef} className={styles.referenceDesk} aria-label={`Bujhi ${studentClassLabels[classKey]} study desk`}>
       <div className={styles.dynamicClass}>
