@@ -1,0 +1,156 @@
+import type { ReadingLesson } from "../../englishPractice";
+export const travel: ReadingLesson[] = [
+  {
+    title: "At the Airport",
+    script:
+      "Excuse me, where is the check-in desk? It is near the entrance. Please have your ticket ready.",
+    word: "entrance",
+    meaning: "a place where you enter",
+    question: "Where is the check-in desk?",
+    answer: "Near the entrance",
+    task: "Ask for directions at an airport.",
+    mission: {
+      src: "/english-scenes/28.webp",
+      alt: "Travellers in a departure hall",
+      hook: "Your flight leaves soon and you cannot find the right desk.",
+      hunt: "Spot an airport location in the lesson. Ask someone how to reach it.",
+      sentence: "The entrance is beside the gate.",
+    },
+  },
+  {
+    title: "Filling in a Form",
+    script:
+      "The form asks for your name, nationality and date of birth. Read each label before writing.",
+    word: "nationality",
+    meaning: "the country of which a person is a national",
+    question: "Name one detail the form asks for.",
+    answer: "Name, nationality or date of birth",
+    task: "Practise explaining the fields on a form without entering real personal details.",
+    mission: {
+      src: "/english-scenes/29.webp",
+      alt: "A traveller filling in a form",
+      hook: "A traveller writes a country where the form asks for nationality. Can you help?",
+      hunt: "Pick one field and demonstrate with fictional details only.",
+      sentence: "The form asks for my nationality.",
+    },
+  },
+  {
+    title: "Going Through Immigration",
+    script:
+      "Good afternoon. What is the purpose of your visit? I am travelling with my family for a holiday.",
+    word: "purpose",
+    meaning: "the reason for doing something",
+    question: "Why is the traveller visiting?",
+    answer: "For a family holiday",
+    task: "Role-play a fictional immigration conversation.",
+    mission: {
+      src: "/english-scenes/30.webp",
+      alt: "A passport check",
+      hook: "An officer asks why you are travelling. You have one sentence.",
+      hunt: "Find a travel question in the lesson. Give a fictional traveller’s answer.",
+      sentence: "The officer asked about my visit.",
+    },
+  },
+  {
+    title: "Boarding the Plane",
+    script:
+      "Passengers show their boarding passes at the gate. Then they find the seat numbers printed on their tickets.",
+    word: "boarding",
+    meaning: "getting onto a plane or other vehicle",
+    question: "What do passengers show at the gate?",
+    answer: "Boarding passes",
+    task: "Explain how to find your seat.",
+    mission: {
+      src: "/english-scenes/31.webp",
+      alt: "Passengers boarding a plane",
+      hook: "Your gate has just changed. What should you check?",
+      hunt: "Find a boarding detail in the text. Tell a friend what to do next.",
+      sentence: "Passengers show their boarding passes.",
+    },
+  },
+  {
+    title: "Announcements on Board (1)",
+    script:
+      "Ladies and gentlemen, please fasten your seat belts. Keep the aisle clear while we prepare for departure.",
+    word: "fasten",
+    meaning: "secure something firmly",
+    question: "What should passengers fasten?",
+    answer: "Seat belts",
+    task: "Read a short safety announcement aloud.",
+    mission: {
+      src: "/english-scenes/32.webp",
+      alt: "An aircraft seat belt",
+      hook: "The cabin is noisy. Which instruction must everyone hear?",
+      hunt: "Find an instruction in the announcement. Repeat it politely.",
+      sentence: "Please fasten your seat belt.",
+    },
+  },
+  {
+    title: "Announcements on Board (2)",
+    script:
+      "We will land shortly. Please return your seat to its upright position and follow the crew's instructions.",
+    word: "upright",
+    meaning: "in a vertical position",
+    question: "What will happen shortly?",
+    answer: "The plane will land",
+    task: "Repeat the announcement in your own words.",
+    mission: {
+      src: "/english-scenes/33.webp",
+      alt: "Upright seats beside an aircraft window",
+      hook: "The plane is about to land. Can you make the announcement?",
+      hunt: "Use a detail from the second announcement to prepare a short reminder.",
+      sentence: "Please keep your seat upright.",
+    },
+  },
+  {
+    title: "Reaching Bangkok",
+    script:
+      "We have arrived in Bangkok. We collect our bags and ask where to find the transport desk.",
+    word: "arrive",
+    meaning: "reach a place",
+    question: "What do the travellers collect?",
+    answer: "Their bags",
+    task: "Describe what you do after arriving in a new city.",
+    mission: {
+      src: "/english-scenes/34.webp",
+      alt: "Bangkok at dusk",
+      hook: "You just landed in Bangkok. What goes in your first message home?",
+      hunt: "Find an arrival detail and use it in a message.",
+      sentence: "We arrived in Bangkok this morning.",
+    },
+  },
+  {
+    title: "The Destination",
+    script:
+      "Our destination is a small town outside the city. We plan to travel there by bus and visit a local market.",
+    word: "destination",
+    meaning: "the place someone is travelling to",
+    question: "How will they travel?",
+    answer: "By bus",
+    task: "Describe an imaginary travel destination.",
+    mission: {
+      src: "/english-scenes/35.webp",
+      alt: "Wooden houses along a canal",
+      hook: "Your travel diary has a map but no caption. Where are you going?",
+      hunt: "Find a place in the lesson and explain why someone might visit.",
+      sentence: "Our destination lies beyond the city.",
+    },
+  },
+  {
+    title: "The Tha Kha Floating Market",
+    script:
+      "At a floating market, sellers offer fruit and other goods from boats. A visitor asks the price before buying.",
+    word: "vendor",
+    meaning: "a person who sells things",
+    question: "Where do sellers offer their goods?",
+    answer: "From boats",
+    task: "Role-play buying fruit at a market.",
+    mission: {
+      src: "/english-scenes/36.webp",
+      alt: "A fruit seller on a boat",
+      hook: "Your shopping basket is on a boat. What will you buy?",
+      hunt: "Find something sold at the market. Start a conversation with a vendor.",
+      sentence: "The vendor sells fruit from a boat.",
+    },
+  },
+];

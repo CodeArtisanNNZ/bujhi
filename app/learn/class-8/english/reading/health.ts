@@ -1,0 +1,138 @@
+import type { ReadingLesson } from "../../englishPractice";
+export const health: ReadingLesson[] = [
+  {
+    title: "Health",
+    script: "I feel better when I sleep well, drink enough water and move my body every day.",
+    word: "habit",
+    meaning: "something done regularly",
+    question: "Which activities help the speaker feel better?",
+    answer: "Sleep, water and movement",
+    task: "Describe a healthy habit.",
+    mission: {
+      src: "/english-scenes/10.webp",
+      alt: "A student drinking water after football",
+      hook: "Your class has to choose one habit for a week. Which one?",
+      hunt: "Find a detail about health. Turn it into a class pledge.",
+      sentence: "A small habit can make a difference.",
+    },
+  },
+  {
+    title: "Ode on Solitude",
+    script:
+      "Away from the noise of the city, I enjoy a quiet garden. I have time to think and read.",
+    word: "solitude",
+    meaning: "being alone",
+    question: "What does the speaker enjoy?",
+    answer: "A quiet garden",
+    task: "Describe a peaceful place.",
+    mission: {
+      src: "/english-scenes/11.webp",
+      alt: "A reader alone in a garden",
+      hook: "Your phone goes silent for a day. Peaceful or lonely?",
+      hunt: "Find an image of quiet life in the poem. Explain how it makes you feel.",
+      sentence: "The poet enjoys a quiet life.",
+    },
+  },
+  {
+    title: "Hygiene",
+    script:
+      "Before eating, wash your hands with soap and clean water. Dry them with a clean towel.",
+    word: "hygiene",
+    meaning: "practices that help maintain cleanliness and health",
+    question: "What should you use to wash your hands?",
+    answer: "Soap and clean water",
+    task: "Explain a hygiene routine.",
+    mission: {
+      src: "/english-scenes/12.webp",
+      alt: "Washing hands with soap",
+      hook: "The school washroom needs a sign people will actually read.",
+      hunt: "Find a hygiene practice and turn it into a short instruction.",
+      sentence: "Clean hands help protect everyone.",
+    },
+  },
+  {
+    title: "A Dialogue",
+    script:
+      "Good morning, doctor. I have a sore throat. When did it start? Yesterday afternoon. Thank you for listening.",
+    word: "symptom",
+    meaning: "a sign of illness experienced by a person",
+    question: "When did the sore throat start?",
+    answer: "Yesterday afternoon",
+    task: "Role-play a visit to a doctor.",
+    mission: {
+      src: "/english-scenes/13.webp",
+      alt: "A doctor listening to a student",
+      hook: "One speaker has forgotten their next line. Can you step in?",
+      hunt: "Choose a question in the dialogue. Write a possible reply in your own words.",
+      sentence: "The doctor asks about a symptom.",
+    },
+  },
+  {
+    title: "A Letter",
+    script:
+      "Dear Rafi, I hope you are well. I have joined a school sports club and now exercise after class. Write back soon.",
+    word: "club",
+    meaning: "a group with a shared interest",
+    question: "What has the writer joined?",
+    answer: "A school sports club",
+    task: "Write a friendly letter about a new habit.",
+    mission: {
+      src: "/english-scenes/14.webp",
+      alt: "A letter beside a blue envelope",
+      hook: "A letter lands on your desk. What would you write back?",
+      hunt: "Identify why the writer wrote it. Respond to one specific point.",
+      sentence: "I wrote a letter to my friend.",
+    },
+  },
+  {
+    title: "Physical Exercise",
+    script:
+      "We walk to the field and stretch gently. Then we play a game and rest when we are tired.",
+    word: "stretch",
+    meaning: "extend your muscles gently",
+    question: "What do they do before the game?",
+    answer: "Stretch",
+    task: "Explain your favourite physical activity.",
+    mission: {
+      src: "/english-scenes/15.webp",
+      alt: "Students stretching outdoors",
+      hook: "Your friends have five minutes between lessons. How could they move?",
+      hunt: "Find one benefit of exercise. Use it to invite a friend.",
+      sentence: "We stretch before the game.",
+    },
+  },
+  {
+    title: "A Healthy and Happy Family",
+    script:
+      "Our family shares household work. We eat together and listen when someone has a problem.",
+    word: "support",
+    meaning: "help or encouragement",
+    question: "What does the family share?",
+    answer: "Household work",
+    task: "Describe how a family can support each other.",
+    mission: {
+      src: "/english-scenes/16.webp",
+      alt: "A father and daughter preparing dinner",
+      hook: "Everyone at home is busy. Which job could you take over?",
+      hunt: "Find a detail about family life and connect it to your own experience.",
+      sentence: "Family members support each other.",
+    },
+  },
+  {
+    title: "Making a Class Committee",
+    script:
+      "The class elects a captain and a secretary. Everyone agrees to help keep the classroom tidy.",
+    word: "committee",
+    meaning: "a group chosen to organise something",
+    question: "Who does the class elect?",
+    answer: "A captain and a secretary",
+    task: "Suggest a responsibility for a class committee.",
+    mission: {
+      src: "/english-scenes/17.webp",
+      alt: "A classroom vote",
+      hook: "Two classmates want the same role. How will you decide?",
+      hunt: "Find one responsibility in the lesson. Explain who would do it well and why.",
+      sentence: "Our class elected a committee.",
+    },
+  },
+];

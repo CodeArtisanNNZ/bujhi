@@ -1,0 +1,86 @@
+import type { ReadingLesson } from "../../englishPractice";
+export const referenceSkills: ReadingLesson[] = [
+  {
+    title: "Introducing a Table of Contents",
+    script:
+      "I need the chapter about plants. The contents page tells me its title and starting page.",
+    word: "contents",
+    meaning: "a list of sections in a book",
+    question: "What helps the reader find the chapter?",
+    answer: "The contents page",
+    task: "Explain how you find a chapter.",
+    mission: {
+      src: "/english-scenes/18.webp",
+      alt: "A sample contents page",
+      hook: "Your friend needs a chapter in thirty seconds. Can you beat the clock?",
+      hunt: "Match a heading to its page number. Give directions to your friend.",
+      sentence: "The contents page lists each chapter.",
+    },
+  },
+  {
+    title: "Using a Dictionary",
+    script: "I do not know the word harvest. I look it up to learn its meaning and pronunciation.",
+    word: "dictionary",
+    meaning: "a reference that explains words",
+    question: "Which word does the speaker look up?",
+    answer: "Harvest",
+    task: "Explain how you use a dictionary.",
+    mission: {
+      src: "/english-scenes/19.webp",
+      alt: "A red English dictionary",
+      hook: "A word has vanished from your memory. Where would you look?",
+      hunt: "Find a dictionary entry. Explain one thing it tells you besides meaning.",
+      sentence: "A dictionary helps us pronounce words.",
+    },
+  },
+  {
+    title: "Looking up Words in a Dictionary",
+    script:
+      "The words apple, boat and cloud appear in alphabetical order. I turn to the letter B to find boat.",
+    word: "alphabetical",
+    meaning: "arranged in the order of letters",
+    question: "Which letter helps find boat?",
+    answer: "B",
+    task: "Put three words in alphabetical order and explain why.",
+    mission: {
+      src: "/english-scenes/20.webp",
+      alt: "An alphabetical index",
+      hook: "Three words start with the same letter. Which comes first?",
+      hunt: "Pick two nearby entries. Find the letter that decides their order.",
+      sentence: "We arrange the words in alphabetical order.",
+    },
+  },
+  {
+    title: "Meanings of Words",
+    script:
+      "We sat on the bank of the river. In another sentence, a bank is a place where people keep money.",
+    word: "context",
+    meaning: "the surrounding words or situation",
+    question: "What does bank mean in the first sentence?",
+    answer: "The side of a river",
+    task: "Use a word with two meanings in two sentences.",
+    mission: {
+      src: "/english-scenes/21.webp",
+      alt: "A boat beside a grassy riverbank",
+      hook: "Someone says “bank”. Should you bring money or a fishing rod?",
+      hunt: "Find a word with two meanings. Show which nearby words settle the question.",
+      sentence: "The river flooded its banks.",
+    },
+  },
+  {
+    title: "Synonyms and Antonyms",
+    script: "Happy and joyful have similar meanings. Happy and sad have opposite meanings.",
+    word: "opposite",
+    meaning: "completely different in meaning",
+    question: "Which word is opposite to happy?",
+    answer: "Sad",
+    task: "Give a synonym and an antonym for a familiar adjective.",
+    mission: {
+      src: "/english-scenes/22.webp",
+      alt: "Hot tea and a cold drink",
+      hook: "Can one word reverse a whole sentence?",
+      hunt: "Take a word from the exercise and replace it with its opposite. What changes?",
+      sentence: "Cold is the opposite of hot.",
+    },
+  },
+];
