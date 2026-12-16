@@ -13,7 +13,7 @@ export default function HomeMascot({bangla}:{bangla:boolean}){
     if(!mascot||!stage||!notebook||!screen)return;
     const place=()=>{
       mascot.style.removeProperty("width");mascot.style.removeProperty("left");
-      if(window.innerWidth<=650)return;
+      if(window.matchMedia("(max-width: 1366px)").matches)return;
       const room=stage.getBoundingClientRect(),book=notebook.getBoundingClientRect(),content=screen.getBoundingClientRect();
       const wanted=mascot.getBoundingClientRect().width;
       const width=Math.min(wanted,Math.max(80,(content.left-book.left-10)/(POINTER_EDGE-HEAD_EDGE)));
