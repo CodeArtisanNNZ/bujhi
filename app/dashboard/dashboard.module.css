@@ -463,3 +463,11 @@
 .inlineStickyNote:hover{transform:none}
 .inlineStickyNote:focus{outline:2px solid var(--red);outline-offset:2px;transform:none}
 @media(max-width:1366px){.inlineStickyNote{height:96px;min-height:0;padding:8px 10px}}
+
+.stickyNoteLabel{display:flex;flex-direction:column;gap:5px;box-sizing:border-box;height:108px;min-height:0;padding:9px 10px;cursor:text}
+.stickyNoteLabel:hover{transform:none}
+.stickyNoteLabel .stickyNoteTitle{display:block;margin:0;color:var(--red);font:700 11px/1.4 "DM Sans",sans-serif;letter-spacing:.02em}
+.stickyNoteLabel .inlineStickyNote{flex:1 1 0;width:100%;height:auto;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:14px}
+.stickyNoteLabel .inlineStickyNote:focus{outline:none}
+.stickyNoteLabel:focus-within{outline:2px solid var(--red);outline-offset:2px}
+@media(max-width:1366px){.stickyNoteLabel{height:96px;padding:8px 10px}}
