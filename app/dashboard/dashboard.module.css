@@ -205,7 +205,7 @@
 .lessonPlaceholder p{max-width:520px;margin:0;color:var(--muted);font-size:.85rem;line-height:1.55}
 
 
-@media(max-width:1000px){
+@media(max-width:1180px){
 .bookHotspots{left:4%;width:92%;gap:4px}.bookTitle{font-size:11px}
 .lamp{left:-20px;top:315px;width:305px;height:320px}.roomLightSwitch{left:4.5%;right:auto;top:642px}.moneyPlant{right:0;width:164px;height:238px}.drinkArea{right:0;width:180px}
 .studyNotebook{left:23%;width:53%}.actionHotspots{left:23%;width:53%}.stickyHotspot{right:18%;width:125px}
@@ -236,7 +236,7 @@
 .liveCalendar :global(.deskCalendarGrid .deskCalendarToday){background:#8b201d;color:#fff7eb;box-shadow:0 2px 5px #8b201d38}
 .lamp{left:-1.2%!important;top:260px!important}
 
-@media(max-width:1000px){
+@media(max-width:1180px){
   .lamp{left:-18px!important;top:282px!important}
   .liveCalendar{top:494px;left:calc(14% - 28px);width:168px;min-height:158px;padding-left:7px;padding-right:7px}
   .liveCalendar :global(.deskCalendarHeader){margin-left:-6px;margin-right:-6px}
@@ -246,7 +246,7 @@
 
 /* One flowing layout for phones, landscape phones and tablets. Only the
    decorative scene uses coordinates, relative to its own aspect ratio. */
-@media (max-width:1000px){
+@media (max-width:1180px){
   .page{min-height:calc(100dvh - var(--nav-height));}
   .referenceDesk{
     --desk-gutter:clamp(10px,2.5vw,20px);
@@ -358,3 +358,12 @@
 
 .profileDock{max-width:1440px;margin:0 auto;display:flex;justify-content:flex-end;padding:8px 16px;background:var(--surface);color:var(--ink)}
 @media(max-width:900px){.referenceDesk{min-height:0!important;height:auto!important;padding-bottom:24px!important}}
+
+@media(max-width:600px){
+  .referenceDesk{height:auto;min-height:0;overflow:visible}
+  .deskFooter{grid-template-columns:minmax(0,1fr)}
+  .liveCalendar :global(.deskCalendarGrid)>span{height:32px}
+  .actionHotspots button{min-height:52px}
+  .bookHotspots{overflow-x:auto;overflow-y:hidden}
+}
+@media(max-width:360px){.actionHotspots{grid-template-columns:minmax(0,1fr)}.actionHotspots button{flex-direction:row}}
