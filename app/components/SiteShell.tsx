@@ -91,6 +91,16 @@ export default function SiteShell({children}:{children:React.ReactNode}){
     return()=>{window.removeEventListener("keydown",close);window.removeEventListener("pointerdown",outside)};
   },[open]);
 
+  useEffect(()=>{
+    const element=header.current;
+    if(!element)return;
+    const measure=()=>document.documentElement.style.setProperty("--actual-nav-height",element.getBoundingClientRect().height+"px");
+    const observer=new ResizeObserver(measure);
+    observer.observe(element);
+    measure();
+    return()=>{observer.disconnect();document.documentElement.style.removeProperty("--actual-nav-height")};
+  },[]);
+
   function toggleTheme(){
     const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
     document.documentElement.dataset.theme=next;
