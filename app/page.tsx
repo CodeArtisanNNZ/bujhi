@@ -6,7 +6,7 @@ import CellZoomPreview from "./components/CellZoomPreview";
 import BangladeshMapPreview from "./components/BangladeshMapPreview";
 import Link from "next/link";
 import {useEffect,useState} from "react";
-import {ArrowRight,BookOpen,Brain,FlaskConical,Pause,Play,Power,X} from "lucide-react";
+import {ArrowRight,BookOpen,Brain,ChevronDown,FlaskConical,Pause,Play,Power,X} from "lucide-react";
 import {openThoughtFacts} from "./data/openThoughtFacts";
 import {hiddenQuizQuestions} from "./data/hiddenQuizQuestions";
 import styles from "./home.module.css";
@@ -86,7 +86,6 @@ function LearningExperiment({bangla}:{bangla:boolean}){
   <div className="experiment-heading">
    <span>{t("বইয়ের বাইরের পাতা","Beyond the textbook")}</span>
    <h2 id="learning-experiment-title">{t("একটু নেড়েচেড়ে দেখি?","What happens if…?")}</h2>
-   <p>{t("উত্তর মুখস্থ করার আগে, নিজেই উত্তরটা খুঁজে দেখো।","Before memorising an answer, find it for yourself.")}</p>
   </div>
   <div className="experiment-spread">
    <div className="experiment-figure">
@@ -124,17 +123,16 @@ function LearningExperiment({bangla}:{bangla:boolean}){
      <button type="button" aria-pressed={prediction==="longer"} onClick={()=>setPrediction("longer")}>{t("লম্বা হবে","It gets longer")}</button>
      <button type="button" aria-pressed={prediction==="shorter"} onClick={()=>setPrediction("shorter")}>{t("ছোট হবে","It gets shorter")}</button>
     </div>
-    <p className="experiment-feedback" aria-live="polite">{prediction===null?t("একটা উত্তর বেছে নাও, তারপর আলো সরিয়ে মিলিয়ে দেখো।","Make a prediction, then move the light to test it."):prediction==="longer"?t("ঠিক ধরেছ! আলো নিচে নামলে ছায়া লম্বা হয়।","Exactly! Lowering the light makes the shadow longer."):t("আবার দেখো—আলো নিচে নামিয়ে ছায়ার দৈর্ঘ্য খেয়াল করো।","Try again—lower the light and watch the length of the shadow.")}</p>
-    <div className="margin-note"><h3>{t("এমন হয় কেন?","Why does that happen?")}</h3><p>{t("আলো সরলরেখায় চলে। আলোর উৎস নিচে নামলে পেন্সিলের মাথা ছুঁয়ে যাওয়া আলোকরশ্মি মাটিতে আরও দূরে পৌঁছায়। তাই ছায়া লম্বা হয়।","Light travels in straight lines. As the source moves lower, the ray passing the pencil’s tip reaches farther along the ground. The shadow grows longer.")}</p></div>
+    <p className="experiment-feedback" aria-live="polite">{prediction===null?"":prediction==="longer"?t("ঠিক ধরেছ! আলো নিচে নামলে ছায়া লম্বা হয়।","Exactly! Lowering the light makes the shadow longer."):t("আবার দেখো—আলো নিচে নামিয়ে ছায়ার দৈর্ঘ্য খেয়াল করো।","Try again—lower the light and watch the length of the shadow.")}</p>
+    <details className="margin-note"><summary><span>{t("এমন হয় কেন?","Why does that happen?")}</span><ChevronDown size={22} aria-hidden="true"/></summary><p>{t("আলো সরলরেখায় চলে। আলোর উৎস নিচে নামলে পেন্সিলের মাথা ছুঁয়ে যাওয়া আলোকরশ্মি মাটিতে আরও দূরে পৌঁছায়। তাই ছায়া লম্বা হয়।","Light travels in straight lines. As the source moves lower, the ray passing the pencil’s tip reaches farther along the ground. The shadow grows longer.")}</p></details>
    </div>
   </div>
-  <div className="experiment-end"><p>{t("দেখা, বোঝা, চেষ্টা করা—একই পাঠে।","See it, make sense of it, try it—all in the same lesson.")}</p><Link href="/about">{t("কেন বুঝি?","Why Bujhi?")} <ArrowRight size={18}/></Link></div>
+  <div className="experiment-end"><Link href="/about">{t("কেন বুঝি?","Why Bujhi?")} <ArrowRight size={18}/></Link></div>
   <style jsx>{`
    .learning-experiment{max-width:1180px;margin:auto;padding:clamp(68px,8vw,110px) max(20px,3vw);color:var(--ink)}
-   .experiment-heading{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:end;margin-bottom:30px}
+   .experiment-heading{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:30px}
    .experiment-heading>span{grid-column:1/-1;color:var(--red);font-size:.79rem;font-weight:700;letter-spacing:.06em}
    .experiment-heading h2{font:600 clamp(2.2rem,4.8vw,4.5rem)/1.12 "Fraunces","Bujhi Bangla",serif;letter-spacing:-.035em;margin:12px 0 0}
-   .experiment-heading>p{font-size:1.05rem;line-height:1.75;color:var(--muted);max-width:380px;margin:0 0 4px}
    .experiment-spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);border:1px solid #c9b8a2;background:#fff9ed;color:#30241c;box-shadow:4px 5px 0 #d2bda53b;position:relative}
    .experiment-figure{min-width:0;padding:clamp(16px,3vw,32px);border-right:1px solid #cfbba2}
    .figure-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;font-size:.78rem;color:#765c49;font-weight:700;margin-bottom:12px}
@@ -152,14 +150,13 @@ function LearningExperiment({bangla}:{bangla:boolean}){
    .prediction button{padding:10px 13px;min-height:44px;border:1px solid #9f5a46;background:#fff9ed;color:#79231a;font-weight:700;text-align:left;border-radius:2px}
    .prediction button:hover,.prediction button[aria-pressed=true]{background:#91251d;color:#fff9ed;border-color:#91251d}
    .prediction button:focus-visible,.experiment-control input:focus-visible{outline:2px solid #91251d;outline-offset:3px}
-   .experiment-feedback{min-height:3.5em;font-size:.91rem;line-height:1.65;margin:12px 0 22px;color:#604a3c}
-   .margin-note{border-top:1px solid #b89b7e;padding-top:15px}
-   .margin-note h3{font:600 1.3rem/1.4 "Fraunces","Bujhi Bangla",serif;color:#86251d;margin:0 0 8px}
+   .experiment-feedback{font-size:.91rem;line-height:1.65;margin:12px 0 0;color:#604a3c}.experiment-feedback:empty{margin:0}
+   .margin-note{border-top:1px solid #b89b7e;margin-top:20px;padding-top:10px}
+   .margin-note summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px;padding:6px 0;font:600 1.3rem/1.4 "Fraunces","Bujhi Bangla",serif;color:#86251d}.margin-note summary::-webkit-details-marker{display:none}.margin-note summary svg{flex:none;transition:transform .2s ease}.margin-note[open] summary svg{transform:rotate(180deg)}.margin-note summary:focus-visible{outline:2px solid #91251d;outline-offset:3px}.margin-note[open] p{padding-top:8px}@media(prefers-reduced-motion:reduce){.margin-note summary svg{transition:none}}
    .margin-note p{font-size:.95rem;line-height:1.8;margin:0;color:#48382c}
-   .experiment-end{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
-   .experiment-end p{margin:0;color:var(--muted);line-height:1.6}
+   .experiment-end{display:flex;justify-content:flex-end;align-items:center;margin-top:20px}
    .experiment-end :global(a){display:inline-flex;align-items:center;gap:7px;color:var(--red);font-weight:700;border-bottom:1px solid currentColor;padding:5px 0}
-   @media(max-width:760px){.experiment-heading{grid-template-columns:1fr;gap:8px}.experiment-heading>p{margin:4px 0 0}.experiment-spread{grid-template-columns:1fr}.experiment-figure{border-right:0;border-bottom:1px solid #cfbba2}.experiment-feedback{min-height:0}.mascot-note{grid-template-columns:56px minmax(0,1fr)}.mascot-note img{width:56px}}
+   @media(max-width:760px){.experiment-heading{grid-template-columns:1fr;gap:8px}.experiment-spread{grid-template-columns:1fr}.experiment-figure{border-right:0;border-bottom:1px solid #cfbba2}.experiment-feedback{min-height:0}.mascot-note{grid-template-columns:56px minmax(0,1fr)}.mascot-note img{width:56px}}
   `}</style>
  </section>
 }
