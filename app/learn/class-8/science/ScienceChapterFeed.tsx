@@ -53,6 +53,12 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
     function jump() {
       if (!location.hash) return;
       const hash = location.hash.slice(1);
+      if (hash === "exam") {
+        setBookOnly(false);
+        setStep(4);
+        setVisited((previous) => (previous.includes(4) ? previous : [...previous, 4]));
+        requestAnimationFrame(() => start.current?.scrollIntoView({ block: "start" }));
+      }
       if (hash === "science-film" || hash === "discover") {
         setBookOnly(false);
         setStep(0);

@@ -1,0 +1,16 @@
+import { NotebookPen } from "lucide-react";
+import styles from "./study.module.css";
+export function NotesLink({ id, question, bn }: { id: string; question: string; bn: boolean }) {
+  const hash = new URLSearchParams({ bujhi: "science8-" + id, q: question });
+  return (
+    <a
+      className={styles.notes}
+      href={"https://awerminds.tech/notes/index.html?v=5f5a61e28aa0#" + hash}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <NotebookPen size={18} />
+      {bn ? "Notes for Me-তে লিখি" : "Write in Notes for Me"} ↗
+    </a>
+  );
+}

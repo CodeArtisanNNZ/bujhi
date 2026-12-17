@@ -1,3 +1,4 @@
+import { NotesLink } from "./NotesLink";
 import { clues } from "./clues";
 import { transfer } from "./transfer";
 import { useState, useRef } from "react";
@@ -126,6 +127,7 @@ export function Explain({ chapter, bn }: Props) {
           placeholder={bn ? "আমি মনে করি… কারণ…" : "I think… because…"}
         />
       </label>
+      <NotesLink id={chapter + "-explain"} question={item.check[lang]} bn={bn} />
       <details>
         <summary>{bn ? "একটু সাহায্য" : "Hint"}</summary>
         {item.hint[lang]}
