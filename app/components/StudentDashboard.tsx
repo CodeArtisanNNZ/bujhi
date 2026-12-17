@@ -185,15 +185,16 @@ export default function StudentDashboard(){
 
       <nav className={styles.actionHotspots} aria-label="Study tools">
         <button type="button" onClick={()=>openBook(selectedBook)}><FileText size={18}/>Selected book</button>
-        <button type="button" onClick={()=>setPanel("practice")}><PenLine size={18}/>Practice</button>
+        <button type="button" onClick={()=>classKey==="8" ? router.push(`/learn/class-8/${selectedBook.id}/chapter-1/practice`) : setPanel("practice")}><PenLine size={18}/>Practice</button>
         <button type="button" onClick={()=>setPanel("notes")}><StickyNote size={18}/>My notes</button>
         <button type="button" onClick={()=>setJournalOpen(open=>!open)} aria-expanded={journalOpen} aria-controls="study-journal-panel" data-no-translate style={journalOpen?{background:"var(--accent-solid)",color:"#fff"}:undefined}><BookOpen size={18} aria-hidden="true"/><span>{language==="bn"?"আমার পড়ার খাতা":"My Study Journal"}</span></button>
       </nav>
 
       <div className={styles.deskSurface} aria-hidden="true"/>
       <div className={styles.deskScene}>
-        <div className={styles.lamp} aria-hidden="true">
-          <ResponsiveImage className={styles.studentLampImage} sizes="360px" src="/ef6af6f1-43c9-41fe-9c24-5f3873a95c33.png" alt="" draggable={false}/>
+        <div className={styles.lamp} data-lit={deskLightOn} aria-hidden="true">
+          <img className={styles.studentLampImage} src="/homepage-lamp-reference.webp" width={820} height={1230} alt="" draggable={false}/>
+          <svg className={styles.unlitBulb} preserveAspectRatio="xMinYMax meet" viewBox="0 0 820 1230" aria-hidden="true"><defs><radialGradient id="student-unlit-shade" cx="45%" cy="40%" r="65%"><stop stopColor="#625345"/><stop offset=".5" stopColor="#3e3127"/><stop offset="1" stopColor="#201a16"/></radialGradient></defs><ellipse cx="632" cy="362" rx="185" ry="43" transform="rotate(-29 632 362)" fill="url(#student-unlit-shade)"/></svg>
         </div>
 
         <button

@@ -16,7 +16,7 @@
   backdrop-filter:brightness(.72) saturate(.86);
 }
 .pageDim .lamp{
-  filter:drop-shadow(8px 12px 10px #140b0844) brightness(.62) saturate(.72);
+  filter:drop-shadow(8px 12px 10px #140b0844);
 }
 .deskBrand{position:absolute;top:25px;left:5%;display:flex;align-items:center;gap:14px}.deskBrand a{display:flex;align-items:center;gap:0;color:var(--red);text-decoration:none}.deskBrand a img{width:38px;height:38px;border-radius:9px;object-fit:contain}.deskBrand a strong{font:bold 30px Georgia,"Bujhi Bangla",serif}.deskBrand span{font-size:12px;letter-spacing:.1em;color:var(--muted)}
 .headerClassCover,.headerProfileCover{display:none}
@@ -471,3 +471,11 @@
 .stickyNoteLabel .inlineStickyNote:focus{outline:none}
 .stickyNoteLabel:focus-within{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:1366px){.stickyNoteLabel{height:96px;padding:8px 10px}}
+
+.studentLampImage {transition: filter .7s ease;}
+.lamp[data-lit="false"] .studentLampImage {filter: brightness(.5) saturate(.75);}
+.unlitBulb {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity .7s ease;}
+.lamp[data-lit="false"] .unlitBulb {opacity:1;}
+@media(prefers-reduced-motion:reduce){
+  .studentLampImage,.unlitBulb {transition:none;}
+}

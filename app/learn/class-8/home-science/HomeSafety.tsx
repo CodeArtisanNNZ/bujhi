@@ -1,4 +1,5 @@
 "use client";
+import {PracticeLink} from "../practice/PracticeLink";
 import Link from "next/link";
 import {Hand, Layers, Bandage, Phone} from "lucide-react";
 import {useEffect,useRef,useState} from "react";
@@ -43,6 +44,8 @@ export default function HomeSafety({pdf}:{pdf:string}){
  return <main className={s.page} lang={lang} data-no-translate><div className={s.wrap} ref={root}>
  <Link href="/learn/class-8/home-science">← {t("বইয়ের সূচিপত্র","Book contents")}</Link>
  <header className={s.title}><small>{t("গার্হস্থ্যবিজ্ঞান · অধ্যায় ২ · পৃষ্ঠা ১৪–২৩","HOME SCIENCE · CHAPTER 2 · PAGES 14–23")}</small><h1>{t("গৃহ পরিবেশে নিরাপত্তা","Safety at home")}</h1></header>
+<PracticeLink book="home-science" chapter={2}/>
+
  <nav className={s.tabs} data-motion-group aria-label={t("পাঠের ধাপ","Lesson stages")}>{stops.map((v,i)=><a key={i} href={"#step-"+i} aria-current={i===current?"step":undefined}>{v[k]}</a>)}</nav>
  <section {...props(0)}><div className={s.guide}><img src="/mascot/bujhi-pointer-320.webp" alt=""/><h2>{t("বৃষ্টি থেমেছে। ঘরটা কি নিরাপদ?","The rain has stopped. Is the room safe?")}</h2></div>
  <p>{t("রাফি ব্যাগ রেখে দৌড়ে গেল। একটু পর তার ছোট বোন আর দাদি এই ঘর দিয়ে যাবেন। বুঝি দরজায় থামল। ছবির তিনটি চিহ্ন ছুঁয়ে দেখো—কার জন্য কী বদলাবে?","Rafi drops his bag and runs off. His little sister and grandmother will cross this room next. Bujhi pauses in the doorway. Inspect the three markers. What would you change, and for whom?")}</p>

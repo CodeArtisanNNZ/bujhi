@@ -1,4 +1,5 @@
 "use client";
+import {PracticeLink} from "../../learn/class-8/practice/PracticeLink";
 
 import Link from "next/link";
 import {useEffect,useRef,useState,type CSSProperties} from "react";
@@ -279,6 +280,8 @@ export default function IctChapterReader({chapter,chapters}:{chapter:IctChapter;
      {saved?<BookmarkCheck size={20}/>:<Bookmark size={20}/>}<span>{saved?"সংরক্ষিত":"পরে পড়ব"}</span>
     </button>
    </header>
+<PracticeLink book="ict" chapter={chapter.number}/>
+
 
    <section className={styles.hero} aria-labelledby="ict-chapter-title">
     <div><p>অষ্টম শ্রেণি · তথ্য ও যোগাযোগ প্রযুক্তি · অধ্যায় {bn(chapter.number)}</p>
