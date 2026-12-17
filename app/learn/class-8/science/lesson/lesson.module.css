@@ -361,14 +361,7 @@
   color: var(--red);
   flex-shrink: 0;
 }
-.concepts {
-  padding: 20px 0 0;
-}
-.concepts p {
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 16px;
-}
+
 .caseBox {
   padding: clamp(16px, 4vw, 30px);
   background: var(--surface);
@@ -538,5 +531,31 @@
   }
   .heart[aria-pressed="true"]:after {
     display: none;
+  }
+}
+
+@media (max-width: 740px) {
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .steps button {
+    grid-column: span 2;
+    flex-direction: row;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .steps button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 370px) {
+  .steps button {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .steps button span {
+    min-width: 18px;
+    height: 18px;
   }
 }

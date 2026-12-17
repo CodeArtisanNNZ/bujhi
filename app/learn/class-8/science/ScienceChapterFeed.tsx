@@ -9,6 +9,8 @@ import { translate } from "../../../i18n";
 import { class8BookContents } from "../../../data/class8BookContents";
 import ScienceFeedHeader from "./ScienceFeedHeader";
 import { CellReview } from "./ChapterTwoFeed";
+import { Reading } from "./lesson/Reading";
+import { Exam } from "./lesson/Exam";
 import { Discovery } from "./lesson/Discovery";
 import { Experiment } from "./lesson/Experiment";
 import { CaseGame, Explain } from "./lesson/CaseGame";
@@ -27,9 +29,14 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
   const [step, setStep] = useState(0);
   const [visited, setVisited] = useState([0]);
   const start = useRef<HTMLDivElement>(null);
-  const labels = bn
-    ? ["আগে ভাবি", "পরীক্ষা করি", "রহস্য সমাধান"]
-    : ["Predict", "Experiment", "Solve"];
+  const stages = [
+    { label: t("আগে ভাবি", "Predict"), content: <Discovery bn={bn} chapter={chapter} /> },
+    { label: t("বুঝে পড়ি", "Read"), content: <Reading bn={bn} chapter={chapter} /> },
+    { label: t("ল্যাব", "Lab"), content: <Experiment bn={bn} chapter={chapter} /> },
+    { label: t("রহস্য", "Solve"), content: <Solve bn={bn} chapter={chapter} /> },
+    { label: t("পরীক্ষার প্রস্তুতি", "Exam prep"), content: <Exam bn={bn} chapter={chapter} /> },
+  ];
+  const labels = stages.map((stage) => stage.label);
   function navigate(index: number, book = false) {
     setStep(index);
     setBookOnly(book);
@@ -65,7 +72,7 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
         chapter={chapter}
         bn={bn}
         current={bookOnly ? page : step}
-        total={bookOnly ? count : 3}
+        total={bookOnly ? count : labels.length}
         bookOnly={bookOnly}
         setBookOnly={(value) => {
           if (value !== bookOnly) navigate(step, value);
@@ -96,42 +103,7 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
             (_, index) =>
               visited.includes(index) && (
                 <div key={index} hidden={index !== step} className={styles.panel}>
-                  {index === 0 ? (
-                    <Discovery bn={bn} chapter={chapter} />
-                  ) : index === 1 ? (
-                    <Experiment bn={bn} chapter={chapter} />
-                  ) : (
-                    <>
-                      <CaseGame bn={bn} chapter={chapter} />
-                      <Explain bn={bn} chapter={chapter} />
-                      {chapter === 2 && (
-                        <details className={styles.extra}>
-                          <summary>
-                            {t("বিভাজন নিয়ে আরও চারটি প্রশ্ন", "Four more cell questions")}
-                          </summary>
-                          <CellReview bn={bn} />
-                        </details>
-                      )}
-                      <div className={styles.links}>
-                        <Link
-                          href={
-                            chapter === 2
-                              ? "/dashboard/science/chapter-2"
-                              : "/science/class-8/chapter-" + chapter
-                          }
-                        >
-                          {t("বিস্তারিত ল্যাব", "Full lab")} ↗
-                        </Link>
-                        <a
-                          href={"https://www.youtube.com/watch?v=" + investigations[chapter].video}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {t("বাংলা ভিডিও", "Bangla video")} ↗
-                        </a>
-                      </div>
-                    </>
-                  )}
+                  {stages[index].content}
                   <footer className={styles.actions}>
                     <button
                       type="button"
@@ -142,7 +114,7 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
                       {t("বইয়ের পৃষ্ঠা", "Book pages")}{" "}
                       {item.pages.map((p) => p.toLocaleString(bn ? "bn-BD" : "en")).join("–")}
                     </button>
-                    {index < 2 ? (
+                    {index < labels.length - 1 ? (
                       <NextStep label={labels[index + 1]} onNext={() => navigate(index + 1)} />
                     ) : (
                       <Link
@@ -172,5 +144,37 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
         )}
       </div>
     </main>
+  );
+}
+
+function Solve({ chapter, bn }: { chapter: number; bn: boolean }) {
+  const t = (b: string, e: string) => (bn ? b : e);
+  return (
+    <>
+      <CaseGame bn={bn} chapter={chapter} />
+      <Explain bn={bn} chapter={chapter} />
+      {chapter === 2 && (
+        <details className={styles.extra}>
+          <summary>{t("বিভাজন নিয়ে আরও চারটি প্রশ্ন", "Four more cell questions")}</summary>
+          <CellReview bn={bn} />
+        </details>
+      )}
+      <div className={styles.links}>
+        <Link
+          href={
+            chapter === 2 ? "/dashboard/science/chapter-2" : "/science/class-8/chapter-" + chapter
+          }
+        >
+          {t("বিস্তারিত ল্যাব", "Full lab")} ↗
+        </Link>
+        <a
+          href={"https://www.youtube.com/watch?v=" + investigations[chapter].video}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t("বাংলা ভিডিও", "Bangla video")} ↗
+        </a>
+      </div>
+    </>
   );
 }

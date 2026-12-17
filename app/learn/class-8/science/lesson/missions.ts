@@ -3,7 +3,6 @@ export type Question = { prompt: Text; answer: Text; distractor: Text };
 export type Mission = {
   opening: Text;
   experiment: Text;
-  concepts: number[];
   questions: [Question, Question];
   explanation: Text;
 };
@@ -17,7 +16,6 @@ export const missions: Record<number, Mission> = {
       "টানা তিনটি প্রাণীর মেরুদণ্ড আছে কি না অনুমান করো। নামের বদলে কোন বৈশিষ্ট্য কাজে লাগল?",
       "Sort three animals by backbone. Which feature helped more than the name?",
     ],
-    concepts: [1, 2],
     questions: [
       {
         prompt: [
@@ -47,7 +45,6 @@ export const missions: Record<number, Mission> = {
       "একটি কোষ থেকে আটটি কোষ বানাও। তারপর ধাপের মডেলে দেখো কখন অনুলিপিগুলো আলাদা হয়।",
       "Grow one cell into eight. Then find the moment the copies separate.",
     ],
-    concepts: [0, 2, 3],
     questions: [
       {
         prompt: [
@@ -77,7 +74,6 @@ export const missions: Record<number, Mission> = {
       "শুরুর অবস্থা একই রেখে দুইবার চালাও। একবারে একটি সেটিং বদলে একই সময়ে রঙের বিস্তার তুলনা করো।",
       "Run two trials from the same starting pattern. Change one setting and compare the spread at the same time.",
     ],
-    concepts: [1, 2, 3],
     questions: [
       {
         prompt: [
@@ -107,7 +103,6 @@ export const missions: Record<number, Mission> = {
       "তাপমাত্রা ও অক্সিজেন একই রাখো। শুধু পানির অবস্থা বদলে বীজের কী হয় দেখো।",
       "Keep temperature and oxygen fixed. Change only water availability and compare the seeds.",
     ],
-    concepts: [1, 2],
     questions: [
       {
         prompt: [
@@ -137,7 +132,6 @@ export const missions: Record<number, Mission> = {
       "গাছের ধীর বৃদ্ধির সঙ্গে স্নায়ুর দ্রুত সংকেত তুলনা করো। মডেলে সংকেত চালিয়ে এর চলার দিক অনুসরণ করো।",
       "Compare slow plant growth with a fast nerve impulse. Trigger a signal and trace its direction.",
     ],
-    concepts: [1, 2],
     questions: [
       {
         prompt: [
@@ -170,7 +164,6 @@ export const missions: Record<number, Mission> = {
       "ছয়টি করে প্রোটন ও নিউট্রন নাও। ইলেকট্রন পরিবর্তন শূন্য রেখে একটি নিউট্রন বাড়াও। Z আর A তুলনা করো।",
       "Set six protons, six neutrons and zero electron change. Add one neutron. Compare Z and A.",
     ],
-    concepts: [0, 1, 2],
     questions: [
       {
         prompt: [
@@ -200,7 +193,6 @@ export const missions: Record<number, Mission> = {
       "ভর ১০ কেজি রাখো। দুই জায়গায় ওজন দেখে পৃথিবীতে ফিরে ভর দ্বিগুণ করো। কোন পাঠ দ্বিগুণ হলো?",
       "Set 10 kg. Compare both worlds, return to Earth and double the mass. Which reading doubles?",
     ],
-    concepts: [0, 1, 2],
     questions: [
       {
         prompt: [
@@ -230,7 +222,6 @@ export const missions: Record<number, Mission> = {
       "শুধু সহগ বদলে দুই পাশে H ও O সমান করো। সবচেয়ে ছোট ধনাত্মক পূর্ণসংখ্যা খুঁজে দেখো।",
       "Change only coefficients to balance H and O. Find the smallest positive whole numbers.",
     ],
-    concepts: [1, 2],
     questions: [
       {
         prompt: ["২H₂O-তে অক্সিজেন পরমাণু কয়টি?", "How many oxygen atoms are in 2H₂O?"],
@@ -257,7 +248,6 @@ export const missions: Record<number, Mission> = {
       "সুইচ বন্ধ করে ৬ V ও ৩ Ω নাও। ভোল্টেজ না বদলে রোধ ৬ Ω করলে কারেন্ট কী হয়?",
       "Close the switch at 6 V and 3 Ω. Keep voltage fixed and raise resistance to 6 Ω.",
     ],
-    concepts: [1, 2],
     questions: [
       {
         prompt: [
@@ -290,7 +280,6 @@ export const missions: Record<number, Mission> = {
       "pH ৩, ৭ ও ১০ বেছে নাও। কখন দুই কাগজের রংই অপরিবর্তিত থাকে?",
       "Try pH 3, 7 and 10. When do both strips keep their original colours?",
     ],
-    concepts: [1, 2],
     questions: [
       {
         prompt: [
@@ -320,7 +309,6 @@ export const missions: Record<number, Mission> = {
       "এবার পানির বদলে আয়না। ২০° ও ৪০° কোণে আলো ফেলো। প্রতিফলন ও প্রতিসরণের পার্থক্য দেখো।",
       "Now switch to a mirror. Try 20° and 40°. Compare reflection with refraction.",
     ],
-    concepts: [1, 2],
     questions: [
       {
         prompt: [
@@ -350,7 +338,6 @@ export const missions: Record<number, Mission> = {
       "কক্ষপথ বড় করে একই কোণে উপগ্রহের অবস্থান দেখো। এবার বস্তু বদলাও। কেন্দ্রটি কি বদলাল?",
       "Enlarge the orbit at a fixed angle. Switch objects. Does the centre change?",
     ],
-    concepts: [0, 2],
     questions: [
       {
         prompt: [
@@ -383,7 +370,6 @@ export const missions: Record<number, Mission> = {
       "ভাত আর তেল দিয়ে শুরু করো। মাছ ছাড়াই আমিষ ও আঁশ যোগ করতে কোন খাবার বেছে নেবে?",
       "Start with rice and oil. Add sources of protein and fibre without using fish.",
     ],
-    concepts: [1],
     questions: [
       {
         prompt: [
@@ -413,7 +399,6 @@ export const missions: Record<number, Mission> = {
       "আগে ঘাস, পরে সাপ কমিয়ে দেখো। কোন প্রাণীর খাবার কমতে পারে আর কার শিকারি কমতে পারে?",
       "Reduce grass, then snakes. Which animal loses food and which loses a predator?",
     ],
-    concepts: [0, 2],
     questions: [
       {
         prompt: [

@@ -1,0 +1,138 @@
+.reading,
+.exam {
+  line-height: 1.9;
+  font-size: clamp(16px, 2vw, 18px);
+}
+.reading small,
+.exam small {
+  font-weight: 650;
+  color: var(--red);
+}
+.reading section {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reading h2,
+.exam h2 {
+  font-size: clamp(20px, 3vw, 25px);
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.reading h2 {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.reading h2 span {
+  color: var(--red);
+  min-width: 28px;
+  font-size: 16px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.reading p,
+.exam p {
+  margin: 0;
+}
+.example,
+.quiz,
+.review {
+  margin: 20px 0;
+  background: var(--surface);
+  padding: clamp(14px, 3vw, 26px);
+  border-radius: 16px;
+}
+.example {
+  border-inline-start: 4px solid var(--red);
+}
+.reading dl div {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.reading dt {
+  font-weight: bold;
+}
+.reading dd {
+  margin: 0;
+}
+.quiz fieldset {
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.quiz legend,
+.writing > label {
+  font-weight: 600;
+  line-height: 1.65;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.exam button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--red);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 9px 12px;
+  cursor: pointer;
+  min-height: 46px;
+  overflow-wrap: anywhere;
+}
+.exam button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.exam button:enabled:hover {
+  border-color: var(--red);
+}
+.exam button[data-result="right"] {
+  background: #176348;
+  color: white;
+}
+.exam button[data-result="wrong"] {
+  background: #932d36;
+  color: white;
+}
+.writing {
+  padding: 14px 0 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.writing textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  resize: vertical;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  margin: 12px 0;
+}
+.review label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.review input {
+  accent-color: var(--red);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
