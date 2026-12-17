@@ -162,3 +162,10 @@
     display: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen img,
+  .screen canvas {
+    transition: opacity 0.34s ease;
+  }
+}

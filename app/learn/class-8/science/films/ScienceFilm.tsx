@@ -33,13 +33,11 @@ function Player({ chapter, bn }: Props) {
         </span>
       </header>
       <div className={styles.screen}>
-        {!ready && (
-          <img
-            src={"/science-films/" + chapter + ".webp"}
-            alt=""
-            style={{ transform: "translateX(-" + (phase * 100) / 3 + "%)" }}
-          />
-        )}
+        <img
+          src={"/science-films/" + chapter + ".webp"}
+          alt=""
+          style={{ opacity: ready ? 0 : 1, transform: "translateX(-" + (phase * 100) / 3 + "%)" }}
+        />
         <canvas
           aria-label={title}
           ref={player.canvas}
