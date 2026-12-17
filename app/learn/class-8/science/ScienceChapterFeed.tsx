@@ -37,17 +37,21 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
     { label: t("পরীক্ষার প্রস্তুতি", "Exam prep"), content: <Exam bn={bn} chapter={chapter} /> },
   ];
   const labels = stages.map((stage) => stage.label);
-  function navigate(index: number, book = false) {
+  function navigate(index: number, book = false, scrollToStart = true) {
+    if (index === step && book === bookOnly) return;
     setStep(index);
     setBookOnly(book);
     setPage(0);
     setVisited((previous) => (previous.includes(index) ? previous : [...previous, index]));
     if (location.hash)
       window.history.replaceState(history.state, "", location.pathname + location.search);
-    requestAnimationFrame(() => {
-      start.current?.focus({ preventScroll: true });
-      start.current?.scrollIntoView({ block: "start" });
-    });
+    if (scrollToStart) {
+      requestAnimationFrame(() => {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        start.current?.focus({ preventScroll: true });
+        start.current?.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+      });
+    }
   }
   useEffect(() => {
     function jump() {
@@ -92,13 +96,13 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
           <h1>{bn ? item.title : translate(item.title, "en")}</h1>
         </div>
         <div hidden={bookOnly}>
-          <nav className={styles.steps} aria-label={t("পাঠের ধাপ", "Lesson stages")}>
+          <nav className={styles.steps} data-step={step} aria-label={t("পাঠের ধাপ", "Lesson stages")}>
             {labels.map((label, index) => (
               <button
                 type="button"
                 key={index}
                 aria-current={step === index ? "step" : undefined}
-                onClick={() => navigate(index)}
+                onClick={() => navigate(index, false, false)}
               >
                 <span>{(index + 1).toLocaleString(bn ? "bn-BD" : "en")}</span>
                 {label}
