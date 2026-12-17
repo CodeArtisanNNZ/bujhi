@@ -212,6 +212,9 @@
 .pill[data-book="true"]:before {
   transform: translateX(100%);
 }
+.pill:has(button:active):before { scale: .96 .91; }
+.pill:before { transition: transform .36s cubic-bezier(.22,.85,.3,1.06), scale .16s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pill:has(button:active):before { scale: 1; } }
 .pill button {
   font-weight: 600;
   min-width: 98px;

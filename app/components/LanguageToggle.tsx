@@ -111,11 +111,11 @@ export default function LanguageToggle(){
   }
 
   return <div className="language-toggle-wrap" data-no-translate>
-    <div className="language-toggle" role="group" aria-label="Language">
+    <div className="language-toggle" data-motion-group role="group" aria-label="Language">
       <Languages aria-hidden="true"/>
-      <button type="button" className={lang==="en"?"active":""} onClick={()=>choose("en")}>EN</button>
+      <button type="button" className={lang==="en"?"active":""} aria-pressed={lang==="en"} onClick={()=>choose("en")}>EN</button>
       <span>/</span>
-      <button type="button" className={lang==="bn"?"active":""} onClick={()=>choose("bn")}>বাংলা</button>
+      <button type="button" className={lang==="bn"?"active":""} aria-pressed={lang==="bn"} onClick={()=>choose("bn")}>বাংলা</button>
     </div>
   </div>;
 }

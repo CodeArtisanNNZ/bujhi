@@ -34,7 +34,7 @@ export default function Register(){
       <section className={styles.room} aria-label={bangla?"শ্রেণিকক্ষ ঘুরে দেখো":"Explore the classroom"}>
         <div className={styles.roomHeader}>
           <div className={styles.roomName}><span className={styles.liveDot}/>{bangla?"বুঝির শ্রেণিকক্ষ":"The Bujhi classroom"}</div>
-          <div className={styles.views} aria-label={bangla?"শ্রেণিকক্ষের দিক":"Classroom perspective"}>
+          <div className={styles.views} data-motion-group aria-label={bangla?"শ্রেণিকক্ষের দিক":"Classroom perspective"}>
             <button type="button" aria-pressed={!teacher} onClick={()=>view(false)} disabled={turning}><School size={16}/><span>{bangla?"শিক্ষার্থীর দিক":"Students’ side"}</span></button>
             <button type="button" aria-pressed={teacher} onClick={()=>view(true)} disabled={turning}><GraduationCap size={17}/><span>{bangla?"শিক্ষকের দিক":"Teacher’s side"}</span></button>
           </div>

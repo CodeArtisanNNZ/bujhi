@@ -32,7 +32,7 @@ function ActivitySteps({ chapter, activity }: { chapter: number; activity: Chapt
           <p>{activity.story}</p>
         </div>
       </div>
-      <nav aria-label="অনুশীলনের ধাপ">
+      <nav data-motion-group aria-label="অনুশীলনের ধাপ">
         {steps.map((label, index) => (
           <button
             type="button"
@@ -45,13 +45,13 @@ function ActivitySteps({ chapter, activity }: { chapter: number; activity: Chapt
         ))}
       </nav>
       <div className={styles.body}>
-        <div hidden={step !== 0}>
+        <div data-motion-panel hidden={step !== 0}>
           <Decision activity={activity} onNext={() => setStep(1)} />
         </div>
-        <div hidden={step !== 1}>
+        <div data-motion-panel hidden={step !== 1}>
           <MatchingGame activity={activity} onNext={() => setStep(2)} />
         </div>
-        <div hidden={step !== 2}>
+        <div data-motion-panel hidden={step !== 2}>
           <Journal activity={activity} chapter={chapter} />
         </div>
       </div>

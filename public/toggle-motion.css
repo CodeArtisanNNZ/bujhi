@@ -1,0 +1,31 @@
+/* Shared BUJHI motion tokens. */
+:root { --bujhi-motion-spring: cubic-bezier(.22,.85,.3,1.06); --bujhi-motion-time: 360ms; }
+:where([data-motion-group]) { position:relative; isolation:isolate; }
+[data-motion-group][data-motion-ready]::before {
+ content:"";position:absolute;pointer-events:none;z-index:0;top:0;left:0;
+ width:var(--motion-w,0px);height:var(--motion-h,0px);
+ transform:translate3d(var(--motion-x,0px),var(--motion-y,0px),0);
+ border-radius:var(--motion-radius,12px);background:var(--accent-solid,var(--red,#990000));
+ box-shadow:0 2px 5px #480a0a20;
+ transition:transform var(--bujhi-motion-time) var(--bujhi-motion-spring),width var(--bujhi-motion-time) var(--bujhi-motion-spring),height var(--bujhi-motion-time) var(--bujhi-motion-spring),scale 160ms ease-out;
+}
+[data-motion-group][data-motion-ready][data-motion-initial]::before {transition:none;}
+[data-motion-group][data-motion-ready] > :is(button,a)[data-motion-option] {
+ position:relative;z-index:1;background:transparent !important;box-shadow:none !important;
+ transition:color 180ms ease,border-color 180ms ease,scale 190ms var(--bujhi-motion-spring);touch-action:manipulation;
+}
+[data-motion-group][data-motion-ready] > [data-motion-option][data-motion-active] {color:#fff !important;border-color:transparent !important;}
+[data-motion-group][data-motion-ready]:has(> [data-motion-option]:active)::before {scale:.96 .91;}
+[data-motion-group][data-motion-ready] > [data-motion-option]:active:not(:disabled) {scale:.97 .94;}
+[data-motion-group] > :is(button,a):focus-visible {outline:2px solid var(--red,#990000);outline-offset:2px;}
+button:is([aria-pressed],[aria-selected],[role="switch"]):not(:disabled),a[aria-current="step"],input:is([type="checkbox"],[type="radio"]) {
+ touch-action:manipulation;transition:background-color 220ms ease,color 180ms ease,border-color 220ms ease,scale 190ms var(--bujhi-motion-spring);
+}
+button:is([aria-pressed],[aria-selected],[role="switch"]):not(:disabled):active,a[aria-current="step"]:active,input:is([type="checkbox"],[type="radio"]):not(:disabled):active {scale:.97 .92;}
+.theme-switch .theme-switch-knob {transition:transform var(--bujhi-motion-time) var(--bujhi-motion-spring),background 220ms ease,box-shadow 220ms ease,scale 160ms ease-out;}
+.theme-switch:active .theme-switch-knob {scale:.96 .91;}
+[data-motion-panel]:not([hidden]) {animation:bujhi-panel-in 280ms cubic-bezier(.2,.75,.3,1) both;}
+@keyframes bujhi-panel-in {from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce) {
+ [data-motion-group]::before,[data-motion-group] > *,[data-motion-panel],button:is([aria-pressed],[aria-selected],[role="switch"]),a[aria-current="step"],input:is([type="checkbox"],[type="radio"]),.theme-switch,.theme-switch-knob {transition:none !important;animation:none !important;scale:1 !important;}
+}

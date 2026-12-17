@@ -227,7 +227,7 @@ function Division({ bn }: { bn: boolean }) {
   const count = phase === 0 ? 1 : phase === 1 ? 2 : mode === 2 ? 4 : 2;
   return (
     <div className={styles.sim}>
-      <div className={styles.switches}>
+      <div className={styles.switches} data-motion-group>
         {choices.map((s, i) => (
           <button
             type="button"
@@ -375,7 +375,7 @@ export function CellLab({ bn }: { bn: boolean }) {
     : ["Growth", "Mitosis", "Compare", "Meiosis", "Genes", "Heredity"];
   return (
     <>
-      <div className={layout.choices}>
+      <div className={layout.choices} data-motion-group>
         {models.map((label, index) => (
           <button
             type="button"

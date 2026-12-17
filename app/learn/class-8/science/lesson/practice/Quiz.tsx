@@ -27,16 +27,12 @@ export function Quiz({ chapter, bn }: Props) {
     setAttempts((previous) => ({ ...previous, [level]: { ...current, ...changes } }));
   }
   function go(next: number) {
-    setLevel(next);
-    requestAnimationFrame(() => {
-      root.current?.focus({ preventScroll: true });
-      root.current?.scrollIntoView({ block: "start" });
-    });
+    if (next !== level) setLevel(next);
   }
   return (
     <section className={styles.quiz} ref={root} tabIndex={-1}>
       <small>{bn ? "অধ্যায় অনুশীলন · ৫০টি MCQ" : "Chapter practice · 50 MCQs"}</small>
-      <div className={styles.sets}>
+      <div className={styles.sets} data-motion-group>
         {labels.map((label, i) => (
           <button type="button" key={i} aria-pressed={i === level} onClick={() => go(i)}>
             {i === 5 ? label[bn ? 0 : 1] : number(i * 10 + 1) + "–" + number(i * 10 + 10)}

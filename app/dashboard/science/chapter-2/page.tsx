@@ -160,7 +160,7 @@ function DivisionLab(){
  }[type];
  return <div className={styles.simCard}>
   <div className={styles.simHead}><div><span>ইন্টার‌্যাক্টিভ তুলনা</span><strong>একটি মাতৃকোষ, তিন রকম ফল</strong></div><FlaskConical/></div>
-  <div className={styles.segmented}>{(["amitosis","mitosis","meiosis"] as const).map(x=><button key={x} className={type===x?styles.activeSeg:""} onClick={()=>setType(x)}>{x==="amitosis"?"অ্যামাইটোসিস":x==="mitosis"?"মাইটোসিস":"মিয়োসিস"}</button>)}</div>
+  <div className={styles.segmented} data-motion-group>{(["amitosis","mitosis","meiosis"] as const).map(x=><button key={x} className={type===x?styles.activeSeg:""} aria-pressed={type===x} onClick={()=>setType(x)}>{x==="amitosis"?"অ্যামাইটোসিস":x==="mitosis"?"মাইটোসিস":"মিয়োসিস"}</button>)}</div>
   <div className={styles.divisionStage}>
    <div className={styles.motherCell}><span>2n</span><i/></div>
    <div className={styles.flowArrow}>→</div>

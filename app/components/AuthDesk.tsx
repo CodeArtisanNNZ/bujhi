@@ -138,9 +138,9 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
     <p className="eyebrow">Welcome back</p>
     <h1>Open your desk</h1>
 
-    <div className="role-switch">
-     <button type="button" className={role==="student"?"active":""} onClick={()=>setRole("student")}>Student</button>
-     <button type="button" className={role==="teacher"?"active":""} onClick={()=>setRole("teacher")}>Teacher</button>
+    <div className="role-switch" data-motion-group>
+     <button type="button" className={role==="student"?"active":""} aria-pressed={role==="student"} onClick={()=>setRole("student")}>Student</button>
+     <button type="button" className={role==="teacher"?"active":""} aria-pressed={role==="teacher"} onClick={()=>setRole("teacher")}>Teacher</button>
     </div>
 
     <form onSubmit={submit}>
@@ -170,9 +170,9 @@ export default function AuthDesk({kind,awareAuthEnabled=false}:{kind:"login"|"si
     <p className="eyebrow">Begin your Bujhi? journey</p>
     <h1>Create your account</h1>
 
-    <div className="role-switch">
-     <button type="button" className={role==="student"?"active":""} onClick={()=>setRole("student")}>Student</button>
-     <button type="button" className={role==="teacher"?"active":""} onClick={()=>setRole("teacher")}>Teacher</button>
+    <div className="role-switch" data-motion-group>
+     <button type="button" className={role==="student"?"active":""} aria-pressed={role==="student"} onClick={()=>setRole("student")}>Student</button>
+     <button type="button" className={role==="teacher"?"active":""} aria-pressed={role==="teacher"} onClick={()=>setRole("teacher")}>Teacher</button>
     </div>
 
     <form onSubmit={submit}>
