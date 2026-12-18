@@ -112,6 +112,7 @@ export default function SiteShell({children}:{children:React.ReactNode}){
   const links=[
     {href:"/",label:bn?"হোম":"Home"},
     ...(role==="student"?[{href:"/my-home",label:bn?"আমার হোম":"My Home"}]:[]),
+    ...(role?[{href:"/study-circle",label:bn?"স্টাডি সার্কেল":"Study Circle"}]:[]),
     {href:"/about",label:bn?"আমাদের সম্পর্কে":"About Us"},
     {href:"/research",label:bn?"বুঝির গবেষণা":"BUJHI Research"},
     {href:"/join-the-movement",label:bn?"গবেষণায় যোগ দিন":"Join BUJHI Research"},
