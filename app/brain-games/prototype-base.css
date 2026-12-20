@@ -1,0 +1,16 @@
+/* Minimal preflight for the four game components only. */
+.bujhi-prototypes *, .bujhi-prototypes *::before, .bujhi-prototypes *::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+}
+.bujhi-prototypes :is(h2,h3,h4,p,figure,ol,ul,dl,dd) { margin: 0; }
+.bujhi-prototypes :is(ol,ul) { padding: 0; list-style: none; }
+.bujhi-prototypes button {
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+}
+.bujhi-prototypes button:disabled { cursor: not-allowed; }
