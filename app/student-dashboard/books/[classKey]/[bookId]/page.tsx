@@ -5,7 +5,7 @@ import BookTitle from "../../../../components/BookTitle";
 import Link from "next/link";
 import {useParams,useRouter} from "next/navigation";
 import {useEffect,useMemo,useState} from "react";
-import {ArrowLeft,BookOpen,FileText,GraduationCap,Headphones} from "lucide-react";
+import {ArrowLeft,BookOpen,FileText,GraduationCap,Headphones,NotebookPen} from "lucide-react";
 import styles from "../../book.module.css";
 import WritersLink from "../../../../learn/class-8/WritersLink";
 import {
@@ -111,6 +111,7 @@ export default function StudentBookPage(){
             <GraduationCap/>
             <span><strong>{ui("পাঠ শিখি","Learn Lesson")}</strong><span>{ui("এই বইয়ের পাঠের জায়গা খোলো।","Open the lesson workspace for this book.")}</span></span>
           </Link>
+          {classKey==="8"&&<Link className={styles.action} href={`/learn/class-8/${book.id}/question-bank`}><NotebookPen/><span><strong>{ui("প্রশ্ন ব্যাংক","Question Bank")}</strong><span>{ui("সাল ও বোর্ডভিত্তিক পরীক্ষার প্রশ্ন খুঁজি।","Browse past exam sources by year and board.")}</span></span></Link>}
         </div>
 
         {classKey==="8"&&<WritersLink bookId={book.id}/>}

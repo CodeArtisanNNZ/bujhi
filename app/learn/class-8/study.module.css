@@ -94,3 +94,5 @@
 .mathNotes{margin:14px 0}.mathNotes>summary{cursor:pointer;font-weight:650;color:var(--red);padding:10px 0}.mathNotes:not([open])>summary{border:1px solid var(--line);border-radius:9px;padding:10px 12px}.mathNotes>.learningGrid{margin-top:16px}
 
 .nonMathNotes{display:contents}.nonMathNotes>summary{display:none}
+
+.questionBankEntry{display:inline-flex;margin:8px 0 2px}.questionBankEntry a{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--red);font-size:13px;font-weight:600;text-decoration:none}.questionBankEntry a:hover{border-color:var(--red)}.questionBankEntry a:focus-visible{outline:2px solid var(--red);outline-offset:2px}

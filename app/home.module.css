@@ -373,3 +373,37 @@
   .stage .preview :global(.home-map-lesson .bd-fact-card){padding:8px}
 }
 @media(max-width:1180px){.visitorStats{white-space:normal}.footerMeta{max-width:100%}}
+
+/* Phone only: let the notebook own the full width without a separate decor row. */
+@media(max-width:700px){
+  .stage{grid-template-rows:auto auto;gap:16px;padding:20px 12px 20px;position:relative}
+  .copy h1{max-width:calc(100% - 82px);margin-bottom:14px}
+  .copy :global(.eyebrow){font-size:10px;letter-spacing:.075em}
+  .deskDecor{position:absolute;top:42px;right:15px;width:72px;display:block;padding:0;z-index:5}
+  .lamp{display:none}
+  .heroMascot{width:72px;max-width:100%;margin:0}
+  .stage .preview{grid-row:2;max-width:500px;margin:0}
+  .stage .preview :global(.notebook){padding:11px 8px 9px 21px}
+  .stage .preview :global(.notebook h2){margin:5px 0 8px;font-size:clamp(1.12rem,4.7vw,1.5rem)}
+  .stage .preview :global(.rings){top:28px;bottom:16px}
+  .stage .preview :global(.rings i){width:14px;height:5px}
+  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(142px,43vw,188px)}
+  .stage .preview :global(.home-map-lesson .bd-map-toolbar){height:30px}
+  .stage .preview :global(.home-map-lesson .bd-map-info){padding:7px 9px}
+  .stage .preview :global(.home-map-lesson .bd-map-info h3){margin:2px 0;font-size:1rem}
+  .stage .preview :global(.home-map-lesson .bd-map-intro){margin-top:3px;gap:4px}
+  .stage .preview :global(.home-map-lesson .bd-map-intro p){font-size:.72rem;line-height:1.45}
+  .stage .preview :global(.book-footer){margin-top:4px;padding-top:5px;gap:3px}
+  .stage .preview :global(.book-footer > span){display:none}
+  .stage .preview :global(.book-footer > a){min-height:40px;display:inline-flex;align-items:center}
+}
+@media(min-width:470px) and (max-width:700px){
+  .stage .preview :global(.home-map-lesson .bd-explorer-compact){grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:6px}
+  .stage .preview :global(.home-map-lesson .bd-map-panel){grid-column:2;grid-row:1}
+  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:1;max-height:220px;overflow:auto}
+}
+@media(max-width:350px){
+  .copy h1{max-width:calc(100% - 62px)}
+  .deskDecor{width:56px;right:12px}
+  .heroMascot{width:56px}
+}
