@@ -304,10 +304,10 @@
   .stage{
     --scene-height: 540px;
     height:auto;min-height:0;
-    grid-template-columns:minmax(74px,clamp(80px,12vw,140px)) minmax(0,1fr);
+    grid-template-columns:1fr min(17vw,180px) min(58vw,620px) 1fr;
     grid-template-rows:auto auto;
     align-items:center;justify-content:center;
-    gap:clamp(16px,2.5vw,28px);
+    gap:clamp(16px,2.5vw,28px) 0;
     padding:clamp(22px,3.5vw,40px) clamp(18px,4vw,48px) clamp(28px,4vw,44px);
   }
   .copy{grid-column:1/-1;grid-row:1;width:100%;max-width:none;padding:0}
@@ -318,26 +318,26 @@
   .actions a{font-size:clamp(13px,1.5vw,16px);min-height:46px;white-space:normal;text-align:center}
   .extras{max-width:800px;gap:8px;flex-wrap:wrap;margin-top:8px}
   .deskDecor{
-    grid-column:1;grid-row:2;display:flex;flex-direction:column;
-    align-items:center;justify-content:space-between;gap:12px;
+    grid-column:2;grid-row:2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:6px;
     position:relative;z-index:4;min-width:0;width:100%;align-self:stretch;
-    padding:6px 0 0;
+    padding:0 10px 0 0;
   }
-  .lamp{position:relative;inset:auto;width:100%;max-width:110px;height:auto;aspect-ratio:820/1230;filter:drop-shadow(4px 6px 8px #49000055)}
+  .lamp{position:relative;inset:auto;width:clamp(44px,6vw,76px);height:auto;aspect-ratio:820/1230;filter:drop-shadow(4px 6px 8px #49000055)}
   .lampButton,.lamp img{height:100%;width:100%;object-fit:contain}
-  .heroMascot{position:relative;inset:auto;width:clamp(68px,9vw,104px);max-width:100%;flex-shrink:0}
-  .stage .preview{grid-column:2;grid-row:2;justify-self:start;align-self:center;max-width:730px;width:100%;min-height:0;aspect-ratio:auto}
+  .heroMascot{position:relative;inset:auto;width:min(15vw,164px);max-width:100%;flex-shrink:0}
+  .stage .preview{grid-column:3;grid-row:2;justify-self:start;align-self:center;max-width:730px;width:100%;min-height:0;aspect-ratio:auto}
   .stage .preview :global(.notebook){height:auto;min-height:0;padding:16px clamp(12px,2vw,24px) 14px clamp(26px,3vw,38px);grid-template-rows:auto auto auto}
   .stage .preview :global(.notebook h2){font-size:clamp(1.25rem,2.8vw,1.85rem);margin:10px 0 12px}
   .stage .preview :global(.rings){top:36px;bottom:22px}
   .stage .preview :global(.rings i){width:18px;height:6px}
-  .stage .preview :global(.lesson:not(.home-map-lesson)){height:clamp(190px,28vw,330px)!important}
+  .stage .preview :global(.lesson:not(.home-map-lesson)){height:clamp(152px,18vw,204px)!important}
   .stage .preview :global(.home-map-lesson){height:auto!important;overflow:visible}
   .stage .preview :global(.home-map-lesson .bd-explorer-compact){height:auto;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:8px;align-items:stretch}
   .stage .preview :global(.home-map-lesson .bd-map-panel){grid-column:2;grid-row:1;height:auto;border-radius:10px;display:flex;flex-direction:column}
-  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:1;height:auto;min-height:0;max-height:260px;overflow:auto;padding:12px;border-radius:10px}
+  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:1;height:auto;min-height:0;max-height:clamp(170px,calc(15vw + 34px),206px);overflow:auto;padding:9px;border-radius:10px}
   .stage .preview :global(.home-map-lesson .bd-map-toolbar){height:34px;flex-shrink:0;padding:0 8px;gap:4px}
-  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(160px,22vw,230px);min-height:0;flex:1 0 auto}
+  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(136px,15vw,172px);min-height:0;flex:1 0 auto}
   .stage .preview :global(.home-map-lesson .bd-map-svg){height:100%;min-height:0;padding:5px}
   .stage .preview :global(.home-map-lesson .bd-map-info h3){font-size:clamp(1rem,2vw,1.4rem);line-height:1.3;margin:5px 0}
   .stage .preview :global(.home-map-lesson .bd-map-intro){grid-template-columns:15px minmax(0,1fr);gap:6px;margin-top:8px}
@@ -349,22 +349,21 @@
   .binderclip{right:14px;transform:rotate(7deg) scale(.65);transform-origin:top right}
 }
 @media(max-width:700px){
-  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:10px;padding:24px 16px 24px}
-  .copy{grid-column:1;grid-row:1}
+  .stage{grid-template-columns:1fr min(22vw,130px) min(calc(78vw - 24px),410px) 1fr;gap:18px 0;padding:20px 12px}
+  .copy :global(.eyebrow){font-size:10px;letter-spacing:.075em}
   .copy h1{font-size:clamp(2.3rem,10vw,3.4rem)}
   :global(html[lang="bn"] #bujhi-content) .copy h1{font-size:clamp(1.85rem,7.5vw,2.6rem)}
   .actions{grid-template-columns:minmax(0,1fr)}
-  .deskDecor{grid-column:1;grid-row:2;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:8px;padding:0 12px}
-  .lamp{width:44px;height:auto}
-  .heroMascot{width:49px}
-  .stage .preview{grid-column:1;grid-row:3;margin-top:0;justify-self:center;max-width:480px}
-  .stage .preview :global(.notebook){padding:16px 10px 12px 25px}
-  .stage .preview :global(.notebook h2){font-size:clamp(1.15rem,5.2vw,1.6rem);margin:7px 0 12px}
-  .stage .preview :global(.lesson:not(.home-map-lesson)){height:clamp(165px,50vw,235px)!important}
+  .heroMascot{width:100%}
+  .lamp{width:clamp(44px,10vw,56px)}
+  .stage .preview{margin:0}
+  .stage .preview :global(.notebook){padding:11px 8px 9px 21px}
+  .stage .preview :global(.notebook h2){font-size:clamp(1rem,4.4vw,1.4rem);margin:5px 0 8px}
+  .stage .preview :global(.lesson:not(.home-map-lesson)){height:clamp(128px,35vw,170px)!important}
   .stage .preview :global(.home-map-lesson .bd-explorer-compact){grid-template-columns:minmax(0,1fr);gap:6px}
   .stage .preview :global(.home-map-lesson .bd-map-panel){grid-column:1;grid-row:1}
-  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:2;max-height:none;overflow:visible;padding:8px 10px}
-  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(150px,49vw,210px);min-height:0}
+  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:2;max-height:180px;overflow:auto;padding:8px 10px}
+  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(132px,34vw,162px);min-height:0}
   .stage .preview :global(.home-map-lesson .bd-map-svg){min-height:0;padding:5px}
   .stage .preview :global(.home-map-lesson .bd-map-info h3){font-size:1.05rem}
   .stage .preview :global(.home-map-lesson .bd-map-intro){margin-top:4px}
@@ -374,36 +373,12 @@
 }
 @media(max-width:1180px){.visitorStats{white-space:normal}.footerMeta{max-width:100%}}
 
-/* Phone only: let the notebook own the full width without a separate decor row. */
 @media(max-width:700px){
-  .stage{grid-template-rows:auto auto;gap:16px;padding:20px 12px 20px;position:relative}
-  .copy h1{max-width:calc(100% - 82px);margin-bottom:14px}
-  .copy :global(.eyebrow){font-size:10px;letter-spacing:.075em}
-  .deskDecor{position:absolute;top:42px;right:15px;width:72px;display:block;padding:0;z-index:5}
-  .lamp{display:none}
-  .heroMascot{width:72px;max-width:100%;margin:0}
-  .stage .preview{grid-row:2;max-width:500px;margin:0}
-  .stage .preview :global(.notebook){padding:11px 8px 9px 21px}
-  .stage .preview :global(.notebook h2){margin:5px 0 8px;font-size:clamp(1.12rem,4.7vw,1.5rem)}
   .stage .preview :global(.rings){top:28px;bottom:16px}
   .stage .preview :global(.rings i){width:14px;height:5px}
-  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(142px,43vw,188px)}
-  .stage .preview :global(.home-map-lesson .bd-map-toolbar){height:30px}
-  .stage .preview :global(.home-map-lesson .bd-map-info){padding:7px 9px}
-  .stage .preview :global(.home-map-lesson .bd-map-info h3){margin:2px 0;font-size:1rem}
-  .stage .preview :global(.home-map-lesson .bd-map-intro){margin-top:3px;gap:4px}
-  .stage .preview :global(.home-map-lesson .bd-map-intro p){font-size:.72rem;line-height:1.45}
-  .stage .preview :global(.book-footer){margin-top:4px;padding-top:5px;gap:3px}
+  .stage .preview :global(.home-map-lesson .bd-map-toolbar){height:30px;font-size:.62rem}
+  .stage .preview :global(.home-map-lesson .bd-map-info:has(.bd-map-intro)){display:none}
+  .stage .preview :global(.book-footer){margin-top:4px;padding-top:4px}
   .stage .preview :global(.book-footer > span){display:none}
   .stage .preview :global(.book-footer > a){min-height:40px;display:inline-flex;align-items:center}
-}
-@media(min-width:470px) and (max-width:700px){
-  .stage .preview :global(.home-map-lesson .bd-explorer-compact){grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:6px}
-  .stage .preview :global(.home-map-lesson .bd-map-panel){grid-column:2;grid-row:1}
-  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:1;max-height:220px;overflow:auto}
-}
-@media(max-width:350px){
-  .copy h1{max-width:calc(100% - 62px)}
-  .deskDecor{width:56px;right:12px}
-  .heroMascot{width:56px}
 }
