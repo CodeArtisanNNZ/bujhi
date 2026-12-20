@@ -112,6 +112,7 @@ export default function SiteShell({children}:{children:React.ReactNode}){
   const links=[
     {href:"/",label:bn?"হোম":"Home"},
     ...(role==="student"?[{href:"/my-home",label:bn?"আমার হোম":"My Home"}]:[]),
+    {href:"/brain-games",label:bn?"ব্রেইন গেমস":"Brain Games"},
     {href:"/about",label:bn?"আমাদের সম্পর্কে":"About Us"},
     {href:"/research",label:bn?"বুঝির গবেষণা":"BUJHI Research"},
     {href:"/join-the-movement",label:bn?"গবেষণায় যোগ দিন":"Join BUJHI Research"},
@@ -127,7 +128,7 @@ export default function SiteShell({children}:{children:React.ReactNode}){
       <div className="bujhi-nav-inner">
         <div className="bujhi-brand-lockup"><Link className="bujhi-brand" href="/" aria-label="Bujhi home"><img src="/optimized/bujhi-icon-96.webp" width="36" height="36" alt=""/>Bujhi</Link><CivicEngagementMark/></div>
         <nav id="bujhi-navigation" aria-label={bn?"প্রধান নেভিগেশন":"Main navigation"} className={open?"bujhi-links is-open":"bujhi-links"}>
-          {links.map(link=><Link key={link.href} href={link.href} onClick={()=>setOpen(false)} aria-current={path===link.href||(path==="/signup"&&link.href==="/register")?"page":undefined}>{link.label}</Link>)}
+          {links.map(link=><Link key={link.href} href={link.href} onClick={()=>setOpen(false)} aria-current={path===link.href||(link.href==="/brain-games"&&path.startsWith("/brain-games/"))||(path==="/signup"&&link.href==="/register")?"page":undefined}>{link.label}</Link>)}
         </nav>
         <div className="bujhi-nav-actions">
           <LanguageToggle/>
