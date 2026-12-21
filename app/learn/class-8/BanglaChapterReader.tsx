@@ -168,7 +168,7 @@ function Reading({
     const ctrl = new AbortController();
     setData(null);
     setFailed(false);
-    fetch(root + id + ".json", { signal: ctrl.signal })
+    fetch(root + id + ".json", { cache: "no-cache", signal: ctrl.signal })
       .then((r) => {
         if (!r.ok) throw Error();
         return r.json();
@@ -260,7 +260,7 @@ function Reading({
                   <h3>{scene.title}</h3>
                 </div>
                 {scene.paras?.map((p, j) => (
-                  <p key={j} style={{ fontSize: size }}>
+                  <p key={j} style={{ fontSize: size, whiteSpace: "pre-line", overflowWrap: "anywhere" }}>
                     {p}
                   </p>
                 ))}
@@ -348,3 +348,4 @@ export default function BanglaChapterReader(props: {
 }) {
   return <Reading key={props.bookId + "-" + props.entry.number} {...props} />;
 }
+
