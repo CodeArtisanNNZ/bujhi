@@ -304,7 +304,7 @@
   .stage{
     --scene-height: 540px;
     height:auto;min-height:0;
-    grid-template-columns:1fr min(17vw,180px) min(58vw,620px) 1fr;
+    grid-template-columns:1fr min(42vw,462px) min(47vw,517px) 1fr;
     grid-template-rows:auto auto;
     align-items:center;justify-content:center;
     gap:clamp(16px,2.5vw,28px) 0;
@@ -318,47 +318,49 @@
   .actions a{font-size:clamp(13px,1.5vw,16px);min-height:46px;white-space:normal;text-align:center}
   .extras{max-width:800px;gap:8px;flex-wrap:wrap;margin-top:8px}
   .deskDecor{
-    grid-column:2;grid-row:2;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:6px;
-    position:relative;z-index:4;min-width:0;width:100%;align-self:stretch;
-    padding:0 10px 0 0;
+    grid-column:2;grid-row:2;position:relative;display:block;
+    z-index:4;min-width:0;align-self:end;pointer-events:none;
   }
-  .lamp{position:relative;inset:auto;width:clamp(44px,6vw,76px);height:auto;aspect-ratio:820/1230;filter:drop-shadow(4px 6px 8px #49000055)}
+  /* The arm extends over the mascot while the base stays to its left. */
+  .lamp{position:relative;inset:auto;width:76%;margin-left:13%;height:auto;aspect-ratio:820/1230;filter:drop-shadow(4px 6px 8px #49000055)}
+  .lamp::after{top:19%;right:-13%;width:78%;height:56%;background:radial-gradient(ellipse at 45% 25%,#ffda70ab,transparent 68%);transform:rotate(-22deg);pointer-events:none}
   .lampButton,.lamp img{height:100%;width:100%;object-fit:contain}
-  .heroMascot{position:relative;inset:auto;width:min(15vw,164px);max-width:100%;flex-shrink:0}
-  .stage .preview{grid-column:3;grid-row:2;justify-self:start;align-self:center;max-width:730px;width:100%;min-height:0;aspect-ratio:auto}
+  .heroMascot{position:absolute;inset:auto 2% 2% auto;width:39%}
+  .stage .preview{grid-column:3;grid-row:2;justify-self:start;align-self:end;max-width:730px;width:100%;min-height:0;aspect-ratio:auto}
   .stage .preview :global(.notebook){height:auto;min-height:0;padding:16px clamp(12px,2vw,24px) 14px clamp(26px,3vw,38px);grid-template-rows:auto auto auto}
   .stage .preview :global(.notebook h2){font-size:clamp(1.25rem,2.8vw,1.85rem);margin:10px 0 12px}
   .stage .preview :global(.rings){top:36px;bottom:22px}
   .stage .preview :global(.rings i){width:18px;height:6px}
-  .stage .preview :global(.lesson:not(.home-map-lesson)){height:clamp(152px,18vw,204px)!important}
+  .stage .preview :global(.lesson:not(.home-map-lesson)){height:clamp(170px,29vw,319px)!important}
   .stage .preview :global(.home-map-lesson){height:auto!important;overflow:visible}
-  .stage .preview :global(.home-map-lesson .bd-explorer-compact){height:auto;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:8px;align-items:stretch}
-  .stage .preview :global(.home-map-lesson .bd-map-panel){grid-column:2;grid-row:1;height:auto;border-radius:10px;display:flex;flex-direction:column}
-  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:1;height:auto;min-height:0;max-height:clamp(170px,calc(15vw + 34px),206px);overflow:auto;padding:9px;border-radius:10px}
+  .stage .preview :global(.home-map-lesson .bd-explorer-compact){height:auto;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch}
+  .stage .preview :global(.home-map-lesson .bd-map-panel){grid-column:1;grid-row:1;height:auto;border-radius:10px;display:flex;flex-direction:column}
+  .stage .preview :global(.home-map-lesson .bd-map-info){grid-column:1;grid-row:2;height:auto;min-height:0;max-height:clamp(170px,calc(15vw + 34px),206px);overflow:auto;padding:9px;border-radius:10px}
   .stage .preview :global(.home-map-lesson .bd-map-toolbar){height:34px;flex-shrink:0;padding:0 8px;gap:4px}
-  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(136px,15vw,172px);min-height:0;flex:1 0 auto}
+  .stage .preview :global(.home-map-lesson .bd-map-stage){height:clamp(140px,24vw,264px);min-height:0;flex:1 0 auto}
   .stage .preview :global(.home-map-lesson .bd-map-svg){height:100%;min-height:0;padding:5px}
   .stage .preview :global(.home-map-lesson .bd-map-info h3){font-size:clamp(1rem,2vw,1.4rem);line-height:1.3;margin:5px 0}
   .stage .preview :global(.home-map-lesson .bd-map-intro){grid-template-columns:15px minmax(0,1fr);gap:6px;margin-top:8px}
   .stage .preview :global(.home-map-lesson .bd-map-intro svg){width:15px;height:15px}
   .stage .preview :global(.home-map-lesson .bd-map-intro p),.stage .preview :global(.home-map-lesson .bd-fact-card p){font-size:.75rem;line-height:1.5}
   .stage .preview :global(.home-map-lesson .bd-map-watermark){font-size:1.4rem}
-  .stage .preview :global(.book-footer){flex-wrap:wrap;overflow-wrap:break-word;gap:5px;margin-top:6px;padding-top:8px}
+  .stage .preview :global(.home-map-lesson .bd-map-info:has(.bd-map-intro)),.stage .preview :global(.book-footer > span){display:none}
+  .stage .preview :global(.book-footer){justify-content:center;font-size:clamp(12px,1.6vw,16px);margin-top:4px;padding-top:4px}
+  .stage .preview :global(.book-footer > a),.stage .preview :global(.book-footer > button){min-height:40px;display:inline-flex;align-items:center}
   .paperclip{transform:rotate(-11deg) scale(.65);transform-origin:top left;top:-12px}
   .binderclip{right:14px;transform:rotate(7deg) scale(.65);transform-origin:top right}
 }
 @media(max-width:700px){
-  .stage{grid-template-columns:1fr min(22vw,130px) min(calc(78vw - 24px),410px) 1fr;gap:18px 0;padding:20px 12px}
+  .stage{grid-template-columns:1fr min(38vw,288px) min(calc(62vw - 28px),350px) 1fr;gap:18px 0;padding:20px 12px}
   .copy :global(.eyebrow){font-size:10px;letter-spacing:.075em}
   .copy h1{font-size:clamp(2.3rem,10vw,3.4rem)}
   :global(html[lang="bn"] #bujhi-content) .copy h1{font-size:clamp(1.85rem,7.5vw,2.6rem)}
   .actions{grid-template-columns:minmax(0,1fr)}
-  .heroMascot{width:100%}
-  .lamp{width:clamp(44px,10vw,56px)}
+  .lamp{width:83%;margin-left:0}
+  .heroMascot{width:41%;right:5%}
   .stage .preview{margin:0}
-  .stage .preview :global(.notebook){padding:11px 8px 9px 21px}
-  .stage .preview :global(.notebook h2){font-size:clamp(1rem,4.4vw,1.4rem);margin:5px 0 8px}
+  .stage .preview :global(.notebook){padding:11px 7px 7px 16px}
+  .stage .preview :global(.notebook h2){font-size:clamp(.91rem,3.85vw,1.4rem);margin:5px 0 8px}
   .stage .preview :global(.lesson:not(.home-map-lesson)){height:clamp(128px,35vw,170px)!important}
   .stage .preview :global(.home-map-lesson .bd-explorer-compact){grid-template-columns:minmax(0,1fr);gap:6px}
   .stage .preview :global(.home-map-lesson .bd-map-panel){grid-column:1;grid-row:1}
@@ -376,9 +378,7 @@
 @media(max-width:700px){
   .stage .preview :global(.rings){top:28px;bottom:16px}
   .stage .preview :global(.rings i){width:14px;height:5px}
-  .stage .preview :global(.home-map-lesson .bd-map-toolbar){height:30px;font-size:.62rem}
-  .stage .preview :global(.home-map-lesson .bd-map-info:has(.bd-map-intro)){display:none}
-  .stage .preview :global(.book-footer){margin-top:4px;padding-top:4px}
-  .stage .preview :global(.book-footer > span){display:none}
-  .stage .preview :global(.book-footer > a){min-height:40px;display:inline-flex;align-items:center}
+  .stage .preview :global(.home-map-lesson .bd-map-toolbar){height:auto;min-height:30px;padding:4px;font-size:.62rem}
+  .stage .preview :global(.bd-map-kicker),.stage .preview :global(.bd-map-back){white-space:normal;letter-spacing:0;font-size:11px}
+  .stage .preview :global(.bd-map-level){display:none}
 }
