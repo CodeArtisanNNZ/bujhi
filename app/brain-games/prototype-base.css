@@ -14,3 +14,8 @@
   color: inherit;
 }
 .bujhi-prototypes button:disabled { cursor: not-allowed; }
+
+/* Keep the mascot inside its tile and the heading indicator legible at every grid size. */
+.bujhi-prototypes .bujhi-game-player {position:absolute;inset:3%;display:grid;place-items:center;min-width:0;min-height:0;}
+.bujhi-prototypes .bujhi-game-player img {width:100%;height:100%;min-height:0;object-fit:contain;display:block;}
+.bujhi-prototypes .bujhi-game-heading {position:absolute;right:0;bottom:0;display:grid;place-items:center;width:40%;aspect-ratio:1;border-radius:50%;background:#8e2943;color:#fff;border:1px solid #fff2e3;font-size:clamp(10px,2vw,15px);line-height:1;}

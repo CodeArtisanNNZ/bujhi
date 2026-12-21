@@ -236,7 +236,7 @@ export default function CodeTheBujhi() {
               return (
                 <div key={n} aria-hidden="true" className={`relative grid aspect-square min-w-0 place-items-center rounded-lg border text-lg font-black sm:text-2xl ${wall ? "border-[#ad655a] bg-[#c98979] text-[#532734]" : goal ? "border-[#ba884a] bg-[#f4d69e] text-[#542b30]" : "border-[#ecd1c8] bg-[#fffdf8] text-[#713148]"}`}>
                   {here ? (
-                    <span className="grid h-4/5 w-4/5 place-items-center rounded-full border-2 border-[#fff2e3] bg-[#8e2943] text-white shadow-sm">{arrows[state.heading]}</span>
+                    <span className="bujhi-game-player"><img src="/mascot/bujhi-pointer-320.webp" alt="" width={320} height={390}/><span className="bujhi-game-heading">{arrows[state.heading]}</span></span>
                   ) : wall ? <span>▦</span> : goal ? <span>⚑</span> : star ? <span className="text-[#976022]">★</span> : null}
                 </div>
               );

@@ -5,20 +5,11 @@ import {createPeekSchedule,PEEK_DURATION} from "./peekSchedule";
 import {nextPeekSide,peekEdgeOffset,type PeekSide} from "./peekSides";
 import styles from "./bujhi-peek.module.css";
 
-function Eye(){
-  return <g className={styles.blink}>
-    <ellipse rx="55" ry="105" fill="#080808"/>
-    <ellipse cx="17" cy="-39" rx="17" ry="24" fill="#fff"/>
-    <circle cx="-9" cy="-10" r="7" fill="#fff"/>
-  </g>;
-}
-
 function Paw({x,side}:{x:number;side:"left"|"right"}){
   return <g transform={`translate(${x} 381)`}>
     <g className={side==="left"?styles.leftHand:styles.rightHand}>
       <g className={side==="left"?styles.leftFade:styles.rightFade}>
-        <path d="M-52 2C-55-19-31-36-3-36C26-36 49-18 52 3C55 24 30 39 0 39C-29 39-54 25-52 2Z" fill="url(#bujhi-peek-paw)" stroke="#111" strokeWidth="6.5" strokeLinejoin="round"/>
-        <ellipse cx="-8" cy="-13" rx="31" ry="14" fill="#fff" opacity=".75"/>
+        <path d="M-52 2C-55-19-31-36-3-36C26-36 49-18 52 3C55 24 30 39 0 39C-29 39-54 25-52 2Z" fill="url(#bujhi-peek-paw)" stroke="#c7c5cd" strokeWidth="1.5"/>
       </g>
     </g>
   </g>;
@@ -74,18 +65,12 @@ export default function BujhiPeek(){
       <defs>
         <clipPath id="bujhi-peek-edge"><rect width="960" height="388"/></clipPath>
         <clipPath id="bujhi-peek-hands"><rect width="960" height="434"/></clipPath>
-        <linearGradient id="bujhi-peek-paw" x1="0" y1="0" x2=".35" y2="1"><stop stopColor="#fff"/><stop offset=".7" stopColor="#fff"/><stop offset="1" stopColor="#e5e6ed"/></linearGradient>
+        <radialGradient id="bujhi-peek-paw" cx=".35" cy=".23" r=".9"><stop stopColor="#fff"/><stop offset=".55" stopColor="#f4f1f4"/><stop offset="1" stopColor="#b9b2bd"/></radialGradient>
       </defs>
       <g transform="translate(388 -90) rotate(90)">
         <g clipPath="url(#bujhi-peek-edge)">
           <g className={styles.lift}><g className={styles.tilt}>
-            <svg x="200" y="105.02" width="560" height="286.98" viewBox="363 49 1323 678" overflow="visible">
-              <image x="363" y="49" width="1323" height="678" href="/mascot/bujhi-peek-head.webp"/>
-              <g className={styles.gaze}>
-                <g transform="translate(856 570)"><Eye/></g>
-                <g transform="translate(1200 570)"><Eye/></g>
-              </g>
-            </svg>
+            <image x="200" y="101.02" width="560" height="286.98" href="/mascot/bujhi-peek-head.webp"/>
           </g></g>
         </g>
         <g clipPath="url(#bujhi-peek-hands)"><Paw x={244} side="left"/><Paw x={716} side="right"/></g>
