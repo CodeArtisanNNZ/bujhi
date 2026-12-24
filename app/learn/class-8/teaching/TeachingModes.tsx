@@ -57,13 +57,38 @@ export function TeachingStylesIntro({bookId}:{bookId?:string}){
   <div className={s.introIcons} aria-hidden>{modes.map(({id,Icon})=><Icon key={id} size={21}/>)}</div>
  </aside>;
 }
+// The existing brief chapter guide concentrates on simple interest. This
+// companion guide covers the profit/loss model and the growth concepts that
+// are actually demonstrated in the existing chapter's four Math Buddy labs.
+function teachingEntry(bookId:string,source:StudyEntry,en:boolean):StudyEntry{
+ const entry=localizeDeep(source,en?"en":"bn");
+ if(bookId!=="mathematics"||source.number!==2)return entry;
+ const guide:StudyGuide=en?{
+  summary:"Profit and loss compare selling price with cost price; use cost price as the base for percentages. Simple interest adds the same amount each year, while compound growth adds interest on the accumulated balance.",
+  outcomes:["Calculate profit, loss and percentage using cost price.","Explain how principal, annual rate and time affect simple interest.","Compare simple and compound growth using the same starting amount."],
+  remember:"Divide profit or loss by cost price, not selling price. Convert time and annual rate to compatible units.",
+  question:"A notebook costs ৳80 and sells for ৳100. What is the profit percentage, and why?",
+  answer:"Profit = ৳20. Profit rate = (20 ÷ 80) × 100 = 25%. The cost price is the base.",
+  activity:"Change the shop's selling price to 60, 80 and 120 taka. Predict and compare loss, break-even and profit. Then try simple and compound growth in the full chapter lab.",
+  terms:[["Profit / loss","Selling price minus cost price; a negative result is a loss."],["Profit / loss percentage","Difference ÷ cost price × 100."],["Simple interest","Principal × annual rate × time ÷ 100."],["Compound growth","Interest is added to the updated balance each period."]]
+ }:{
+  summary:"ক্রয়মূল্যের চেয়ে বিক্রয়মূল্য বেশি হলে লাভ, কম হলে ক্ষতি। শতকরা লাভ-ক্ষতিতে ক্রয়মূল্যই ভিত্তি। সরল মুনাফায় প্রতি বছর একই আসলের ওপর মুনাফা হয়; চক্রবৃদ্ধিতে আগের মুনাফাসহ নতুন মোট টাকার ওপর মুনাফা হয়।",
+  outcomes:["ক্রয়মূল্য ব্যবহার করে লাভ, ক্ষতি ও শতকরা হার নির্ণয় করা।","আসল, বার্ষিক হার ও সময় দিয়ে সরল মুনাফা হিসাব করা।","একই আসলে সরল ও চক্রবৃদ্ধি মুনাফার পার্থক্য বুঝানো।"],
+  remember:"লাভ বা ক্ষতিকে ক্রয়মূল্য দিয়ে ভাগ করতে হয়, বিক্রয়মূল্য দিয়ে নয়। সময় ও বার্ষিক হারের একক মিলিয়ে হিসাব করো।",
+  question:"একটি খাতা ৮০ টাকায় কিনে ১০০ টাকায় বিক্রি করলে লাভের হার কত এবং কেন?",
+  answer:"লাভ = ২০ টাকা। লাভের হার = (২০ ÷ ৮০) × ১০০ = ২৫%। কারণ ক্রয়মূল্যই শতকরা হিসাবের ভিত্তি।",
+  activity:"দোকানের বিক্রয়মূল্য ৬০, ৮০ ও ১২০ টাকা করে ক্ষতি, সমান দাম ও লাভের হার আগে অনুমান করে যাচাই করো। তারপর সম্পূর্ণ অধ্যায়ের ল্যাবে সরল ও চক্রবৃদ্ধি মুনাফা তুলনা করো।",
+  terms:[["লাভ / ক্ষতি","বিক্রয়মূল্য থেকে ক্রয়মূল্য বাদ দিলে পার্থক্য পাওয়া যায়; ঋণাত্মক হলে ক্ষতি।"],["শতকরা লাভ / ক্ষতি","পার্থক্য ÷ ক্রয়মূল্য × ১০০।"],["সরল মুনাফা","আসল × বার্ষিক হার × সময় ÷ ১০০।"],["চক্রবৃদ্ধি মুনাফা","প্রতি পর্বে নতুন মোট টাকার ওপর মুনাফা যোগ হয়।"]]
+ };
+ return {...entry,guide};
+}
 export default function TeachingModes({bookId,title,entry:source,pdfPath,accent,story,fullLessonId,caseKey,practiceChapter}:Props){
  const en=bookLanguage(bookId,useLanguage())==="en",t=(bn:string,english:string)=>en?english:bn;
- const entry=localizeDeep(source,en?"en":"bn");const guide=entry.guide;
+ const entry=teachingEntry(bookId,source,en);const guide=entry.guide;
  const c=buildCase(bookId,entry,story,en,guide,caseKey);
  const uid=useId();
  const practiceHref=`/learn/class-8/${bookId}/chapter-${practiceChapter??source.number}/practice`;
- const noteEntry=localizeDeep(source,"bn");
+ const noteEntry=teachingEntry(bookId,source,false);
  const noteCase=buildCase(bookId,noteEntry,story,false,noteEntry.guide,caseKey);
  const [mode,setMode]=useState<Mode|null>(null);
  const [stage,setStage]=useState(0);
@@ -86,7 +111,7 @@ export default function TeachingModes({bookId,title,entry:source,pdfPath,accent,
    <button className={s.noteButton} type="button" aria-expanded={note} aria-controls={uid+"note"} onClick={()=>setNote(!note)}><NotebookPen size={18}/><span>Teacher’s Note</span><ChevronDown size={15} className={note?s.rotated:""}/></button>
   </div>
   {note&&<div id={uid+"note"} role="region" aria-label="Teacher’s Note">
-    <TeacherNote bookId={bookId} title={title} entry={source} pdfPath={pdfPath} accent={accent} scene={noteCase.scene} prompt={noteCase.prompt} answer={noteCase.answer} caseIsWorked={noteCase.custom} chapter={practiceChapter??source.number} lessonKey={[bookId,practiceChapter??source.number,source.number].join(":")} examTip={examTip(bookId,false)} practiceHref={practiceHref}/>
+    <TeacherNote bookId={bookId} title={title} entry={noteEntry} pdfPath={pdfPath} accent={accent} scene={noteCase.scene} prompt={noteCase.prompt} answer={noteCase.answer} caseIsWorked={noteCase.custom} chapter={practiceChapter??source.number} lessonKey={[bookId,practiceChapter??source.number,source.number].join(":")} examTip={examTip(bookId,false)} practiceHref={practiceHref}/>
   </div>}
   <div className={s.modeGrid} aria-label={t("তিনটি পদ্ধতি","Three teaching styles")}>
    {modes.map(({id,name,desc,Icon})=><button type="button" key={id} onClick={()=>choose(id)} aria-pressed={mode===id} aria-controls={uid+"mode"} className={s.modeButton}><Icon size={24}/><span><b>{name[en?1:0]}</b><small>{desc[en?1:0]}</small></span>{done.includes(id)?<Check size={17}/>:<ArrowRight size={16}/>}</button>)}
