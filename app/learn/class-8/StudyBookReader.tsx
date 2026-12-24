@@ -21,6 +21,7 @@ import ScienceNotebook from "./ScienceNotebook";
 import ScienceInteractiveLabs from "./ScienceInteractiveLabs";
 import styles from "./study.module.css";
 import EnglishStudio from "./EnglishStudio";
+import TeachingModes from "./teaching/TeachingModes";
 
 export default function StudyBookReader({book:sourceBook,bookOptions,initialChapter}:{book:StudyBook;bookOptions:{id:string;title:string}[];initialChapter:number}){
  const [selected,setSelected]=useState(initialChapter-1);
@@ -77,8 +78,10 @@ export default function StudyBookReader({book:sourceBook,bookOptions,initialChap
    </div></div><button type="button" className={styles.arrowButton} disabled={selected===book.entries.length-1} onClick={()=>select(selected+1)} aria-label={ui("পরের পাঠ","Next section")}><ChevronRight/></button>
   </nav><p className={styles.railHint} aria-live="polite">{ui("নম্বর বেছে বা সক্রিয় বৃত্তটি টেনে পাঠ বদলাও","Choose a number or drag the active circle")}<span>{num(selected+1)} / {num(book.entries.length)}</span></p></>
   {isBangla&&hero}
+  {isAtithirSmriti&&<div className={styles.sourceLinks}><a href="/animations/class-8/atithir-smriti/index.html"><BookOpen size={18}/>অতিথির স্মৃতি · অ্যানিমেটেড গল্প দেখো <ArrowRight size={16}/></a></div>}
+  {!isEnglish&&<TeachingModes key={book.id+":"+entry.number} bookId={book.id} title={sourceBook.title} entry={sourceBook.entries[selected]} pdfPath={book.pdfPath} accent={book.accent} fullLessonId="class8-full-lesson"/>}
 
-  <section className={`${styles.workspace} ${isBangla?styles.storyWorkspace:""}`} ref={panel}>
+  <section className={`${styles.workspace} ${isBangla?styles.storyWorkspace:""}`} ref={panel} id="class8-full-lesson">
    <article className={styles.lessonContent} key={entry.number}>
     {isAtithirSmriti?<AtithirSmritiStory/>:isBangla?<BanglaChapterReader bookId={book.id} entry={entry} pdfPath={book.pdfPath}/>:book.id==="bangladesh-global-studies"?<div id="study-summary"><ChapterLab chapter={entry.number}/><p className={styles.summary}>{g.summary}</p></div>:isEnglish?null:book.id==="science"&&scenes[entry.number]?<ScienceScene key={entry.number} chapter={entry.number} english={en} summary={g.summary}/>:<section id="study-summary" className={styles.lessonIntro}><div><p className={styles.eyebrow}>{entry.part||book.sectionLabel} {label}<span> · {ui("বইয়ের পৃষ্ঠা","Textbook pages")} {num(entry.pages[0])}–{num(entry.pages[1])}</span></p><h2>{entry.title}</h2>{book.id==="mathematics"?<details className={styles.mathNotes}><summary>{ui("অধ্যায়ের পরিচয় পড়ি","Read the chapter overview")}</summary><p className={styles.summary}>{g.summary}</p></details>:<p className={styles.summary}>{g.summary}</p>}</div><figure className={styles.lessonVisual}>{book.id==="mathematics"&&entry.number>1?<MathChapterArt chapter={entry.number} english={en}/>:<StudyVisual bookId={book.id} chapter={entry.number}/>}<figcaption>{entry.title}</figcaption></figure></section>}
     {(book.id==="english-for-today"||book.id==="english-grammar")&&<EnglishStudio key={book.id+entry.number} bookId={book.id} chapter={entry.number} pdfPath={book.pdfPath} pages={entry.pages}/>}

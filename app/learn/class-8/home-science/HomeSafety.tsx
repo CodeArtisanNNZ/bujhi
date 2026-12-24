@@ -1,4 +1,5 @@
 "use client";
+import {ChapterTeachingModes} from "../teaching/TeachingModes";
 import {PracticeLink} from "../practice/PracticeLink";
 import Link from "next/link";
 import {Hand, Layers, Bandage, Phone} from "lucide-react";
@@ -44,6 +45,7 @@ export default function HomeSafety({pdf}:{pdf:string}){
  return <main className={s.page} lang={lang} data-no-translate><div className={s.wrap} ref={root}>
  <Link href="/learn/class-8/home-science">← {t("বইয়ের সূচিপত্র","Book contents")}</Link>
  <header className={s.title}><small>{t("গার্হস্থ্যবিজ্ঞান · অধ্যায় ২ · পৃষ্ঠা ১৪–২৩","HOME SCIENCE · CHAPTER 2 · PAGES 14–23")}</small><h1>{t("গৃহ পরিবেশে নিরাপত্তা","Safety at home")}</h1></header>
+<ChapterTeachingModes bookId="home-science" chapter={2} fullLessonId="step-0"/>
 <PracticeLink book="home-science" chapter={2}/>
 
  <nav className={s.tabs} data-motion-group aria-label={t("পাঠের ধাপ","Lesson stages")}>{stops.map((v,i)=><a key={i} href={"#step-"+i} aria-current={i===current?"step":undefined}>{v[k]}</a>)}</nav>

@@ -1,3 +1,4 @@
+import TeachingModes from "../teaching/TeachingModes";
 import styles from "../english-studio.module.css";
 import { useState } from "react";
 import type { ActivityProps } from "../englishPractice";
@@ -21,6 +22,10 @@ export default function LessonActivities(props: ActivityProps) {
   return (
     <div className={styles.flow}>
       <LessonOpening {...props} />
+      <TeachingModes key={reviewKey} bookId={bookId} title={bookId==="english-for-today"?"English For Today":"English Grammar and Composition"} practiceChapter={chapter} pdfPath={pdfPath} accent="#366354"
+        entry={{number:index+1,title,pages,guide:{summary:lesson.meaning,outcomes:[lesson.task],remember:"Use the word or rule in context, not just by memorising its definition.",question:lesson.question,answer:lesson.answer,activity:lesson.task,terms:[[lesson.word,lesson.meaning]]}}}
+        story={{scene:[script,script],prompt:[lesson.question,lesson.question],answer:[lesson.answer,lesson.answer]}}/>
+
       <TextbookReader title={title} pdfPath={pdfPath} pages={pages} speech={speech} />
       {mission && <ReadingMission title={title} mission={mission} />}
       <ListeningRoom lesson={lesson} speech={speech} />

@@ -1,4 +1,6 @@
 "use client";
+import InteractiveWorld from "./InteractiveWorld";
+import TeachingModes from "../../learn/class-8/teaching/TeachingModes";
 import {PracticeLink} from "../../learn/class-8/practice/PracticeLink";
 
 import Link from "next/link";
@@ -291,6 +293,7 @@ export default function IctChapterReader({chapter,chapters}:{chapter:IctChapter;
     <div className={styles.chapterStamp} aria-label={`অধ্যায় ${bn(chapter.number)}`}><small>CHAPTER</small><b>{String(chapter.number).padStart(2,"0").replace(/\d/g,digit=>bn(Number(digit)))}</b></div>
    </section>
 
+   <details className={styles.teacherWorld}><summary>ICT Digital World · ইন্টার‌্যাক্টিভ পরীক্ষা ও চ্যালেঞ্জ</summary><InteractiveWorld chapter={chapter.number}/></details>
    <nav className={styles.lessonNavigator} aria-label="পাঠ নির্বাচন" onKeyDown={event=>{
     if(event.target instanceof HTMLInputElement)return;
     if(event.key==="ArrowRight"){event.preventDefault();selectLesson(selected+1);}
@@ -317,6 +320,10 @@ export default function IctChapterReader({chapter,chapters}:{chapter:IctChapter;
 
    <section ref={panelRef} className={styles.workspace} aria-label={`পাঠ ${lessonLabel(active)}: ${active.title}`}>
     <article className={styles.lessonContent} key={active.number}>
+     <TeachingModes key={"ict-"+active.number} bookId="ict" title="তথ্য ও যোগাযোগ প্রযুক্তি" practiceChapter={chapter.number} pdfPath={ictTextbookSource.pdfUrl} accent="#48656b" fullLessonId="ict-summary"
+      entry={{number:active.number,title:active.title,pages:active.pages,guide:{summary:active.summary,outcomes:active.outcomes,remember:active.remember,question:active.questions[0].prompt,answer:active.questions[0].answer,activity:active.activity,terms:active.terms.map(term=>[term.term,term.meaning])}}}
+      story={{scene:[active.example,active.example],prompt:[active.questions[0].prompt,active.questions[0].prompt],answer:[active.questions[0].answer,active.questions[0].answer]}}/>
+
      <section id="ict-summary" className={styles.lessonIntro}>
       <div><p className={styles.eyebrow}>পাঠ {lessonLabel(active)} <span>· বইয়ের পৃষ্ঠা {bn(active.pages[0])}–{bn(active.pages[1])}</span></p>
        <h2>{active.title}</h2><p className={styles.summary}>{active.summary}</p>

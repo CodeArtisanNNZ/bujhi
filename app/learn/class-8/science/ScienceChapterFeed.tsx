@@ -1,4 +1,5 @@
 "use client";
+import {ChapterTeachingModes} from "../teaching/TeachingModes";
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Script from "next/script";
@@ -95,8 +96,9 @@ export default function ScienceChapterFeed({ chapter }: { chapter: number }) {
           </small>
           <h1>{bn ? item.title : translate(item.title, "en")}</h1>
         </div>
+        <ChapterTeachingModes bookId="science" chapter={chapter} fullLessonId={bookOnly?undefined:"science-full-lesson"}/>
         <div hidden={bookOnly}>
-          <nav className={styles.steps} data-step={step} aria-label={t("পাঠের ধাপ", "Lesson stages")}>
+          <nav id="science-full-lesson" className={styles.steps} data-step={step} aria-label={t("পাঠের ধাপ", "Lesson stages")}>
             {labels.map((label, index) => (
               <button
                 type="button"
