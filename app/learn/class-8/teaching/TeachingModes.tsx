@@ -1,9 +1,8 @@
 "use client";
 
 import {useId,useState,type CSSProperties} from "react";
-import {ArrowDown,ArrowRight,BookOpen,Check,ChevronDown,Compass,GraduationCap,Lightbulb,NotebookPen,RotateCcw} from "lucide-react";
-import {useLanguage} from "../../../components/useLanguage";
-import {bookLanguage,localizeDeep} from "../../../i18n";
+import {ChevronDown,NotebookPen} from "lucide-react";
+import {localizeDeep} from "../../../i18n";
 import {findStudyBook} from "../../../data/class8StudyBooks";
 import type {StudyEntry,StudyGuide} from "../../../data/class8StudyTypes";
 import {cases,roles,type TeachingCase} from "./cases";
@@ -11,13 +10,7 @@ import {chapterScenes} from "./chapterScenes";
 import TeacherNote from "./TeacherNote";
 import s from "./teaching.module.css";
 
-type Mode="teacher"|"story"|"discovery";
 type Props={bookId:string;title:string;entry:StudyEntry;pdfPath:string;accent?:string;story?:TeachingCase;fullLessonId?:string;caseKey?:string;practiceChapter?:number};
-const modes=[
- {id:"teacher",name:["Teacher-led","Teacher-led"],desc:["শিক্ষকের মতো ধাপে ধাপে","Explain, example, practise"],Icon:GraduationCap},
- {id:"story",name:["Story-led","Story-led"],desc:["গল্পে সিদ্ধান্ত নিয়ে শেখো","A story, a choice, a consequence"],Icon:BookOpen},
- {id:"discovery",name:["Discovery-led","Discovery-led"],desc:["নিজে খুঁজে নিয়ম বের করো","Predict, investigate, explain"],Icon:Compass}
-] as const;
 const examTips:Record<string,readonly [string,string]> = {
  mathematics:["প্রদত্ত তথ্য লেখো → উপযুক্ত সূত্র বা নিয়ম → ধাপে হিসাব → এককসহ উত্তর। হিসাবটি উল্টোভাবে যাচাই করো।","Write the given values → suitable rule/formula → working → answer with units. Check your result."],
  science:["মূল ধারণা সংজ্ঞায়িত করো, কীভাবে বা কেন ঘটে তা কারণসহ লেখো; প্রাসঙ্গিক চিত্রে লেবেল দাও। পর্যবেক্ষণ ও অনুমান আলাদা রাখো।","Define the concept, explain how or why it happens, and label a relevant diagram. Distinguish observation from prediction."],
@@ -50,13 +43,6 @@ export function ChapterTeachingModes({bookId,chapter,fullLessonId}:{bookId:strin
  if(!book||!entry)return null;
  return <TeachingModes key={bookId+":"+chapter} bookId={bookId} title={book.title} entry={entry} pdfPath={book.pdfPath} accent={book.accent} fullLessonId={fullLessonId}/>;
 }
-export function TeachingStylesIntro({bookId}:{bookId?:string}){
- const lang=useLanguage();const en=(bookId?bookLanguage(bookId,lang):lang)==="en";
- return <aside className={s.intro} aria-label={en?"Three learning styles":"শেখার তিনটি পদ্ধতি"}>
-  <div><strong>{en?"One lesson. Three ways to understand.":"একই পাঠ, বুঝে শেখার তিনটি পথ।"}</strong><p>{en?"Choose any lesson, then choose Teacher-led, Story-led or Discovery-led. Every lesson includes Teacher’s Note.":"পাঠ বেছে Teacher-led, Story-led বা Discovery-led পদ্ধতিতে শুরু করো। প্রতিটি পাঠে Teacher’s Note আছে।"}</p></div>
-  <div className={s.introIcons} aria-hidden>{modes.map(({id,Icon})=><Icon key={id} size={21}/>)}</div>
- </aside>;
-}
 // The existing brief chapter guide concentrates on simple interest. This
 // companion guide covers the profit/loss model and the growth concepts that
 // are actually demonstrated in the existing chapter's four Math Buddy labs.
@@ -82,52 +68,20 @@ function teachingEntry(bookId:string,source:StudyEntry,en:boolean):StudyEntry{
  };
  return {...entry,guide};
 }
-export default function TeachingModes({bookId,title,entry:source,pdfPath,accent,story,fullLessonId,caseKey,practiceChapter}:Props){
- const en=bookLanguage(bookId,useLanguage())==="en",t=(bn:string,english:string)=>en?english:bn;
- const entry=teachingEntry(bookId,source,en);const guide=entry.guide;
- const c=buildCase(bookId,entry,story,en,guide,caseKey);
+// Teacher's Note is an independent, compact control. No learning-mode card,
+ // introductory selector, or redundant mini lesson is rendered.
+export default function TeachingModes({bookId,title,entry:source,pdfPath,accent,story,caseKey,practiceChapter}:Props){
  const uid=useId();
  const practiceHref=`/learn/class-8/${bookId}/chapter-${practiceChapter??source.number}/practice`;
  const noteEntry=teachingEntry(bookId,source,false);
  const noteCase=buildCase(bookId,noteEntry,story,false,noteEntry.guide,caseKey);
- const [mode,setMode]=useState<Mode|null>(null);
- const [stage,setStage]=useState(0);
- const [response,setResponse]=useState("");
- const [observation,setObservation]=useState("");
- const [done,setDone]=useState<Mode[]>([]);
  const [note,setNote]=useState(false);
- const [price,setPrice]=useState(100);
- const [showPrice,setShowPrice]=useState(false);
- const objective=guide.outcomes[0]||entry.title;
- const tip=examTip(bookId,en);
- const num=(value:number)=>value.toLocaleString(en?"en":"bn-BD",{useGrouping:false,maximumFractionDigits:2});
- function choose(m:Mode){setMode(m);setStage(0);setResponse("");setObservation("");setShowPrice(false);}
- function finish(){if(mode)setDone(d=>d.includes(mode)?d:[...d,mode]);setStage(3);}
- const field=(label:string,value:string,setter:(v:string)=>void,id:string)=><label className={s.field} htmlFor={uid+id}><span>{label}</span><textarea id={uid+id} value={value} onChange={e=>setter(e.target.value)} rows={3} maxLength={1200} placeholder={t("নিজের ভাষায় লিখো…","Write in your own words…")}/></label>;
- const jump=<>{fullLessonId&&<a className={s.secondary} href={"#"+fullLessonId}>{t("সম্পূর্ণ পাঠ / ল্যাব","Full lesson / lab")} <ArrowDown size={16}/></a>}</>;
- const labels=mode==="teacher"?[t("ব্যাখ্যা","Explain"),t("উদাহরণ","Example"),t("নিজে করি","Practise")]:mode==="story"?[t("ঘটনা","Scene"),t("সিদ্ধান্ত","Decision"),t("ফল ও শিক্ষা","Consequence")]:[t("অনুমান","Predict"),t("অনুসন্ধান","Investigate"),t("ব্যাখ্যা","Explain")];
- return <section className={s.root} lang={en?"en":"bn"} data-no-translate data-bujhi-teaching data-book-id={bookId} style={{"--teaching-accent":accent||"#8d2d29"} as CSSProperties} aria-label={t("শেখার পদ্ধতি ও শিক্ষকের নোট","Learning styles and teacher’s note")}>
-  <div className={s.heading}><div><small>BUJHI · CLASS 8</small><h2>{t("কীভাবে শিখতে চাও?","Choose how you learn")}</h2><p>{entry.title}</p></div>
+ return <div className={s.standaloneNote} data-no-translate data-book-id={bookId} style={{"--teaching-accent":accent||"#8d2d29"} as CSSProperties}>
+  <div className={s.noteAction}>
    <button className={s.noteButton} type="button" aria-expanded={note} aria-controls={uid+"note"} onClick={()=>setNote(!note)}><NotebookPen size={18}/><span>Teacher’s Note</span><ChevronDown size={15} className={note?s.rotated:""}/></button>
   </div>
   {note&&<div id={uid+"note"} role="region" aria-label="Teacher’s Note">
     <TeacherNote bookId={bookId} title={title} entry={noteEntry} pdfPath={pdfPath} accent={accent} scene={noteCase.scene} prompt={noteCase.prompt} answer={noteCase.answer} caseIsWorked={noteCase.custom} chapter={practiceChapter??source.number} lessonKey={[bookId,practiceChapter??source.number,source.number].join(":")} examTip={examTip(bookId,false)} practiceHref={practiceHref}/>
   </div>}
-  <div className={s.modeGrid} aria-label={t("তিনটি পদ্ধতি","Three teaching styles")}>
-   {modes.map(({id,name,desc,Icon})=><button type="button" key={id} onClick={()=>choose(id)} aria-pressed={mode===id} aria-controls={uid+"mode"} className={s.modeButton}><Icon size={24}/><span><b>{name[en?1:0]}</b><small>{desc[en?1:0]}</small></span>{done.includes(id)?<Check size={17}/>:<ArrowRight size={16}/>}</button>)}
-  </div>
-  {mode&&<div id={uid+"mode"} className={s.lesson} data-mode={mode}>
-   <div className={s.lessonTop}><div><small>{modes.find(m=>m.id===mode)?.name[0]} · {t("ছোট শিখনযাত্রা","Mini learning path")}</small><h3>{stage===3?t("এবার নিজের ভাষায় বোঝাও","Now explain it yourself"):labels[stage]}</h3></div><button className={s.icon} type="button" aria-label={t("এই পদ্ধতি আবার শুরু","Restart this style")} onClick={()=>choose(mode)}><RotateCcw size={19}/></button></div>
-   <ol className={s.steps}>{labels.map((label,i)=><li key={label} data-current={i===stage} data-done={i<stage}><span>{i<stage?<Check size={14}/>:num(i+1)}</span>{label}</li>)}</ol>
-   {stage===3?<div className={s.completion}><Check size={25}/><p>{t("মিনি-পাঠটি শেষ। নিজে যাচাই করো, তারপর সম্পূর্ণ পাঠ ও অনুশীলন দেখো।","Mini lesson finished. Self-check your understanding, then continue with the full lesson and practice.")}</p><p><strong>{objective}</strong></p><div className={s.buttons}>{jump}<a href={practiceHref} className={s.primary}>{t("অনুশীলন","Practise")} <ArrowRight size={16}/></a></div></div>:
-    mode==="teacher"?<>
-      {stage===0?<><p className={s.lead}>{guide.summary}</p><dl className={s.terms}>{guide.terms.map(([term,meaning],i)=><div key={i}><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl><p className={s.callout}><Lightbulb size={18}/>{guide.remember}</p></>:stage===1?<><p>{c.scene}</p><p className={s.lead}>{c.prompt}</p><div className={s.callout}><strong>{t("শিক্ষকের ব্যাখ্যা","Worked explanation")}</strong><p>{c.custom?c.answer:guide.summary}</p></div></>:<><p className={s.lead}>{guide.question}</p>{field(t("উত্তর লেখো","Your answer"),response,setResponse,"teacher")}<details className={s.reveal}><summary>{t("নিজে লেখার পর নমুনা উত্তর মিলাও","Compare with the model answer after trying")}</summary><p>{guide.answer}</p></details><p>{guide.activity}</p></>}
-    </>:mode==="story"?<>
-      {stage===0?<><p className={s.tag}>{t("কাল্পনিক পরিস্থিতি","Fictional scenario")}</p><p className={s.lead}>{c.scene}</p><p>{t("চরিত্রটির জায়গায় নিজেকে ভাবো।","Imagine yourself in the character's place.")}</p>{bookId==="sahitya-kanika"&&source.number===1&&<a href="/animations/class-8/atithir-smriti/index.html" className={s.secondary}>অতিথির স্মৃতি · অ্যানিমেটেড গল্প <ArrowRight size={16}/></a>}</>:stage===1?<><p className={s.lead}>{c.prompt}</p>{field(t("তুমি কী করবে, কেন?","What would you do, and why?"),response,setResponse,"story")}</>:<><p className={s.tag}>{t("গল্পের শিক্ষা","What the story teaches")}</p>{response.trim()&&<blockquote>{response}</blockquote>}<p className={s.lead}>{c.answer}</p><p>{t("মূল পাঠের সঙ্গে যোগসূত্র:","Connection to the lesson:")} {guide.summary}</p></>}
-    </>:<>
-      {stage===0?<><p>{c.scene}</p><p className={s.lead}>{c.prompt}</p>{field(t("আগে অনুমান করো","Make a prediction first"),response,setResponse,"prediction")}</>:stage===1?<><p className={s.lead}>{guide.activity}</p>{bookId==="mathematics"&&source.number===2&&<div className={s.experiment}><strong>{t("দোকানের মডেল: ক্রয়মূল্য ৮০ টাকা","Shop model: cost ৳80")}</strong><label>{t("বিক্রয়মূল্য","Selling price")} · ৳{num(price)}<input type="range" min={40} max={160} step={5} value={price} onChange={e=>{setPrice(Number(e.target.value));setShowPrice(false)}}/></label><button type="button" className={s.secondary} onClick={()=>setShowPrice(true)}>{t("ফল যাচাই","Check the result")}</button>{showPrice&&<p aria-live="polite">{t("লাভ/ক্ষতি","Profit/loss")}: ৳{num(price-80)} · {num((price-80)/80*100)}%</p>}</div>}{jump}{field(t("যা দেখলে বা হিসাব করলে, লিখে রাখো","Record the evidence or result you found"),observation,setObservation,"observe")}</>:<><p className={s.tag}>{t("অনুমান বনাম প্রমাণ","Prediction versus evidence")}</p>{response.trim()&&<blockquote>{response}</blockquote>}{observation.trim()&&<blockquote>{observation}</blockquote>}<p className={s.lead}>{c.answer}</p><p>{guide.remember}</p><p>{t("কোন প্রমাণ তোমার ধারণা বদলেছে? নিজের ভাষায় ব্যাখ্যা করো।","Which evidence changed your idea? Explain in your own words.")}</p></>}
-    </>}
-   {stage<3&&<div className={s.buttons}><button type="button" className={s.secondary} disabled={stage===0} onClick={()=>setStage(n=>n-1)}>{t("আগের ধাপ","Back")}</button><button type="button" className={s.primary} onClick={()=>stage===2?finish():setStage(n=>n+1)}>{stage===2?t("শেষ করি","Finish"):t("পরের ধাপ","Next step")}<ArrowRight size={16}/></button></div>}
-  </div>}
- </section>;
+ </div>;
 }
