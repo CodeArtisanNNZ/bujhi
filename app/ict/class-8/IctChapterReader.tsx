@@ -5,21 +5,14 @@ import {PracticeLink} from "../../learn/class-8/practice/PracticeLink";
 
 import Link from "next/link";
 import {useEffect,useRef,useState,type CSSProperties} from "react";
-import {ArrowLeft,ArrowRight,BarChart3,Bookmark,BookmarkCheck,BookOpen,BriefcaseBusiness,CheckCircle2,ChevronLeft,ChevronRight,FileText,Flag,HeartPulse,HelpCircle,Image as ImageIcon,KeyRound,Landmark,Lightbulb,ListChecks,MessageCircleMore,Microscope,MonitorSmartphone,Radio,RotateCcw,Store,Target,Wifi,Headphones} from "lucide-react";
+import {ArrowLeft,ArrowRight,BarChart3,Bookmark,BookmarkCheck,BookOpen,BriefcaseBusiness,CheckCircle2,ChevronLeft,ChevronRight,FileText,Flag,HeartPulse,Landmark,Lightbulb,ListChecks,MessageCircleMore,Microscope,MonitorSmartphone,Radio,RotateCcw,Store,Wifi,Headphones} from "lucide-react";
 import {ictTextbookSource,type IctChapter,type IctLesson} from "../../data/class8Ict";
 import IctChapterVisual from "./IctChapterVisual";
 import styles from "./reader.module.css";
 
 const bn=(value:number)=>value.toLocaleString("bn-BD",{useGrouping:false});
 const lessonLabel=(lesson:IctLesson)=>lesson.number===lesson.endNumber?bn(lesson.number):`${bn(lesson.number)}–${bn(lesson.endNumber)}`;
-const sections=[
- {id:"summary",label:"পাঠের সারাংশ",Icon:FileText},
- {id:"concepts",label:"মূল ধারণা",Icon:KeyRound},
- {id:"examples",label:"উদাহরণ",Icon:BookOpen},
- {id:"remember",label:"মনে রাখো",Icon:Lightbulb},
- {id:"questions",label:"নিজেকে জিজ্ঞেস করো",Icon:HelpCircle},
- {id:"application",label:"চিত্র ও প্রয়োগ",Icon:ImageIcon}
-];
+const sections=[{id:"summary",label:"পাঠের সারাংশ",Icon:FileText}];
 
 type ChapterLink={number:number;title:string};
 
@@ -333,17 +326,6 @@ export default function IctChapterReader({chapter,chapters}:{chapter:IctChapter;
      {chapter.number===1&&<LessonVisualStrip lesson={active}/>}
      {grouped&&<p className={styles.groupNote}><BookOpen size={17}/>মূল বইয়ে পাঠ {lessonLabel(active)} এই একটি শিরোনামের অধীনে একসঙ্গে দেওয়া আছে।</p>}
 
-     <div className={styles.learningGrid}>
-      <section className={styles.learningCard}><h3><Target/>এই পাঠ কী শেখাবে</h3><ul>{active.outcomes.map(item=><li key={item}>{item}</li>)}</ul></section>
-      <section id="ict-remember" className={styles.learningCard}><h3><Lightbulb/>মনে রাখো</h3><p>{active.remember}</p></section>
-      <section id="ict-questions" className={styles.learningCard}><h3><HelpCircle/>নিজেকে জিজ্ঞেস করো</h3>
-       <ol className={styles.questions}>{active.questions.map((question,index)=><li key={question.prompt}><span>{bn(index+1)}</span><details><summary>{question.prompt}</summary><p>{question.answer}</p></details></li>)}</ol>
-      </section>
-     </div>
-
-     <section id="ict-concepts" className={styles.concepts}><h3><KeyRound/>মূল ধারণা</h3><dl>{active.terms.map(item=><div key={item.term}><dt>{item.term}</dt><dd>{item.meaning}</dd></div>)}</dl></section>
-     <section id="ict-examples" className={styles.example}><h3><BookOpen/>উদাহরণে বুঝি</h3><p>{active.example}</p></section>
-     <section id="ict-application" className={styles.application}><BookOpen aria-hidden="true"/><h3>বাস্তব জীবনে প্রয়োগ</h3><p>{active.activity}</p></section>
      {chapter.number===1&&<ChapterOneDigitalLab key={active.number} lesson={active}/>}
 
      <footer className={styles.lessonFooter}>
