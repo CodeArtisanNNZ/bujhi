@@ -298,3 +298,19 @@ linear-gradient(180deg,var(--paper),var(--surface));box-shadow:0 12px 30px rgba(
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
   mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
 }
+
+/* Original, accessible historical vignettes replacing emoji visual placeholders. */
+.storyVisual{min-height:145px;padding:8px;letter-spacing:normal}
+.storyIllustration{display:block;width:min(100%,440px);height:auto;max-height:180px}
+.cardIllustration{display:block;width:100%;max-width:340px;height:auto;max-height:126px;margin:8px auto 12px}
+.controlPoints article .cardIllustration{margin-top:28px}
+.bucketGrid article>span{width:77px;height:70px;background:transparent;border-radius:0}
+.bucketIllustration{display:block;width:70px;height:70px;flex:none}
+.causeExplain>div>span{flex:none;display:block}
+.famineIllustration{display:block;height:86px;width:100%;max-width:172px;margin:0 auto}
+@media(max-width:520px){
+  .storyVisual{min-height:112px;padding:6px}
+  .storyIllustration{max-height:147px}
+  .cardIllustration{max-height:132px}
+  .famineIllustration{height:96px;max-width:210px}
+}

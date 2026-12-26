@@ -6,6 +6,7 @@ import type {StudyBook} from "../../../data/class8StudyBooks";
 import QuestionBank from "../../../learn/class-8/QuestionBank";
 import {ChapterOpening,CompareUnderstand,WordDiscovery} from "./ChapterOpening";
 import {TextbookPassage} from "./TextbookPassage";
+import HistoricalIllustration from "./HistoricalIllustration";
 import {
   ArrowLeft,BookOpen,CheckCircle2,ChevronRight,CircleDollarSign,
   Compass,Crown,ExternalLink,Landmark,PauseCircle,PlayCircle,
@@ -188,9 +189,9 @@ const europeanPowers=[
 ];
 
 const causeBuckets=[
-  {id:"trade",title:"বাণিজ্য ও অর্থের দ্বন্দ্ব",icon:"৳",summary:"বাণিজ্যিক সুবিধা, শুল্ক ও রাজস্ব নিয়ে বিরোধ।"},
-  {id:"power",title:"ক্ষমতা ও কর্তৃত্বের দ্বন্দ্ব",icon:"⚖",summary:"বাংলায় শেষ সিদ্ধান্ত কার, নবাব, নাকি বিদেশি কোম্পানি?"},
-  {id:"plot",title:"অভ্যন্তরীণ ষড়যন্ত্র",icon:"◐",summary:"সিরাজের বিরোধীরা কোম্পানির সঙ্গে যুক্ত হওয়ায় তাঁর অবস্থান দুর্বল হয়।"}
+  {id:"trade",title:"বাণিজ্য ও অর্থের দ্বন্দ্ব",icon:"bucketTrade",summary:"বাণিজ্যিক সুবিধা, শুল্ক ও রাজস্ব নিয়ে বিরোধ।"},
+  {id:"power",title:"ক্ষমতা ও কর্তৃত্বের দ্বন্দ্ব",icon:"bucketPower",summary:"বাংলায় শেষ সিদ্ধান্ত কার, নবাব, নাকি বিদেশি কোম্পানি?"},
+  {id:"plot",title:"অভ্যন্তরীণ ষড়যন্ত্র",icon:"bucketPlot",summary:"সিরাজের বিরোধীরা কোম্পানির সঙ্গে যুক্ত হওয়ায় তাঁর অবস্থান দুর্বল হয়।"}
 ] as const;
 
 const palashiCauses=[
@@ -205,15 +206,15 @@ const palashiCauses=[
 ] as const;
 
 const palashiBlocks=[
-  {title:"ইংরেজরা তখন কারা?",tag:"বণিক",text:"শুরুতে ইংরেজ ইস্ট ইন্ডিয়া কোম্পানি বাংলার শাসক নয়, তারা মূলত ব্যবসায়ী।",visual:"🚢  →  📦"},
-  {title:"ব্যবসা বড় হতে থাকে",tag:"বাণিজ্য",text:"বাংলার রেশম, মিহি কাপড় ও অন্যান্য মূল্যবান পণ্যের ব্যবসা বাড়ার সঙ্গে কোম্পানির প্রভাবও বাড়ে।",visual:"📦  📦  📦"},
-  {title:"বাণিজ্য নিয়ে বিরোধ",tag:"অর্থ",text:"বিশেষ বাণিজ্যিক সুবিধা ও রাজস্বের প্রশ্নে নবাবি প্রশাসন ও কোম্পানির দ্বন্দ্ব তীব্র হয়।",visual:"৳  ↔  ⚖"},
-  {title:"কে সিদ্ধান্ত নেবে?",tag:"কর্তৃত্ব",text:"নবাব চাইছেন বাংলায় তাঁর আইন ও কর্তৃত্ব চলুক; কোম্পানি নিজের স্বাধীন ক্ষমতা বাড়াচ্ছে।",visual:"👑  ↔  🏰"},
-  {title:"বিরোধ থেকে সংঘর্ষ",tag:"সংঘর্ষ",text:"বাণিজ্যিক ও রাজনৈতিক দ্বন্দ্ব ধীরে ধীরে সামরিক সংঘর্ষের দিকে যায়।",visual:"⚖  →  ⚔"},
-  {title:"ভেতরের ষড়যন্ত্র",tag:"ভাঙন",text:"সিরাজের বিরোধী অংশের সঙ্গে কোম্পানির গোপন যোগাযোগ তাঁর অবস্থান দুর্বল করে।",visual:"👥  →  ◐"},
-  {title:"পলাশীর যুদ্ধ",tag:"২৩ জুন ১৭৫৭",text:"পলাশীতে যুদ্ধ হয়। বাহিনীর ভেতরের নিষ্ক্রিয়তা ও ষড়যন্ত্রের মধ্যে সিরাজ পরাজিত হন।",visual:"⚔  ১৭৫৭  ⚔"},
-  {title:"আসল পরিবর্তন",tag:"Turning point",text:"কোম্পানি আর শুধু বণিক থাকল না, বাংলার রাজনীতিতে প্রধান নিয়ামক শক্তি হয়ে ওঠার পথ খুলে গেল।",visual:"💼  →  🏛"}
-];
+  {title:"ইংরেজরা তখন কারা?",tag:"বণিক",text:"শুরুতে ইংরেজ ইস্ট ইন্ডিয়া কোম্পানি বাংলার শাসক নয়, তারা মূলত ব্যবসায়ী।",visual:"tradeArrival"},
+  {title:"ব্যবসা বড় হতে থাকে",tag:"বাণিজ্য",text:"বাংলার রেশম, মিহি কাপড় ও অন্যান্য মূল্যবান পণ্যের ব্যবসা বাড়ার সঙ্গে কোম্পানির প্রভাবও বাড়ে।",visual:"tradeGrowth"},
+  {title:"বাণিজ্য নিয়ে বিরোধ",tag:"অর্থ",text:"বিশেষ বাণিজ্যিক সুবিধা ও রাজস্বের প্রশ্নে নবাবি প্রশাসন ও কোম্পানির দ্বন্দ্ব তীব্র হয়।",visual:"tradeDispute"},
+  {title:"কে সিদ্ধান্ত নেবে?",tag:"কর্তৃত্ব",text:"নবাব চাইছেন বাংলায় তাঁর আইন ও কর্তৃত্ব চলুক; কোম্পানি নিজের স্বাধীন ক্ষমতা বাড়াচ্ছে।",visual:"authority"},
+  {title:"বিরোধ থেকে সংঘর্ষ",tag:"সংঘর্ষ",text:"বাণিজ্যিক ও রাজনৈতিক দ্বন্দ্ব ধীরে ধীরে সামরিক সংঘর্ষের দিকে যায়।",visual:"conflict"},
+  {title:"ভেতরের ষড়যন্ত্র",tag:"ভাঙন",text:"সিরাজের বিরোধী অংশের সঙ্গে কোম্পানির গোপন যোগাযোগ তাঁর অবস্থান দুর্বল করে।",visual:"conspiracy"},
+  {title:"পলাশীর যুদ্ধ",tag:"২৩ জুন ১৭৫৭",text:"পলাশীতে যুদ্ধ হয়। বাহিনীর ভেতরের নিষ্ক্রিয়তা ও ষড়যন্ত্রের মধ্যে সিরাজ পরাজিত হন।",visual:"palashi"},
+  {title:"আসল পরিবর্তন",tag:"Turning point",text:"কোম্পানি আর শুধু বণিক থাকল না, বাংলার রাজনীতিতে প্রধান নিয়ামক শক্তি হয়ে ওঠার পথ খুলে গেল।",visual:"shift"}
+] as const;
 
 
 const dualTimeline=[
@@ -286,11 +287,11 @@ const crownPeople:Person[]=[
 ];
 
 const colonialControlPoints=[
-  {n:"১",title:"ভূমি ও রাজস্ব",text:"রাজস্বব্যবস্থা ঔপনিবেশিক প্রশাসনের নিয়ন্ত্রণে কেন্দ্রীভূত হয়।",harm:"কৃষক ও প্রজাদের ওপর রাজস্বচাপ শাসনের প্রধান অর্থনৈতিক ভিত্তি হয়ে ওঠে।",visual:"🌾 → ৳ → 🏛"},
-  {n:"২",title:"চিরস্থায়ী বন্দোবস্ত · ১৭৯৩",text:"ব্রিটিশদের অনুগত ও রাজস্ব-দায়ী জমিদার শ্রেণিকে শক্তিশালী করা হয়।",harm:"চাষির শ্রম ও জমির ওপর নির্ভর করেও রাজস্বব্যবস্থায় কৃষক ছিল দুর্বল পক্ষ।",visual:"কৃষক → জমিদার → ঔপনিবেশিক রাজস্ব"},
-  {n:"৩",title:"রাষ্ট্র ও প্রশাসনে কর্তৃত্ব",text:"আইন, বিচার, রাজস্ব ও প্রশাসনিক দপ্তরে ইংরেজ নিয়ন্ত্রণ সুসংহত করা হয়।",harm:"নিজেদের দেশের রাজনৈতিক সিদ্ধান্তে স্থানীয় মানুষের কর্তৃত্ব সীমিত থাকে।",visual:"⚖ + ৳ + 🏛 = CONTROL"},
-  {n:"৪",title:"মুর্শিদাবাদ → কলকাতা",text:"প্রশাসনিক দপ্তর, শিক্ষা ও বাণিজ্যিক প্রতিষ্ঠান কলকাতাকেন্দ্রিক করা হয়।",harm:"ক্ষমতার কেন্দ্র এমন শহরে সরতে থাকে যেখানে ঔপনিবেশিক প্রশাসনের নিয়ন্ত্রণ সবচেয়ে শক্তিশালী ছিল।",visual:"মুর্শিদাবাদ → কলকাতা"}
-];
+  {n:"১",title:"ভূমি ও রাজস্ব",text:"রাজস্বব্যবস্থা ঔপনিবেশিক প্রশাসনের নিয়ন্ত্রণে কেন্দ্রীভূত হয়।",harm:"কৃষক ও প্রজাদের ওপর রাজস্বচাপ শাসনের প্রধান অর্থনৈতিক ভিত্তি হয়ে ওঠে।",visual:"revenue"},
+  {n:"২",title:"চিরস্থায়ী বন্দোবস্ত · ১৭৯৩",text:"ব্রিটিশদের অনুগত ও রাজস্ব-দায়ী জমিদার শ্রেণিকে শক্তিশালী করা হয়।",harm:"চাষির শ্রম ও জমির ওপর নির্ভর করেও রাজস্বব্যবস্থায় কৃষক ছিল দুর্বল পক্ষ।",visual:"landRevenue"},
+  {n:"৩",title:"রাষ্ট্র ও প্রশাসনে কর্তৃত্ব",text:"আইন, বিচার, রাজস্ব ও প্রশাসনিক দপ্তরে ইংরেজ নিয়ন্ত্রণ সুসংহত করা হয়।",harm:"নিজেদের দেশের রাজনৈতিক সিদ্ধান্তে স্থানীয় মানুষের কর্তৃত্ব সীমিত থাকে।",visual:"control"},
+  {n:"৪",title:"মুর্শিদাবাদ → কলকাতা",text:"প্রশাসনিক দপ্তর, শিক্ষা ও বাণিজ্যিক প্রতিষ্ঠান কলকাতাকেন্দ্রিক করা হয়।",harm:"ক্ষমতার কেন্দ্র এমন শহরে সরতে থাকে যেখানে ঔপনিবেশিক প্রশাসনের নিয়ন্ত্রণ সবচেয়ে শক্তিশালী ছিল।",visual:"capital"}
+] as const;
 
 const crownTimeline=[
   {year:"১৮৫৭",title:"সিপাহি বিদ্রোহ",text:"বিভিন্ন ব্যারাকে বিদ্রোহ ছড়িয়ে পড়ে; ব্রিটিশ বাহিনী কঠোরভাবে তা দমন করে।"},
@@ -300,12 +301,12 @@ const crownTimeline=[
 ];
 
 const crownHarms=[
-  {title:"কৃষক সংখ্যাগরিষ্ঠ, জমিদার অল্প কিন্তু শক্তিশালী",text:"সমাজে বিপুল কৃষক জনগোষ্ঠীর বিপরীতে সুবিধাপ্রাপ্ত জমিদার শ্রেণি ছিল তুলনামূলকভাবে ছোট কিন্তু ক্ষমতাশালী।",visual:"🌾🌾🌾🌾  ↔  🏠"},
-  {title:"কৃষি ও তাঁতশিল্পের দুর্বলতা",text:"পাঠ্যবই বাংলার কৃষি ও এককালের সমৃদ্ধ তাঁতশিল্পকে ঔপনিবেশিক অর্থনীতির চাপে গভীরভাবে দুর্বল হয়ে পড়ার কথা তুলে ধরে।",visual:"🧵 ↓   🌾 চাপের মধ্যে"},
-  {title:"স্থানীয় শিল্প ও বণিকগোষ্ঠীর সীমাবদ্ধতা",text:"স্থানীয় কুটির ও ক্ষুদ্র শিল্প এবং সংগঠিত বণিকশক্তি ঔপনিবেশিক অর্থনৈতিক কাঠামোয় শক্তিশালী ভিত্তি গড়ে তুলতে পারেনি।",visual:"🏪 ↓   🏭 বাইরে"},
-  {title:"নারী ও মধ্যবিত্তের সীমিত অগ্রগতি",text:"সামাজিক বাধা ও সীমিত সুযোগের কারণে নারীসমাজ পিছিয়ে ছিল এবং মধ্যবিত্ত সমাজও দীর্ঘ সময় দুর্বল ছিল।",visual:"সুযোগ কম → অংশগ্রহণ কম"},
-  {title:"ধনী সাম্রাজ্য, দরিদ্র উপনিবেশ",text:"ব্রিটেন শিল্প ও সাম্রাজ্যিক সম্পদে দ্রুত সমৃদ্ধ হচ্ছিল, অথচ ভারত ছিল তার উপনিবেশ এবং সম্পদ আহরণের ক্ষেত্র।",visual:"উপনিবেশের সম্পদ → সাম্রাজ্য"}
-];
+  {title:"কৃষক সংখ্যাগরিষ্ঠ, জমিদার অল্প কিন্তু শক্তিশালী",text:"সমাজে বিপুল কৃষক জনগোষ্ঠীর বিপরীতে সুবিধাপ্রাপ্ত জমিদার শ্রেণি ছিল তুলনামূলকভাবে ছোট কিন্তু ক্ষমতাশালী।",visual:"inequality"},
+  {title:"কৃষি ও তাঁতশিল্পের দুর্বলতা",text:"পাঠ্যবই বাংলার কৃষি ও এককালের সমৃদ্ধ তাঁতশিল্পকে ঔপনিবেশিক অর্থনীতির চাপে গভীরভাবে দুর্বল হয়ে পড়ার কথা তুলে ধরে।",visual:"agricultureWeaving"},
+  {title:"স্থানীয় শিল্প ও বণিকগোষ্ঠীর সীমাবদ্ধতা",text:"স্থানীয় কুটির ও ক্ষুদ্র শিল্প এবং সংগঠিত বণিকশক্তি ঔপনিবেশিক অর্থনৈতিক কাঠামোয় শক্তিশালী ভিত্তি গড়ে তুলতে পারেনি।",visual:"industry"},
+  {title:"নারী ও মধ্যবিত্তের সীমিত অগ্রগতি",text:"সামাজিক বাধা ও সীমিত সুযোগের কারণে নারীসমাজ পিছিয়ে ছিল এবং মধ্যবিত্ত সমাজও দীর্ঘ সময় দুর্বল ছিল।",visual:"participation"},
+  {title:"ধনী সাম্রাজ্য, দরিদ্র উপনিবেশ",text:"ব্রিটেন শিল্প ও সাম্রাজ্যিক সম্পদে দ্রুত সমৃদ্ধ হচ্ছিল, অথচ ভারত ছিল তার উপনিবেশ এবং সম্পদ আহরণের ক্ষেত্র।",visual:"empire"}
+] as const;
 
 
 const awakeningTimeline=[
@@ -1008,7 +1009,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <TextbookPassage part="palashi" pdfPath={book.pdfPath}/>
 
         <div className={styles.bucketGrid}>
-          {causeBuckets.map(bucket=><article key={bucket.id}><span>{bucket.icon}</span><small>CAUSE BUCKET</small><strong>{bucket.title}</strong><p>{bucket.summary}</p></article>)}
+          {causeBuckets.map(bucket=><article key={bucket.id}><span><HistoricalIllustration name={bucket.icon} className={styles.bucketIllustration}/></span><small>CAUSE BUCKET</small><strong>{bucket.title}</strong><p>{bucket.summary}</p></article>)}
         </div>
 
         <div className={styles.causeBoard}>
@@ -1017,7 +1018,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           </div>
           <article className={styles.causeExplain}>
             <small>{activeBucket.title}</small><h3>{activeCause.n}. {activeCause.title}</h3><p>{activeCause.simple}</p>
-            <div><span>{activeBucket.icon}</span><b>{activeBucket.summary}</b></div>
+            <div><span><HistoricalIllustration name={activeBucket.icon} className={styles.bucketIllustration}/></span><b>{activeBucket.summary}</b></div>
           </article>
         </div>
 
@@ -1037,7 +1038,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <article key={palashiStep} className={styles.storyCard}>
             <small>BLOCK {palashiStep+1} · {palashiBlocks[palashiStep].tag}</small>
             <h3>{palashiBlocks[palashiStep].title}</h3>
-            <div className={styles.storyVisual}>{palashiBlocks[palashiStep].visual}</div>
+            <div className={styles.storyVisual}><HistoricalIllustration name={palashiBlocks[palashiStep].visual} className={styles.storyIllustration}/></div>
             <p>{palashiBlocks[palashiStep].text}</p>
             <div className={styles.storyControls}>
               <button disabled={palashiStep===0} onClick={()=>{setPlaying(false);setPalashiStep(v=>Math.max(0,v-1))}}>← আগের</button>
@@ -1104,13 +1105,13 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
         <div className={styles.famineView}>
-          <article><span>🌧️✕</span><strong>পর পর অনাবৃষ্টি</strong><p>পানির অভাব ও খরা</p></article>
+          <article><HistoricalIllustration name="drought" className={styles.famineIllustration}/><strong>পর পর অনাবৃষ্টি</strong><p>পানির অভাব ও খরা</p></article>
           <ChevronRight/>
-          <article><span>🌾↓</span><strong>ফসলের ক্ষতি</strong><p>খাদ্যের প্রাপ্যতা কমে</p></article>
+          <article><HistoricalIllustration name="cropLoss" className={styles.famineIllustration}/><strong>ফসলের ক্ষতি</strong><p>খাদ্যের প্রাপ্যতা কমে</p></article>
           <ChevronRight/>
-          <article><span>৳</span><strong>রাজস্বচাপ বহাল</strong><p>সংকটের সময়ও করের বোঝা কমেনি</p></article>
+          <article><HistoricalIllustration name="taxBurden" className={styles.famineIllustration}/><strong>রাজস্বচাপ বহাল</strong><p>সংকটের সময়ও করের বোঝা কমেনি</p></article>
           <ChevronRight/>
-          <article><span>১৭৭০</span><strong>ছিয়াত্তরের মন্বন্তর</strong><p>পাঠ্যবই অনুযায়ী বাংলার প্রায় এক-তৃতীয়াংশ মানুষের মৃত্যু ঘটে</p></article>
+          <article><HistoricalIllustration name="famine" className={styles.famineIllustration}/><strong>ছিয়াত্তরের মন্বন্তর</strong><p>পাঠ্যবই অনুযায়ী বাংলার প্রায় এক-তৃতীয়াংশ মানুষের মৃত্যু ঘটে</p></article>
         </div>
 
         <div className={styles.memoryLine}>
@@ -1137,7 +1138,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
         <div className={styles.controlPoints}>
           <div className={styles.sectionMini}><small>৪টি মূল পয়েন্ট</small><h3>কীভাবে ঔপনিবেশিক নিয়ন্ত্রণ স্থায়ী কাঠামো পেল?</h3></div>
-          <div>{colonialControlPoints.map(item=><article key={item.n}><b>{item.n}</b><small>{item.visual}</small><h3>{item.title}</h3><p>{item.text}</p><strong>ক্ষতির দিক: {item.harm}</strong></article>)}</div>
+          <div>{colonialControlPoints.map(item=><article key={item.n}><b>{item.n}</b><HistoricalIllustration name={item.visual} className={styles.cardIllustration}/><h3>{item.title}</h3><p>{item.text}</p><strong>ক্ষতির দিক: {item.harm}</strong></article>)}</div>
         </div>
       </section>
 
@@ -1162,7 +1163,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
         <div className={styles.impactWall}>
           <div className={styles.sectionMini}><small>DOCUMENTED HARMS</small><h3>১৮৫৮ থেকে ১৯৪৭: সমাজ ও অর্থনীতিতে যে ক্ষতিগুলো স্পষ্ট</h3></div>
-          <div>{crownHarms.map((item,i)=><article key={item.title}><b>{String(i+1).padStart(2,"0")}</b><small>{item.visual}</small><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+          <div>{crownHarms.map((item,i)=><article key={item.title}><b>{String(i+1).padStart(2,"0")}</b><HistoricalIllustration name={item.visual} className={styles.cardIllustration}/><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
         </div>
 
         <div className={styles.infrastructureLens}>
