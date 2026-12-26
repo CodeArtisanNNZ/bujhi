@@ -326,3 +326,11 @@ linear-gradient(180deg,var(--paper),var(--surface));box-shadow:0 12px 30px rgba(
  .famineIllustration .archivalImageLink{height:112px}
  .causeExplain>div>span{flex-basis:110px}
 }
+
+/* Guided work cards expand only the selected task; native buttons support touch and keyboard. */
+.taskOverview button{position:relative;padding-right:35px}
+.taskOverview button[aria-expanded="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.taskOverview button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.taskExpandIcon{position:absolute;right:12px;top:17px;width:18px;height:18px;color:var(--red);transform:rotate(90deg)}
+.taskOverview button[aria-expanded="true"] .taskExpandIcon{transform:rotate(-90deg)}
+.chapterTaskCard[hidden]{display:none!important}

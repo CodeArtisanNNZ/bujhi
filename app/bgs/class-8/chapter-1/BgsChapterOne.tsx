@@ -850,6 +850,12 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
   const[selectedRevolutionary,setSelectedRevolutionary]=useState(0);
   const[selectedLahoreStep,setSelectedLahoreStep]=useState(0);
   const[selectedLahorePerson,setSelectedLahorePerson]=useState(0);
+  const[activeTask,setActiveTask]=useState<string|null>(null);
+  useEffect(()=>{
+    if(activeTask===null)return;
+    const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(`chapter-task-${activeTask}`)?.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"nearest"});
+  },[activeTask]);
 
   useEffect(()=>{
     void (async()=>{
@@ -928,12 +934,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <p>কিন্তু যখন <b>ক্ষমতা + অর্থনীতি + সিদ্ধান্ত গ্রহণের অধিকার</b> বাইরের শক্তির হাতে যেতে থাকে, তখন উপনিবেশিক শাসনের দিকে পরিবর্তন ঘটে।</p>
         </div>
 
-        <div className={styles.process}>
-          <h3>Colonization-কে একটি process হিসেবে দেখো</h3>
-          <div className={styles.processTrack}>
-            {["যোগাযোগ / আগমন","বাণিজ্যিক উপস্থিতি","প্রভাব বৃদ্ধি","রাজনীতিতে হস্তক্ষেপ","সামরিক / রাজনৈতিক ক্ষমতা","প্রশাসন ও রাজস্ব নিয়ন্ত্রণ","উপনিবেশিক শাসন"].map((x,i)=><div key={x}><span>{i+1}</span><strong>{x}</strong>{i<6&&<ChevronRight/>}</div>)}
-          </div>
-        </div>
+
       </section>
 
       <section id="background" className={styles.panel}>
@@ -1066,11 +1067,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.sectionTitle}><span>পাঠ ৪ · ঔপনিবেশিক শাসন ও শোষণ</span><h2>দ্বৈত শাসন: ক্ষমতা একদিকে, দায়িত্ব আরেকদিকে</h2></div>
         <TextbookPassage part="exploitation" pdfPath={book.pdfPath}/>
 
-        <div className={styles.dualHook}>
-          <article><small>নবাব</small><Crown/><h3>দায়িত্ব আছে</h3><p>শাসন ও বিচার বিভাগের দায়িত্ব</p><strong>কিন্তু প্রয়োজনীয় অর্থনৈতিক ক্ষমতা সীমিত</strong></article>
-          <div className={styles.dualEquals}><span>≠</span><b>দ্বৈত শাসন</b><small>ক্ষমতা ও দায়িত্ব বিচ্ছিন্ন</small></div>
-          <article><small>East India Company</small><CircleDollarSign/><h3>ক্ষমতা আছে</h3><p>রাজস্ব আদায় ও প্রতিরক্ষার ক্ষমতা</p><strong>কিন্তু মানুষের দৈনন্দিন শাসনের দায় সরাসরি নেয় না</strong></article>
-        </div>
 
         <div className={styles.dualFormula}>
           <strong>সবচেয়ে সহজ ভাষায়</strong>
@@ -1119,11 +1115,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <p><b>এই ভয়াবহ দুর্ভিক্ষটি ১১৭৬ বঙ্গাব্দে (১৭৭০ খ্রিস্টাব্দ) ঘটেছিল। ১১৭৬-এর শেষ দুই অঙ্ক “৭৬” বা “ছিয়াত্তর” থেকেই এর নাম হয়েছে “ছিয়াত্তরের মন্বন্তর”।</b></p>
         </div>
 
-        <div className={styles.responsibilityTest}>
-          <div><small>INTERACTIVE IDEA</small><h3>“সমস্যা হলে কার কাছে যাবে?”</h3></div>
-          <article><Crown/><strong>নবাবের কাছে গেলে</strong><p>প্রশাসনিক দায় আছে, কিন্তু রাজস্ব ও বাস্তব ক্ষমতার বড় অংশ কোম্পানির হাতে।</p></article>
-          <article><CircleDollarSign/><strong>কোম্পানির কাছে গেলে</strong><p>অর্থ ও প্রতিরক্ষার ক্ষমতা আছে, কিন্তু সাধারণ মানুষের দৈনন্দিন প্রশাসনের দায় থেকে দূরে থাকে।</p></article>
-        </div>
 
         <div className={styles.governorSection}>
           <div className={styles.sectionMini}><small>নাম + মুখ + একটি মূল কাজ</small><h3>উল্লেখযোগ্য গভর্নর জেনারেল</h3></div>
@@ -1146,11 +1137,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.sectionTitle}><span>পাঠ ৫ · বাংলায় ব্রিটিশ শাসন · ১৮৫৮ থেকে ১৯৪৭</span><h2>কোম্পানি গেল, ঔপনিবেশিক নিয়ন্ত্রণ গেল না</h2></div>
         <TextbookPassage part="crown" pdfPath={book.pdfPath}/>
 
-        <div className={styles.crownSwitch}>
-          <article><small>১৮৫৮-এর আগে</small><Store/><h3>East India Company</h3><p>বাণিজ্যিক কোম্পানি হয়েও রাষ্ট্রীয় ক্ষমতা চালায়</p></article>
-          <ChevronRight/>
-          <article><small>১৮৫৮-এর পরে</small><Crown/><h3>British Crown</h3><p>ভারতের শাসন সরাসরি ব্রিটিশ সরকারের হাতে যায়</p></article>
-        </div>
 
         <div className={styles.crownTimeline}>
           {crownTimeline.map(item=><article key={item.year}><b>{item.year}</b><strong>{item.title}</strong><p>{item.text}</p></article>)}
@@ -1223,11 +1209,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           </div>
         </div>
 
-        <div className={styles.nationalismBuilder}>
-          <div><small>HOW NATIONAL CONSCIOUSNESS GROWS</small><h3>জাতীয়তাবাদী চেতনা হঠাৎ তৈরি হয়নি</h3></div>
-          <div><span>শিক্ষা</span><ChevronRight/><span>মুদ্রণ ও সংবাদ</span><ChevronRight/><span>সমাজসংস্কার</span><ChevronRight/><span>সাহিত্য ও সংস্কৃতি</span><ChevronRight/><span>অধিকার সচেতনতা</span><ChevronRight/><strong>জাতীয়তাবাদী চেতনা</strong></div>
-          <p>এই chain-এ রামমোহন থেকে বিদ্যাসাগরের সমাজসংস্কার, ডিরোজিওর মুক্তচিন্তা, আবদুল লতিফ থেকে আমীর আলীর শিক্ষাজাগরণ এবং বঙ্কিম থেকে মাইকেল থেকে রবীন্দ্রনাথ থেকে শরৎচন্দ্র থেকে মীর মশাররফ থেকে নজরুলের সাহিত্যিক অবদান একে অপরের সঙ্গে যুক্ত হয়ে বৃহত্তর সামাজিক ও রাজনৈতিক সচেতনতার পরিবেশ তৈরি করে।</p>
-        </div>
+
       </section>
 
       <section id="movement" className={styles.panel}>
@@ -1242,11 +1224,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><small>{curzonPerson.period}</small><h3>{curzonPerson.name}</h3><p>{curzonPerson.action}</p><strong>{curzonPerson.significance}</strong></div>
         </div>
 
-        <div className={styles.partitionPerspectives}>
-          <article><small>সরকারি যুক্তি</small><h3>“প্রশাসন সহজ করা”</h3><p>বাংলা প্রদেশ খুব বড়, এটি ভাগ করলে শাসন ও প্রশাসন সহজ হবে, এমন যুক্তি ব্রিটিশ সরকার দেয়।</p></article>
-          <div><span>VS</span></div>
-          <article><small>পাঠ্যবইয়ের রাজনৈতিক ব্যাখ্যা</small><h3>“ভাগ করো, শাসন করো”</h3><p>পাঠ্যবই বঙ্গভঙ্গকে ক্রমবর্ধমান ব্রিটিশবিরোধী জাতীয়তাবাদকে বিভক্ত ও দুর্বল করার কৌশল হিসেবেও ব্যাখ্যা করে।</p></article>
-        </div>
 
         <div className={styles.sectionMini}><small>YEAR-WISE POLITICAL TIMELINE</small><h3>বঙ্গভঙ্গ ও রাজনৈতিক আন্দোলনের সময়রেখা</h3></div>
         <div className={styles.movementTimeline}>
@@ -1428,11 +1405,11 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
         <div className={styles.taskOverview}>
-          {chapterTasks.map(task=><button key={task.n} onClick={()=>document.getElementById(`chapter-task-${task.n}`)?.scrollIntoView({behavior:"smooth",block:"center"})}><b>কাজ-{task.n}</b><span>{task.lesson}</span><strong>{task.question}</strong></button>)}
+          {chapterTasks.map(task=><button type="button" key={task.n} id={`chapter-task-trigger-${task.n}`} aria-expanded={activeTask===task.n} aria-controls={`chapter-task-${task.n}`} onClick={()=>setActiveTask(current=>current===task.n?null:task.n)}><b>কাজ-{task.n}</b><span>{task.lesson}</span><strong>{task.question}</strong><ChevronRight className={styles.taskExpandIcon} aria-hidden="true"/></button>)}
         </div>
 
         <div className={styles.chapterTasks}>
-          {chapterTasks.map(task=><article key={task.n} id={`chapter-task-${task.n}`} className={styles.chapterTaskCard}>
+          {chapterTasks.map(task=><article key={task.n} id={`chapter-task-${task.n}`} aria-labelledby={`chapter-task-trigger-${task.n}`} hidden={activeTask!==task.n} className={styles.chapterTaskCard}>
             <header><div><small>{task.lesson}</small><h3>কাজ-{task.n}: {task.question}</h3></div><span>{task.n}</span></header>
 
             <div className={styles.taskInstructions}>
