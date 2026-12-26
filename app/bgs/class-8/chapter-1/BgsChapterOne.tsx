@@ -1160,18 +1160,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><small>প্রথম ভাইসরয়</small><h3>{crownPeople[0].name}</h3><p>{crownPeople[0].action}</p><strong>{crownPeople[0].significance}</strong></div>
         </div>
 
-        <div className={styles.controlDoors}>
-          <div className={styles.sectionMini}><small>WHO CONTROLS THE COUNTRY?</small><h3>চারটি দরজা, একই ঔপনিবেশিক কর্তৃত্ব</h3></div>
-          <div>
-            {[
-              ["🏛","প্রশাসন","গুরুত্বপূর্ণ দপ্তর ও সিদ্ধান্তের চূড়ান্ত নিয়ন্ত্রণ ব্রিটিশ শাসনের হাতে।"],
-              ["⚖","আইন ও বিচার","আইনপরিষদ তৈরি হলেও শুরুতে তা নির্বাচিত গণপ্রতিনিধিত্বের প্রতিষ্ঠান ছিল না; ব্রিটিশ কর্তৃত্ব বহাল ছিল।"],
-              ["৳","রাজস্ব","ভূমি ও রাজস্বব্যবস্থা ছিল ঔপনিবেশিক রাষ্ট্রের আয়ের প্রধান ভিত্তি।"],
-              ["🛡","রাষ্ট্রীয় শক্তি","সেনা ও প্রশাসনিক শক্তি ব্রিটিশ শাসন টিকিয়ে রাখে।"]
-            ].map(([icon,title,text])=><article key={title}><span>{icon}</span><strong>{title}</strong><p>{text}</p></article>)}
-          </div>
-        </div>
-
         <div className={styles.impactWall}>
           <div className={styles.sectionMini}><small>DOCUMENTED HARMS</small><h3>১৮৫৮ থেকে ১৯৪৭: সমাজ ও অর্থনীতিতে যে ক্ষতিগুলো স্পষ্ট</h3></div>
           <div>{crownHarms.map((item,i)=><article key={item.title}><b>{String(i+1).padStart(2,"0")}</b><small>{item.visual}</small><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
