@@ -164,17 +164,17 @@
 .dignifiedPortrait{padding:3px;border-radius:12px;background:linear-gradient(135deg,#73523f,#c8a688,#7e5d48)}
 .sparkleBadge{position:absolute;left:4px;right:4px;bottom:4px;display:flex;align-items:center;justify-content:center;gap:3px;padding:3px 5px;border-radius:999px;background:#38291dcc;color:#f9df8c;font-size:7px;font-weight:900;backdrop-filter:blur(4px)}
 .sparkleBadge svg{width:10px;height:10px}
-.revolutionaryFocus{display:grid;grid-template-columns:280px 1fr;gap:22px;margin-top:14px;padding:20px;border-radius:17px;background:#3c2b23;color:#fff6e9;border:1px solid #5d4235}
-.revolutionaryFocusMartyr{background:radial-gradient(circle at 12% 25%,#6f542b 0,#3c2b23 38%,#31231d 100%);border-color:#c39a4e;box-shadow:inset 0 0 0 1px #f2da8b22,0 12px 35px #68461118}
+.revolutionaryFocus{display:grid;grid-template-columns:280px 1fr;gap:22px;margin-top:14px;padding:20px;border-radius:17px;background:var(--paper);background:color-mix(in srgb,var(--paper) 68%,var(--surface) 32%);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 16px #241c1808}
+.revolutionaryFocusMartyr{border-color:color-mix(in srgb,var(--line) 72%,#b49a69 28%)}
 .goldenPortraitLarge,.dignifiedPortraitLarge{position:relative;align-self:stretch;min-height:340px;display:flex;align-items:stretch;justify-content:stretch;border-radius:15px;padding:5px}
-.goldenPortraitLarge{background:linear-gradient(135deg,#755216,#d9b34e,#fff0aa,#a07722,#f0d77a);box-shadow:0 0 28px #e4bd5840}
-.goldenPortraitLarge:before,.goldenPortraitLarge:after{position:absolute;z-index:5;color:#f0d36e;text-shadow:0 0 12px #fff1a6;animation:tributeTwinkle 2.4s ease-in-out infinite}.goldenPortraitLarge:before{content:"✦";right:10px;top:7px;font-size:25px}.goldenPortraitLarge:after{content:"✧";left:8px;bottom:11px;font-size:19px;animation-delay:.9s}
-.dignifiedPortraitLarge{background:linear-gradient(135deg,#6f5140,#b68f72,#6e4f3d)}
+.goldenPortraitLarge{background:#bc9d68;box-shadow:none}
+.goldenPortraitLarge:before,.goldenPortraitLarge:after{display:none}.goldenPortraitLarge:before{content:"✦";right:10px;top:7px;font-size:25px}.goldenPortraitLarge:after{content:"✧";left:8px;bottom:11px;font-size:19px;animation-delay:.9s}
+.dignifiedPortraitLarge{background:var(--line)}
 .goldenPortraitLarge .portraitLarge,.dignifiedPortraitLarge .portraitLarge{width:100%;height:100%;min-height:328px;margin:0}
-.memorialRibbon{position:absolute;left:18px;right:18px;bottom:16px;z-index:4;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:999px;background:#3d2c1ee8;color:#f9df87;border:1px solid #dfbd64;font-size:10px;font-weight:900;box-shadow:0 4px 16px #0004}
+.memorialRibbon{position:absolute;left:18px;right:18px;bottom:16px;z-index:4;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:999px;background:var(--paper);color:var(--red);border:1px solid var(--line);font-size:10px;font-weight:800;box-shadow:0 3px 9px #241c181a}
 .memorialRibbon svg{width:14px}
-.revolutionaryFocus>div:last-child{align-self:center}.revolutionaryFocus>div:last-child>small{color:#efc778;font-weight:900}.revolutionaryFocus h3{margin:4px 0;font:700 32px Georgia,"Bujhi Bangla",serif}.revolutionaryFocus .identity{color:#efc9ae}
-.revolutionaryFocus dl{margin:12px 0}.revolutionaryFocus dl>div{padding:11px 0;border-top:1px solid #ffffff1c}.revolutionaryFocus dt{color:#efc778;font-size:9px;font-weight:900;text-transform:uppercase}.revolutionaryFocus dd{margin:4px 0 0;color:#eaded4}
+.revolutionaryFocus>div:last-child{align-self:center}.revolutionaryFocus>div:last-child>small{color:var(--red);font-weight:800}.revolutionaryFocus h3{margin:4px 0;font:700 32px Georgia,"Bujhi Bangla",serif}.revolutionaryFocus .identity{color:var(--muted)}
+.revolutionaryFocus dl{margin:12px 0}.revolutionaryFocus dl>div{padding:11px 0;border-top:1px solid var(--line)}.revolutionaryFocus dt{color:var(--red);font-size:10px;font-weight:800;text-transform:uppercase}.revolutionaryFocus dd{margin:4px 0 0;color:var(--ink)}
 .respectLine{margin:13px 0 0;padding:13px 15px;border-left:4px solid #e0b84e;border-radius:0 10px 10px 0;background:rgba(var(--surface-rgb),0.051);color:#f7e7c2;font:700 14px/1.55 Georgia,"Bujhi Bangla",serif}
 .revolutionaryOrgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.revolutionaryOrgs article{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.revolutionaryOrgs article small{color:var(--red);font-size:9px;font-weight:900}.revolutionaryOrgs article h3{font:700 20px Georgia,"Bujhi Bangla",serif;margin:5px 0}.revolutionaryOrgs article p{margin:0;color:var(--muted)}
 .patriotismPanel{display:block;margin-top:16px;padding:22px 24px;border-radius:16px;background:linear-gradient(135deg,#8f621c,#b9862e 35%,#5b3b15 100%);color:#fff8e6;box-shadow:0 10px 28px #8a5d1f20;overflow:hidden}.patriotismPanel>div{width:100%;min-width:0;max-width:100%}
