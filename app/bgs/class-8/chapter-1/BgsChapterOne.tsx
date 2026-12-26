@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {mountLessonStack} from "./lessonStack";
+import {mountLessonReveal} from "./lessonReveal";
 import type {StudyBook} from "../../../data/class8StudyBooks";
 import QuestionBank from "../../../learn/class-8/QuestionBank";
 import {ChapterOpening,CompareUnderstand,WordDiscovery} from "./ChapterOpening";
@@ -832,11 +832,9 @@ function Portrait({person,large=false}:{person:Person;large?:boolean}){
 }
 
 export default function BgsChapterOne({book}:{book:StudyBook}){
-  const lessonStackRef=useRef<HTMLDivElement>(null);
-  const chapterBarRef=useRef<HTMLElement>(null);
+  const contentRef=useRef<HTMLDivElement>(null);
   useEffect(()=>{
-    if(!lessonStackRef.current||!chapterBarRef.current)return;
-    return mountLessonStack(lessonStackRef.current,chapterBarRef.current);
+    if(contentRef.current)return mountLessonReveal(contentRef.current);
   },[]);
   const[role,setRole]=useState<Role>("student");
   const [saved,setSaved]=useState(false);
@@ -905,12 +903,12 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
   ];
 
   return <main className={styles.page}>
-    <header ref={chapterBarRef} className={styles.topbar}>
+    <header className={styles.topbar}>
       <Link href={back} className={styles.back}><ArrowLeft/> {role==="teacher"?"শিক্ষক ডেস্কে ফিরি":"বইয়ের পাঠে ফিরি"}</Link>
       <div className={styles.headerActions}><a href="#chapter-map" className={styles.bookmarkButton}><Compass size={16}/> মানচিত্র</a><button type="button" className={styles.bookmarkButton} aria-pressed={saved} onClick={toggleBookmark}>{saved?"সংরক্ষিত ✓":"পরে পড়ব +"}</button></div>
     </header>
 
-    <div className={styles.wrap}>
+    <div className={styles.wrap} ref={contentRef}>
       <ChapterOpening pdfPath={book.pdfPath}/>
       {role==="teacher"&&<aside className={styles.teacherGuide}>
         <div><BookOpen/><strong>শিক্ষকের পাঠ পরিকল্পনা · ৪৫ থেকে ৫০ মিনিট</strong></div>
@@ -923,8 +921,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.mapExtras}><a href="#compare-understand">Compare &amp; Understand</a><a href="#word-discovery">শব্দের খোঁজ</a><a href="#exam-question-bank">প্রশ্ন ব্যাংক</a></div>
       </section>
       <div className={styles.flowDivider}><span>MAIN LEARNING EXPERIENCE</span><h2>ইতিহাসের ধারাবাহিক পাঠ</h2></div>
-      <div className={styles.lessonStack} ref={lessonStackRef}>
-      <span className={styles.stackAnchor} data-stack-anchor="concept" aria-hidden="true"/>
       <section id="concept" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 01</span><h2>উপনিবেশিক শাসন বুঝি</h2></div>
         <TextbookPassage part="concept" pdfPath={book.pdfPath}/>
@@ -946,7 +942,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
       </section>
 
-      <span className={styles.stackAnchor} data-stack-anchor="background" aria-hidden="true"/>
       <section id="background" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 02</span><h2>বাংলার রাজনৈতিক পটভূমি</h2></div>
         <TextbookPassage part="background" pdfPath={book.pdfPath}/>
@@ -986,7 +981,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
       </section>
 
-      <span className={styles.stackAnchor} data-stack-anchor="europe" aria-hidden="true"/>
       <section id="europe" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 03</span><h2>বাংলায় ইউরোপীয়দের আগমন ও বাণিজ্য বিস্তার</h2></div>
         <TextbookPassage part="europe" pdfPath={book.pdfPath}/>
@@ -1024,7 +1018,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.memoryLine}><strong>মনে রাখার লাইন</strong><p>১৪৯৮ ভাস্কো-দা-গামা → ইউরোপীয় বাণিজ্য → বাংলার মূল্যবান পণ্য → কুঠি ও কেন্দ্র → জব চার্নক / কলকাতা → ইংরেজ প্রভাব বৃদ্ধি</p></div>
       </section>
 
-      <span className={styles.stackAnchor} data-stack-anchor="palashi" aria-hidden="true"/>
       <section id="palashi" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 04</span><h2>বাংলায় উপনিবেশিক শক্তির বিজয়</h2></div>
         <TextbookPassage part="palashi" pdfPath={book.pdfPath}/>
@@ -1085,7 +1078,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.coreQuestion}><small>পলাশীর তাৎপর্য</small><h3>বণিক → রাজনৈতিক শক্তি</h3><p>পলাশী ছিল একদিনে সম্পূর্ণ উপনিবেশ গড়ে ওঠা নয়; কিন্তু বাংলায় কোম্পানির রাজনৈতিক আধিপত্য বিস্তারের একটি বড় turning point।</p></div>
       </section>
 
-      <span className={styles.stackAnchor} data-stack-anchor="exploitation" aria-hidden="true"/>
       <section id="exploitation" className={styles.panel}>
         <div className={styles.sectionTitle}><span>পাঠ ৪ · ঔপনিবেশিক শাসন ও শোষণ</span><h2>দ্বৈত শাসন: ক্ষমতা একদিকে, দায়িত্ব আরেকদিকে</h2></div>
         <TextbookPassage part="exploitation" pdfPath={book.pdfPath}/>
@@ -1163,7 +1155,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <TextbookPassage part="exploitation-reform" pdfPath={book.pdfPath}/>
       </section>
 
-      <span className={styles.stackAnchor} data-stack-anchor="crown" aria-hidden="true"/>
       <section id="crown" className={styles.panel}>
         <div className={styles.sectionTitle}><span>পাঠ ৫ · বাংলায় ব্রিটিশ শাসন · ১৮৫৮ থেকে ১৯৪৭</span><h2>কোম্পানি গেল, ঔপনিবেশিক নিয়ন্ত্রণ গেল না</h2></div>
         <TextbookPassage part="crown" pdfPath={book.pdfPath}/>
@@ -1204,7 +1195,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
       </section>
 
 
-      <span className={styles.stackAnchor} data-stack-anchor="renaissance" aria-hidden="true"/>
       <section id="renaissance" className={styles.panel}>
         <div className={styles.sectionTitle}>
           <span>পাঠ ৬ · ঔপনিবেশিক শাসনের প্রতিক্রিয়া</span>
@@ -1252,7 +1242,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <TextbookPassage part="renaissance-consequence" pdfPath={book.pdfPath}/>
       </section>
 
-      <span className={styles.stackAnchor} data-stack-anchor="movement" aria-hidden="true"/>
       <section id="movement" className={styles.panel}>
         <div className={styles.sectionTitle}>
           <span>পাঠ ৭ · নবজাগরণ থেকে ব্রিটিশবিরোধী রাজনীতি</span>
@@ -1386,7 +1375,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
       </section>
 
 
-      <span className={styles.stackAnchor} data-stack-anchor="lahore" aria-hidden="true"/>
       <section id="lahore" className={styles.panel}>
         <div className={styles.sectionTitle}>
           <span>পাঠ ৮ · লাহোর প্রস্তাব ও পাকিস্তান প্রতিষ্ঠা</span>
@@ -1444,8 +1432,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <p>পাঠ্যবই এখান থেকে ভাষা, স্বায়ত্তশাসন ও রাজনৈতিক অধিকারের পরবর্তী সংগ্রামের দিকে নিয়ে যায়। সেই ধারাই পরের অধ্যায়ে বাংলাদেশের মুক্তিযুদ্ধের পটভূমি বোঝাতে সাহায্য করবে।</p>
         </div>
       </section>
-
-      </div>
 
       <section id="tasks" className={styles.panel}>
         <div className={styles.sectionTitle}>

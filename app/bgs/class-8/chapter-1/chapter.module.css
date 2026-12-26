@@ -345,27 +345,22 @@ linear-gradient(180deg,var(--paper),var(--surface));box-shadow:0 12px 30px rgba(
 .originalPrintedActivities p{margin:0 0 8px}
 .originalTextbook .taskOverview{margin:12px 0 0}
 
-/* The next lesson sheet slides over the previous one during ordinary scrolling.
-   No transformed text, wheel listeners, or viewport-height reading containers. */
-.lessonStack{display:flow-root;isolation:isolate;position:relative}
-.stackAnchor{display:block;height:0;pointer-events:none}
-@supports(position:sticky) and (overflow:clip){
- /* The site's global overflow-x:hidden otherwise makes body a non-scrolling
-    overflow ancestor, preventing native sticky positioning. Clip horizontally
-    only on this chapter and leave the root as the vertical scroll container. */
- :global(html):has(.lessonStack[data-stack-ready="true"]),
- :global(body):has(.lessonStack[data-stack-ready="true"]){overflow-x:clip;overflow-y:visible}
- .lessonStack[data-stack-ready="true"]>section{
-  position:sticky;
-  top:var(--lesson-pin-top);
-  z-index:var(--lesson-stack-order);
-  box-shadow:0 12px 26px rgba(53,31,21,.12),0 2px 5px rgba(53,31,21,.06);
- }
- /* Keyboard navigation retains normal document positions and never hides focus. */
- .lessonStack[data-stack-ready="true"]:has(:focus-visible)>section{
-  position:relative;top:auto;z-index:auto;
+/* Lightweight scroll reveal: no pinned panels, hidden reading text or
+   wheel/touch interception. Only the newly arriving block animates once. */
+@keyframes lessonRevealIn{
+ from{opacity:.3;translate:0 18px}
+ to{opacity:1;translate:0 0}
+}
+.wrap [data-lesson-reveal="entering"]{
+ animation:lessonRevealIn 340ms cubic-bezier(.22,.61,.36,1) both
+}
+.wrap [data-lesson-reveal="entering"]:focus-within{animation:none}
+@media(max-width:560px){
+ @keyframes lessonRevealIn{
+  from{opacity:.4;translate:0 12px}
+  to{opacity:1;translate:0 0}
  }
 }
-@media(prefers-reduced-motion:reduce),(max-height:420px){
- .lessonStack[data-stack-ready="true"]>section{position:relative;top:auto;z-index:auto}
+@media(prefers-reduced-motion:reduce){
+ .wrap [data-lesson-reveal="entering"]{animation:none!important;opacity:1;translate:none}
 }
