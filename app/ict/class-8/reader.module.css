@@ -224,12 +224,10 @@
   margin-top:12px;
   padding:15px;
   border-radius:12px;
-  background:#3a2a22;
-  color:#fff9ef;
-}
+;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .resultPanel b{font-size:17px}
-.resultPanel span{align-self:center;color:#f3c8b8;font-size:11px}
-.resultPanel p{grid-column:1/-1;margin:5px 0 0;color:#e4d6cb;font-size:12px;line-height:1.7}
+.resultPanel span{align-self:center;color:var(--red);font-size:11px}
+.resultPanel p{grid-column:1/-1;margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
 
 .mediumPicker{
   display:flex;
@@ -526,8 +524,8 @@
   .dayTimeline{grid-template-columns:1fr}
   .dayTimeline article:last-child{grid-column:auto}
   .careerMap{grid-template-columns:1fr 1fr}
-  .resultPanel{grid-template-columns:1fr}
-  .resultPanel p{grid-column:auto}
+  .resultPanel{grid-template-columns:1fr;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .resultPanel p{grid-column:auto;color:var(--muted)}
   .mediumPicker{display:grid;grid-template-columns:repeat(3,1fr)}
   .mediumPicker button{justify-content:center;padding:7px 5px;font-size:10px}
   .messageFlow{grid-template-columns:58px minmax(0,1fr) 58px;gap:6px}

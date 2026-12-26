@@ -19,7 +19,7 @@
 .lesson h3{margin:0;font-size:19px;line-height:1.35}.lesson header span{white-space:nowrap;font-size:13px;background:#f1e6d9;border-radius:99px;padding:5px 8px}
 .lesson dt{font-weight:800;color:#824740;margin:15px 0 4px}.lesson dd{margin:0;line-height:1.75;font-size:15px}
 .check{margin:14px 0 0;background:#f3e9d9;border-radius:9px;padding:12px;line-height:1.7}.check summary{cursor:pointer;font-weight:700}.check p{font-size:14px;margin:7px 0 0}
-.tip{border-left:4px solid #9c6553}.bookLink{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border-radius:11px;background:#6b3a36;color:white;text-decoration:none;font-size:14px;font-weight:800}
+.tip{border-left:4px solid #9c6553}.bookLink{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border-radius:11px;background:var(--accent-solid);color:#fff;text-decoration:none;font-size:14px;font-weight:800}
 .bookLink:focus-visible{outline:3px solid #af8b6f;outline-offset:3px}
 .path{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 35px}
 .tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{background:white;border:1px solid #d2b89d;border-radius:10px;padding:10px 16px;cursor:pointer;font:inherit}
