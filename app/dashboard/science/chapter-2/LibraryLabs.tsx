@@ -122,7 +122,7 @@ function ProvidedResourceLab({kind,focus}:{kind:ResourceKind;focus:string}){
 }
 
 const sharedCss = `
-:root{--red:#990000;--cream:#fff8ef;--ink:#34251f;--muted:#725f56;--line:#dfcec2}
+:root{--red:#990000;--accent-solid:#990000;--cream:#fff8ef;--paper:#fffdfa;--surface:#f0e5d6;--ink:#34251f;--muted:#725f56;--line:#dfcec2}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--cream);color:var(--ink)}
 .app{min-height:560px;background:linear-gradient(180deg,var(--paper),var(--surface))}
 .top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--line);background:var(--paper)}
