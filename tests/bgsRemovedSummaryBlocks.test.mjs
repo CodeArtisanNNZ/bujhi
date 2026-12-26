@@ -7,6 +7,15 @@ test("the three owner-identified summary blocks are absent",()=>{
  for(const selector of [".actionReaction",".responseSpectrum",".crownSwitch>div"])assert.ok(!css.includes(selector),selector);
 });
 test("original textbook passages and the surrounding actual learning content remain",()=>{
- assert.equal((s.match(/<TextbookPassage part=/g)||[]).length,9);
- for(const marker of ["styles.crownSwitch","১৮৫৮-এর আগে","১৮৫৮-এর পরে","styles.awakeningTimeline","styles.partitionAnimation","styles.revolutionarySection","<QuestionBank","<CompareUnderstand","<WordDiscovery","id=\"exam-question-bank\""])assert.ok(s.includes(marker),marker);
+ assert.equal((s.match(/<TextbookPassage part=/g)||[]).length,26);
+ for(const marker of ["styles.crownTimeline","styles.viceroyCard","প্রথম ভাইসরয়","styles.awakeningTimeline","styles.partitionAnimation","styles.revolutionarySection","<QuestionBank","<CompareUnderstand","<WordDiscovery","id=\"exam-question-bank\""])assert.ok(s.includes(marker),marker);
+});
+
+test("six explicitly removed comparison and explanatory panels stay absent",()=>{
+ for(const name of ["process","dualHook","responsibilityTest","nationalismBuilder","partitionPerspectives","crownSwitch","controlDoors"]){
+   assert.ok(!s.includes("<div className={styles."+name+"}>"),name);
+ }
+ assert.ok(s.includes("সবচেয়ে সহজ ভাষায়"));
+ assert.ok(s.includes("styles.curzonFeature"));
+ assert.ok(s.includes("styles.governorSection"));
 });

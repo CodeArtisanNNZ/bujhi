@@ -10,7 +10,7 @@ test("requested generic filler, prompts, and life-lesson panels stay absent",()=
 });
 test("actual lessons, textbook extracts, historical profiles, simulations and exam practice remain",()=>{
  for(const id of ["concept","background","europe","palashi","exploitation","crown","renaissance","movement","lahore","tasks","recap","exam-question-bank"])assert.ok(s.includes('id="'+id+'"'),id);
- assert.equal((s.match(/<TextbookPassage part=/g)||[]).length,9);
+ assert.equal((s.match(/<TextbookPassage part=/g)||[]).length,26);
  for(const marker of ["<CompareUnderstand","<WordDiscovery","<QuestionBank","revolutionaryPeople.map","revolutionaryPeople[selectedRevolutionary].significance","chapterTasks.map","movementTimeline.map","palashiStage"]) assert.ok(s.includes(marker),marker);
  assert.ok(opening.includes("textbookIntroduction"));
 });
