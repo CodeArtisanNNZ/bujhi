@@ -593,7 +593,6 @@ const revolutionaryPeople:(Person&{
   badge:string;
   category:"martyr"|"revolutionary"|"leader";
   year:string;
-  respect:string;
 })[]=[
   {
     name:"ক্ষুদিরাম বসু",
@@ -604,7 +603,6 @@ const revolutionaryPeople:(Person&{
     badge:"শহীদ হিসেবে স্মরণীয়",
     category:"martyr",
     year:"১৯০৮",
-    respect:"তাঁর সাহস ও দেশপ্রেমকে শ্রদ্ধা করি; আজ সেই দেশপ্রেমকে শিক্ষা, দায়িত্ব ও মানুষের কল্যাণে কাজে লাগানোই আমাদের পথ।",
     imageFile:"Khudiram Bose 1905 cropped.jpg",license:"Public domain"
   },
   {
@@ -616,7 +614,6 @@ const revolutionaryPeople:(Person&{
     badge:"শহীদ হিসেবে স্মরণীয়",
     category:"martyr",
     year:"১৯১৫",
-    respect:"তাঁর সংগঠনশক্তি ও দায়িত্ববোধ থেকে আমরা শিখতে পারি, নিজের কাজ সততার সঙ্গে করা দেশসেবারই অংশ।",
     imageFile:"Bagha jatin.JPG",license:"Public domain"
   },
   {
@@ -628,7 +625,6 @@ const revolutionaryPeople:(Person&{
     badge:"শহীদ হিসেবে স্মরণীয়",
     category:"martyr",
     year:"১৯৩০ থেকে ১৯৩৪",
-    respect:"তাঁর সাহস, শিক্ষকসুলভ নেতৃত্ব ও দায়িত্ববোধকে শ্রদ্ধা করি; স্বাধীন দেশের নাগরিক হিসেবে আমাদের কর্তব্য হলো জ্ঞান, সততা ও সেবার মাধ্যমে দেশকে শক্তিশালী করা।",
     imageFile:"Surya Sen.jpg",license:"Public domain"
   },
   {
@@ -640,7 +636,6 @@ const revolutionaryPeople:(Person&{
     badge:"শহীদ হিসেবে স্মরণীয়",
     category:"martyr",
     year:"১৯৩২",
-    respect:"তাঁর বৈষম্যবিরোধী সাহস ও নারীর রাজনৈতিক অংশগ্রহণের ইতিহাসকে শ্রদ্ধার সঙ্গে স্মরণ করি, তাঁর মৃত্যুকে অনুকরণের বিষয় হিসেবে নয়।",
     imageFile:"Original Archived photo of Pritilata Waddedar.jpg",license:"Public domain"
   },
   {
@@ -652,7 +647,6 @@ const revolutionaryPeople:(Person&{
     badge:"জাতীয় নেতা",
     category:"leader",
     year:"১৯৩০ থেকে ৪০-এর দশক",
-    respect:"তাঁর শৃঙ্খলা, সংগঠন ও দেশসেবার অঙ্গীকার থেকে দায়িত্বশীল নাগরিকত্বের শিক্ষা নেওয়া যায়।",
     imageFile:"Subhas Chandra Bose NRB.jpg",license:"Public domain"
   },
   {
@@ -664,7 +658,6 @@ const revolutionaryPeople:(Person&{
     badge:"জাতীয় নেতা",
     category:"leader",
     year:"১৯২০-এর দশক",
-    respect:"তাঁর জনসেবা ও রাজনৈতিক সংগঠনের ইতিহাস আমাদের মনে করায়, দেশপ্রেমের বড় অংশ হলো মানুষের অধিকার ও কল্যাণে কাজ করা।",
     imageFile:"Portrait of Chittaranjan Das.JPG",license:"Public domain"
   },
   {
@@ -676,7 +669,6 @@ const revolutionaryPeople:(Person&{
     badge:"রাজনৈতিক নেতা",
     category:"leader",
     year:"১৯৪০-এর দশক",
-    respect:"তাঁর ভূমিকা নিয়ে ইতিহাসে বিভিন্ন মূল্যায়ন আছে; তাই ব্যক্তিপূজার বদলে তাঁর সিদ্ধান্ত, প্রেক্ষাপট ও প্রভাব বিচার করে শেখাই এখানে লক্ষ্য।",
     imageFile:"Huseyn Shaheed Suhrawardy.png",license:"Public domain"
   },
   {
@@ -688,7 +680,6 @@ const revolutionaryPeople:(Person&{
     badge:"জাতীয় নেতা",
     category:"leader",
     year:"১৯৩৭ থেকে ১৯৪০",
-    respect:"তাঁর কৃষককেন্দ্রিক রাজনীতি আমাদের শেখায়, দেশপ্রেমের একটি রূপ হলো সাধারণ মানুষের অধিকার, শিক্ষা ও জীবিকার প্রশ্নকে গুরুত্ব দেওয়া।",
     imageFile:"A k fazlul hoque.jpg",license:"PD-Bangladesh"
   }
 ];
@@ -830,81 +821,6 @@ const chapterTasks=[
 ];
 
 
-const mentorNotes:Record<Exclude<SectionId,"tasks">,{title:string;explain:string;imagine:string;value:string}>={
-  concept:{
-    title:"শুধু সংজ্ঞা মুখস্থ করলে হবে না, ক্ষমতা কোথায় যাচ্ছে, সেটা দেখো",
-    explain:"ধরো, কেউ তোমার এলাকায় এসে দোকান খুলল, এটা স্বাভাবিক বাণিজ্য। কিন্তু সে যদি ধীরে ধীরে কর ঠিক করে, আইন মানবে কি না নিজেই ঠিক করে, নিরাপত্তার সিদ্ধান্ত নেয়, আর স্থানীয় শাসকের কথাও অমান্য করতে শুরু করে, তখন ব্যাপারটা শুধু ব্যবসা থাকে না। উপনিবেশিক শাসন বুঝতে এই পরিবর্তনটাই ধরতে হবে।",
-    imagine:"তোমার নিজের শহর কল্পনা করো। বাজার, নদী, জমি, কর, সব আছে। একদিন বাইরে থেকে আসা একটি কোম্পানি বলল, ‘এগুলো কীভাবে চলবে, আমরা ঠিক করব।’ তখন সাধারণ মানুষের কেমন লাগতে পারে?",
-    value:"দেশকে ভালোবাসা শুধু পতাকা বা স্লোগান নয়। নিজের দেশের সিদ্ধান্ত, সম্পদ ও মানুষের অধিকার কার হাতে যাচ্ছে, সেটা বুঝে দায়িত্বশীল হওয়াও দেশপ্রেম।"
-  },
-  background:{
-    title:"বাংলার ইতিহাসকে নামের তালিকা নয়, মানুষের ধারাবাহিক গল্প হিসেবে দেখো",
-    explain:"অশোক থেকে সিরাজ, এত নাম দেখে ভয় পাওয়ার কিছু নেই। প্রতিটি নামের পেছনে প্রশ্ন একটাই: তখন বাংলায় ক্ষমতা কার হাতে ছিল, কীভাবে বদলাল, আর মানুষের জীবন ও প্রশাসনে তার প্রভাব কী ছিল? Timeline-টা সেই গল্পের মানচিত্র।",
-    imagine:"একই নদীর পাড়ে শত শত বছর ধরে মানুষ বসবাস করছে, কৃষক, কারিগর, ব্যবসায়ী, ছাত্র। শাসক বদলেছে, রাজধানী বদলেছে, কিন্তু বাংলা ও তার মানুষের জীবন চলেছে। তুমি যদি তখন থাকতে, কোন পরিবর্তনটা সবচেয়ে বেশি টের পেতে?",
-    value:"নিজের দেশের ইতিহাস সত্যভাবে জানা আত্মমর্যাদার অংশ। অতীতকে অন্ধভাবে বড় করা নয়, ভালো, খারাপ, ভুল, অর্জন সব বুঝে নিজের সমাজকে আরও ভালো করার ইচ্ছাই পরিণত দেশপ্রেম।"
-  },
-  europe:{
-    title:"জাহাজে যারা এসেছিল, তারা প্রথম দিনেই শাসক হয়ে আসেনি",
-    explain:"ইউরোপীয় শক্তিগুলো প্রথমে বাণিজ্যের সুযোগ খুঁজেছিল। বাংলার রেশম, কাপড়, বাজার ও নদীপথ তাদের আকর্ষণ করেছিল। এখানেই গুরুত্বপূর্ণ শিক্ষা হলো, অর্থনৈতিক প্রভাব কখনও কখনও রাজনৈতিক প্রভাবের দরজা খুলে দিতে পারে।",
-    imagine:"চোখ বন্ধ করে ১৭শ শতকের একটি নদীবন্দর ভাবো। নৌকা, গুদাম, মসলার গন্ধ, কাপড়ের বোঝা, বিদেশি বণিক, সব মিলিয়ে ব্যস্ত বাজার। এখন ভাবো, সেই বণিকদের একজন ধীরে ধীরে স্থানীয় নিয়মের বাইরে আলাদা শক্তি তৈরি করছে।",
-    value:"দেশের সম্পদ ও দক্ষতা মূল্যবান। সৎ বাণিজ্য ভালো, কিন্তু ন্যায্যতা, স্থানীয় অধিকার ও জবাবদিহি ছাড়া অর্থনৈতিক শক্তি অসম ক্ষমতায় পরিণত হতে পারে, আজও এই প্রশ্নটি গুরুত্বপূর্ণ।"
-  },
-  palashi:{
-    title:"পলাশী শুধু যুদ্ধ নয়, বিশ্বাস, দায়িত্ব আর ভেতরের ভাঙনেরও গল্প",
-    explain:"একটা দল বাইরে থেকে যত চাপই পাক, ভেতরের আস্থা ভেঙে গেলে দলটি দ্রুত দুর্বল হয়ে যায়। পলাশীর ঘটনাতেও বাণিজ্যিক দ্বন্দ্ব, ক্ষমতার লড়াই এবং গোপন সমঝোতা একসঙ্গে কাজ করেছে। তাই শুধু ‘কে জিতল’ নয়, কেন একটি শক্তি দুর্বল হলো, সেটাও বুঝো।",
-    imagine:"ধরো, তোমাদের স্কুলের একটি বড় প্রতিযোগিতা। সবাই একই দলে, কিন্তু কয়েকজন গোপনে প্রতিপক্ষের সঙ্গে চুক্তি করল এবং গুরুত্বপূর্ণ মুহূর্তে দায়িত্ব পালন করল না। জেতা-হারা ছাড়াও দলের মধ্যে সবচেয়ে বড় ক্ষতি কী হবে?, বিশ্বাস।",
-    value:"মীর জাফরের প্রসঙ্গ থেকে সততা ও বিশ্বস্ততার প্রশ্ন তোলা যায়। তবে বিশ্বস্ততা মানে অন্ধ আনুগত্য নয়; মতভেদ থাকলে সৎভাবে বলা, দায়িত্ব পালন করা এবং ব্যক্তিগত লাভের জন্য গোপনে দলের ক্ষতি না করা, এটাই নৈতিক শিক্ষা।"
-  },
-  exploitation:{
-    title:"এখানে রাজনীতি নয়, একজন সাধারণ মানুষের চোখ দিয়ে দেখো",
-    explain:"দ্বৈত শাসনের সবচেয়ে বড় সমস্যা বোঝা যায় তখনই, যখন আমরা ক্ষমতার চার্ট থেকে নেমে একজন কৃষক বা পরিবারের জীবনে যাই। কার হাতে রাজস্বের ক্ষমতা, কে দুর্ভিক্ষের সময় সাহায্য করবে, আর কে দায় নেবে, এই প্রশ্নগুলো মানুষের বেঁচে থাকার সঙ্গে সরাসরি জড়িত ছিল।",
-    imagine:"তুমি একজন কৃষক। বৃষ্টি হয়নি, ফসল নষ্ট, ঘরে খাবার কম। তবু করের দাবি এসেছে। তোমার সামনে পরিবার, ঋণ, খাবার আর কর, সব একসঙ্গে। তখন ‘দায়িত্বহীন ক্ষমতা’ কথাটার মানে অনেক বাস্তব হয়ে যায়।",
-    value:"একটি ভালো রাষ্ট্র বা প্রতিষ্ঠান শুধু ক্ষমতা নেয় না, দায়ও নেয়। দুর্বল মানুষের কষ্ট বুঝতে পারা, ন্যায়সঙ্গত ব্যবস্থা চাওয়া এবং ক্ষমতার সঙ্গে জবাবদিহি দাবি করা নাগরিক দায়িত্ব।"
-  },
-  crown:{
-    title:"শাসকের নাম বদলালেই কি মানুষের বাস্তবতা বদলায়?",
-    explain:"১৮৫৮-এর পরে East India Company-এর জায়গায় British Crown সরাসরি শাসন নেয়। কিন্তু এই অংশে শুধু নাম বদলের ঘটনা মুখস্থ করো না। দেখো, প্রশাসন, রাজস্ব, আইন, সেনাবাহিনী ও সিদ্ধান্ত গ্রহণে কার নিয়ন্ত্রণ রইল এবং সাধারণ মানুষের কণ্ঠ কতটা জায়গা পেল।",
-    imagine:"তোমার স্কুলের ব্যবস্থাপনা বদলাল, নতুন কর্তৃপক্ষ এল, কিন্তু নিয়ম, জরিমানা, সিদ্ধান্তের ধরন সব আগের মতোই রইল। তুমি কি শুধু নাম বদলকে বড় পরিবর্তন বলবে? কেন বলবে বা বলবে না?",
-    value:"কোনো প্রতিষ্ঠানকে নাম দেখে বিচার না করে কাজ, জবাবদিহি ও মানুষের অধিকার দিয়ে বিচার করতে শেখো। দেশের প্রতি দায়িত্ব মানে ন্যায়সঙ্গত প্রতিষ্ঠান গড়ার কথাও ভাবা।"
-  },
-  renaissance:{
-    title:"নবজাগরণ মানে শুধু কয়েকজন বিখ্যাত মানুষের নাম নয়, প্রশ্ন করার সাহস",
-    explain:"শিক্ষা, মুদ্রণ, সংবাদপত্র, সাহিত্য ও সমাজসংস্কারের মাধ্যমে নতুন ধারণা দ্রুত ছড়িয়ে পড়ে। কেউ কুসংস্কার নিয়ে প্রশ্ন করেছেন, কেউ শিক্ষা বাড়াতে চেয়েছেন, কেউ সাহিত্য দিয়ে মানুষের চিন্তাকে নড়িয়েছেন। এই পরিবর্তনগুলো সমাজকে নিজের ভুল দেখার ভাষা দিয়েছে।",
-    imagine:"ভাবো, এমন এক সময় যখন ইন্টারনেট নেই। একটি নতুন বই বা সংবাদপত্র হাতে হাতে ঘুরে শত মানুষের চিন্তা বদলে দিচ্ছে। তুমি যদি তখন একজন ছাত্র হতে, কোন অন্যায় বা সামাজিক সমস্যা নিয়ে লিখতে চাইতে?",
-    value:"দেশকে এগিয়ে নেওয়ার সবচেয়ে শক্তিশালী পথগুলোর একটি হলো শিক্ষা। ভালো ছাত্র হওয়া শুধু নম্বর নয়, সত্য খোঁজা, অন্যায়ের প্রশ্ন করা, দুর্বল মানুষের পাশে দাঁড়ানো এবং জ্ঞানকে সমাজের কাজে লাগানো।"
-  },
-  movement:{
-    title:"দেশপ্রেমকে রাগে নয়, দায়িত্ব, সাহস আর মানুষের মর্যাদায় দেখো",
-    explain:"বঙ্গভঙ্গবিরোধী আন্দোলন, স্বদেশী উদ্যোগ, রাজনৈতিক সংগঠন ও পরবর্তী স্বাধিকার আন্দোলনগুলো দেখায় যে মানুষ বিভিন্ন উপায়ে নিজেদের কণ্ঠ তৈরি করেছে। কেউ লেখায়, কেউ সংগঠনে, কেউ বয়কটে, কেউ রাজনৈতিক আন্দোলনে অংশ নিয়েছে।",
-    imagine:"তুমি এমন একটি সময়ে ছাত্র, যখন তোমার চারপাশে সবাই দেশের ভবিষ্যৎ নিয়ে কথা বলছে। তুমি কী করতে, পড়াশোনা, লেখা, সংগঠন, স্থানীয় মানুষের সাহায্য, নাকি অন্য কিছু? কোন কাজটি দীর্ঘমেয়াদে সবচেয়ে উপকারী হতে পারে?",
-    value:"দেশপ্রেম অন্য মানুষ, ধর্ম বা জাতিকে ঘৃণা করা নয়। সত্য বলা, অন্যায় না করা, দেশের মানুষের অধিকার রক্ষা করা, নিজের কাজ ভালোভাবে করা এবং সমাজের জন্য দায়িত্ব নেওয়াই সুস্থ দেশপ্রেম।"
-  },
-  lahore:{
-    title:"মানচিত্রের রেখার পেছনে মানুষ থাকে, এই অংশটা সেই চোখে পড়ো",
-    explain:"১৯৪০ থেকে ১৯৪৭-এর ঘটনাগুলো এক কারণের সরল গল্প নয়। বিভিন্ন রাজনৈতিক দাবি, নেতৃত্বের মতভেদ, প্রতিনিধিত্বের প্রশ্ন, সাম্প্রদায়িক উত্তেজনা ও ব্রিটিশ ক্ষমতা হস্তান্তর, সব মিলিয়ে বড় পরিবর্তন আসে। তাই কোনো এক ব্যক্তি বা এক সম্প্রদায়কে পুরো ইতিহাসের একমাত্র কারণ বানিও না।",
-    imagine:"একটি পরিবার কল্পনা করো, তাদের বাড়ি, স্কুল, দোকান, আত্মীয় সব এক জায়গায়। হঠাৎ নতুন রাষ্ট্রসীমা, নতুন প্রশাসন, নতুন পরিচয়ের প্রশ্ন সামনে এল। মানচিত্রে একটি রেখা আঁকা সহজ; মানুষের জীবনে তার অর্থ অনেক বড়।",
-    value:"নিজের দেশকে ভালোবাসার সঙ্গে অন্য মানুষের কষ্ট ও মর্যাদা বোঝাও জরুরি। ইতিহাস আমাদের শেখায়, পরিচয় ও রাজনীতির প্রশ্নে সহমর্মিতা, ন্যায় এবং পারস্পরিক সম্মান হারালে সাধারণ মানুষই সবচেয়ে বেশি মূল্য দেয়।"
-  },
-  recap:{
-    title:"এখন বই বন্ধ করে গল্পটা নিজের ভাষায় বলো",
-    explain:"যদি তুমি ছোট ভাই বা বোনকে Chapter 1 বোঝাতে পারো, বাণিজ্য কীভাবে প্রভাবে, প্রভাব কীভাবে ক্ষমতায়, ক্ষমতা কীভাবে শাসনে, আর সেই শাসনের বিরুদ্ধে শিক্ষা ও রাজনৈতিক চেতনা কীভাবে গড়ে উঠল, তাহলেই তুমি সত্যি বুঝেছ।",
-    imagine:"ধরো, তোমাকে মাত্র তিন মিনিটে এই অধ্যায়ের গল্প বলতে হবে। কোন পাঁচটি turning point বেছে নেবে? কেন ওই পাঁচটি?",
-    value:"ইতিহাসের সবচেয়ে বড় লাভ হলো সিদ্ধান্ত নেওয়ার বুদ্ধি। সততা, দায়িত্ব, ন্যায়বোধ, নিজের মানুষের প্রতি মমতা এবং দেশের উন্নতির জন্য কাজ করার মানসিকতা, এই গুণগুলোই অতীতকে আজকের জীবনে কাজে লাগায়।"
-  }
-};
-
-function MentorNote({section}:{section:Exclude<SectionId,"tasks">}){
-  const note=mentorNotes[section];
-  return <aside className={styles.mentorNote}>
-    <div className={styles.mentorHeading}><div><h3>{note.title}</h3></div></div>
-    <p>{note.explain}</p>
-    <div className={styles.mentorPrompts}>
-      <article><strong>চোখ বন্ধ করে কল্পনা করো</strong><p>{note.imagine}</p></article>
-      <article><strong>জীবনের শিক্ষা</strong><p>{note.value}</p></article>
-    </div>
-  </aside>;
-}
-
 function Portrait({person,large=false}:{person:Person;large?:boolean}){
   if(!person.imageFile)return <div className={large?styles.portraitFallbackLarge:styles.portraitFallback}><span>{person.name.slice(0,1)}</span><small>মুক্ত ও নির্ভরযোগ্য প্রতিকৃতি পাওয়া যায়নি</small></div>;
   return <figure className={large?styles.portraitLarge:styles.portrait}>
@@ -984,17 +900,17 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
       <ChapterOpening pdfPath={book.pdfPath}/>
       {role==="teacher"&&<aside className={styles.teacherGuide}>
         <div><BookOpen/><strong>শিক্ষকের পাঠ পরিকল্পনা · ৪৫ থেকে ৫০ মিনিট</strong></div>
-        <p><b>প্রথম সেশন:</b> উপনিবেশের ধারণা → অশোক থেকে সিরাজ → ইউরোপীয় বাণিজ্য → পলাশী। <b>দ্বিতীয় সেশন:</b> ১৭৬৫ থেকে ১৭৭৩ দ্বৈত শাসন → দুর্ভিক্ষ ও রাজস্বচাপ → গভর্নর জেনারেল → ১৮৫৮ থেকে ১৯৪৭ Crown rule ও তার সামাজিক-অর্থনৈতিক প্রভাব। প্রতিটি অংশে আগে শিক্ষার্থীর অনুমান নিন, পরে evidence reveal করুন। তারপর ১ থেকে ২ মিনিট থেমে ‘কল্পনা করো’ ও ‘জীবনের শিক্ষা’ অংশ নিয়ে কথা বলুন, শুধু তথ্য নয়, সততা, দায়িত্ব, সহমর্মিতা, ন্যায়বোধ ও সুস্থ দেশপ্রেমের সঙ্গে বিষয়টি যুক্ত করুন। <b>তৃতীয় সেশন:</b> ঔপনিবেশিক শিক্ষা ও মুদ্রণ → নবজাগরণের ব্যক্তিত্ব → সাহিত্য ও জাতীয় চেতনা → ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ ও রাজনৈতিক সংগঠন। <b>চতুর্থ সেশন:</b> স্বাধিকার আন্দোলন → ১৯৪০ লাহোর প্রস্তাব → ১৯৪৭ ভারত ও বাংলা বিভাগ → chapter-এর ৪টি কাজ guided practice হিসেবে সমাধান।</p>
+        <p><b>প্রথম সেশন:</b> উপনিবেশের ধারণা → অশোক থেকে সিরাজ → ইউরোপীয় বাণিজ্য → পলাশী। <b>দ্বিতীয় সেশন:</b> ১৭৬৫ থেকে ১৭৭৩ দ্বৈত শাসন → দুর্ভিক্ষ ও রাজস্বচাপ → গভর্নর জেনারেল → ১৮৫৮ থেকে ১৯৪৭ Crown rule ও তার সামাজিক-অর্থনৈতিক প্রভাব। প্রতিটি অংশে আগে শিক্ষার্থীর অনুমান নিন, পরে evidence reveal করুন। <b>তৃতীয় সেশন:</b> ঔপনিবেশিক শিক্ষা ও মুদ্রণ → নবজাগরণের ব্যক্তিত্ব → সাহিত্য ও জাতীয় চেতনা → ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ ও রাজনৈতিক সংগঠন। <b>চতুর্থ সেশন:</b> স্বাধিকার আন্দোলন → ১৯৪০ লাহোর প্রস্তাব → ১৯৪৭ ভারত ও বাংলা বিভাগ → chapter-এর ৪টি কাজ guided practice হিসেবে সমাধান।</p>
       </aside>}
 
       <section id="chapter-map" className={styles.flowSection}>
-        <p className={styles.kicker}>০৫ · Chapter Navigator Map</p><h2>পাঠের মানচিত্র</h2><p className={styles.subtle}>ক্রম ধরে পড়ো, অথবা যেকোনো পাঠে সরাসরি চলে যাও।</p>
+        <p className={styles.kicker}>০৫ · Chapter Navigator Map</p><h2>পাঠের মানচিত্র</h2>
         <nav className={styles.chapterMap} aria-label="অধ্যায়ের পাঠের মানচিত্র">{nav.map((item,i)=><a key={item.id} href={"#"+item.id}><span>{(i+1).toLocaleString("bn-BD")}</span>{item.icon}<strong>{item.label}</strong><ChevronRight size={16}/></a>)}</nav>
         <div className={styles.mapExtras}><a href="#compare-understand">Compare &amp; Understand</a><a href="#word-discovery">শব্দের খোঁজ</a><a href="#exam-question-bank">প্রশ্ন ব্যাংক</a></div>
       </section>
       <div className={styles.flowDivider}><span>MAIN LEARNING EXPERIENCE</span><h2>ইতিহাসের ধারাবাহিক পাঠ</h2></div>
       <section id="concept" className={styles.panel}>
-        <div className={styles.sectionTitle}><span>PART 01</span><h2>উপনিবেশিক শাসন বুঝি</h2><p>তারিখে যাওয়ার আগে ৩টি শব্দ পরিষ্কার করি।</p></div>
+        <div className={styles.sectionTitle}><span>PART 01</span><h2>উপনিবেশিক শাসন বুঝি</h2></div>
         <TextbookPassage part="concept" pdfPath={book.pdfPath}/>
 
         <div className={styles.definitionGrid}>
@@ -1017,13 +933,10 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
             {["যোগাযোগ / আগমন","বাণিজ্যিক উপস্থিতি","প্রভাব বৃদ্ধি","রাজনীতিতে হস্তক্ষেপ","সামরিক / রাজনৈতিক ক্ষমতা","প্রশাসন ও রাজস্ব নিয়ন্ত্রণ","উপনিবেশিক শাসন"].map((x,i)=><div key={x}><span>{i+1}</span><strong>{x}</strong>{i<6&&<ChevronRight/>}</div>)}
           </div>
         </div>
-
-        <div className={styles.coreQuestion}><small>এই প্রশ্নটি মনে রাখো</small><h3>“একটি ব্যবসায়ী শক্তি কখন আর শুধু ব্যবসায়ী থাকে না?”</h3><p>পরের তিনটি অংশে এই প্রশ্নের উত্তর খুঁজবে।</p></div>
-        <MentorNote section="concept"/>
       </section>
 
       <section id="background" className={styles.panel}>
-        <div className={styles.sectionTitle}><span>PART 02</span><h2>বাংলার রাজনৈতিক পটভূমি</h2><p>অশোক থেকে সিরাজউদ্দৌলা, নাম নয়, ক্ষমতার পরিবর্তনের গল্প।</p></div>
+        <div className={styles.sectionTitle}><span>PART 02</span><h2>বাংলার রাজনৈতিক পটভূমি</h2></div>
         <TextbookPassage part="background" pdfPath={book.pdfPath}/>
 
         <div className={styles.timelineStrip}>
@@ -1055,11 +968,10 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <strong>এক লাইনের mental timeline</strong>
           <p>মৌর্য রাজনৈতিক পরিসর → স্বাধীন গৌড় → সেন শাসন → তুর্কি আগমন → স্বাধীন সুলতানি বাংলা → মোগল বাংলা → নবাবি বাংলা → সিরাজউদ্দৌলা</p>
         </div>
-        <MentorNote section="background"/>
       </section>
 
       <section id="europe" className={styles.panel}>
-        <div className={styles.sectionTitle}><span>PART 03</span><h2>বাংলায় ইউরোপীয়দের আগমন ও বাণিজ্য বিস্তার</h2><p>এই অংশের গল্প: বাজারের খোঁজ → সমুদ্রপথ → বাংলার পণ্য → বাণিজ্যকেন্দ্র → ইংরেজদের বাড়তি প্রভাব।</p></div>
+        <div className={styles.sectionTitle}><span>PART 03</span><h2>বাংলায় ইউরোপীয়দের আগমন ও বাণিজ্য বিস্তার</h2></div>
         <TextbookPassage part="europe" pdfPath={book.pdfPath}/>
 
         <div className={styles.tradeFlow}>
@@ -1089,11 +1001,10 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
         <div className={styles.memoryLine}><strong>মনে রাখার লাইন</strong><p>১৪৯৮ ভাস্কো-দা-গামা → ইউরোপীয় বাণিজ্য → বাংলার মূল্যবান পণ্য → কুঠি ও কেন্দ্র → জব চার্নক / কলকাতা → ইংরেজ প্রভাব বৃদ্ধি</p></div>
-        <MentorNote section="europe"/>
       </section>
 
       <section id="palashi" className={styles.panel}>
-        <div className={styles.sectionTitle}><span>PART 04</span><h2>বাংলায় উপনিবেশিক শক্তির বিজয়</h2><p>পলাশীর যুদ্ধকে যুদ্ধের খুঁটিনাটি নয়, <b>বণিক থেকে রাজনৈতিক শক্তি</b> হওয়ার গল্প হিসেবে বুঝি।</p></div>
+        <div className={styles.sectionTitle}><span>PART 04</span><h2>বাংলায় উপনিবেশিক শক্তির বিজয়</h2></div>
         <TextbookPassage part="palashi" pdfPath={book.pdfPath}/>
 
         <div className={styles.bucketGrid}>
@@ -1138,7 +1049,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
         <div className={styles.mirJafarCard}>
           <Portrait person={{name:"মীর জাফর",identity:"",action:"",significance:"",period:"১৭৫৭",imageFile:"Mir Ja'afar.jpg",license:"Public domain"}}/>
-          <div><small>ষড়যন্ত্রের অংশ</small><h3>মীর জাফর</h3><p>পলাশীর আগের গোপন সমঝোতা ও যুদ্ধের সময় নিষ্ক্রিয়তার প্রসঙ্গে এই নামটি মনে রাখো। এখানে লক্ষ্য কোনো দীর্ঘ জীবনী নয়, <b>সিরাজের নিজের পক্ষের ভাঙন</b> বোঝা।</p><p><b>একটু জীবনের সঙ্গে মিলিয়ে ভাবো:</b> কোনো দলের ভেতরে মতভেদ থাকতেই পারে। কিন্তু নিজের দায়িত্ব গোপনে ছেড়ে দেওয়া বা ব্যক্তিগত লাভের জন্য বিশ্বাস ভাঙা দলকে ভিতর থেকে দুর্বল করে। সততা মানে ভুল দেখলে চুপ থাকা নয়, সৎভাবে কথা বলা, দায়িত্ব পালন করা এবং আস্থার অপব্যবহার না করা।</p></div>
+          <div><small>ষড়যন্ত্রের অংশ</small><h3>মীর জাফর</h3><p>পলাশীর আগের গোপন সমঝোতা ও যুদ্ধের সময় নিষ্ক্রিয়তার মাধ্যমে মীর জাফর সিরাজের পক্ষকে দুর্বল করেন।</p></div>
         </div>
 
         <div className={styles.beforeAfter}>
@@ -1147,12 +1058,11 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <article><small>পলাশীর পরে</small><Landmark/><strong>East India Company</strong><p>বাণিজ্য + সামরিক শক্তি + বাড়তে থাকা রাজনৈতিক প্রভাব</p></article>
         </div>
 
-        <div className={styles.coreQuestion}><small>সবচেয়ে গুরুত্বপূর্ণ takeaway</small><h3>বণিক → রাজনৈতিক শক্তি</h3><p>পলাশী ছিল একদিনে সম্পূর্ণ উপনিবেশ গড়ে ওঠা নয়; কিন্তু বাংলায় কোম্পানির রাজনৈতিক আধিপত্য বিস্তারের একটি বড় turning point।</p></div>
-        <MentorNote section="palashi"/>
+        <div className={styles.coreQuestion}><small>পলাশীর তাৎপর্য</small><h3>বণিক → রাজনৈতিক শক্তি</h3><p>পলাশী ছিল একদিনে সম্পূর্ণ উপনিবেশ গড়ে ওঠা নয়; কিন্তু বাংলায় কোম্পানির রাজনৈতিক আধিপত্য বিস্তারের একটি বড় turning point।</p></div>
       </section>
 
       <section id="exploitation" className={styles.panel}>
-        <div className={styles.sectionTitle}><span>পাঠ ৪ · ঔপনিবেশিক শাসন ও শোষণ</span><h2>দ্বৈত শাসন: ক্ষমতা একদিকে, দায়িত্ব আরেকদিকে</h2><p>১৭৬৫ থেকে ১৭৭৩ সময়টাকে ৪টি তারিখে বুঝি, সংজ্ঞা মুখস্থ নয়, মানুষের অভিজ্ঞতা দিয়ে।</p></div>
+        <div className={styles.sectionTitle}><span>পাঠ ৪ · ঔপনিবেশিক শাসন ও শোষণ</span><h2>দ্বৈত শাসন: ক্ষমতা একদিকে, দায়িত্ব আরেকদিকে</h2></div>
         <TextbookPassage part="exploitation" pdfPath={book.pdfPath}/>
 
         <div className={styles.dualHook}>
@@ -1209,13 +1119,13 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
         <div className={styles.responsibilityTest}>
-          <div><small>INTERACTIVE IDEA</small><h3>“সমস্যা হলে কার কাছে যাবে?”</h3><p>দ্বৈত শাসনের দুর্বলতা ধরতে দুই দিক দেখো।</p></div>
+          <div><small>INTERACTIVE IDEA</small><h3>“সমস্যা হলে কার কাছে যাবে?”</h3></div>
           <article><Crown/><strong>নবাবের কাছে গেলে</strong><p>প্রশাসনিক দায় আছে, কিন্তু রাজস্ব ও বাস্তব ক্ষমতার বড় অংশ কোম্পানির হাতে।</p></article>
           <article><CircleDollarSign/><strong>কোম্পানির কাছে গেলে</strong><p>অর্থ ও প্রতিরক্ষার ক্ষমতা আছে, কিন্তু সাধারণ মানুষের দৈনন্দিন প্রশাসনের দায় থেকে দূরে থাকে।</p></article>
         </div>
 
         <div className={styles.governorSection}>
-          <div className={styles.sectionMini}><small>নাম + মুখ + একটি মূল কাজ</small><h3>উল্লেখযোগ্য গভর্নর জেনারেল</h3><p>দীর্ঘ জীবনী নয়, প্রত্যেকের সঙ্গে একটি প্রধান ধারণা যুক্ত করো।</p></div>
+          <div className={styles.sectionMini}><small>নাম + মুখ + একটি মূল কাজ</small><h3>উল্লেখযোগ্য গভর্নর জেনারেল</h3></div>
           <div className={styles.governorTabs}>
             {governorGenerals.map((person,i)=><button key={person.name} className={selectedGovernor===i?styles.governorActive:""} onClick={()=>setSelectedGovernor(i)}><Portrait person={person}/><span><small>{person.period}</small><strong>{person.name}</strong></span></button>)}
           </div>
@@ -1229,11 +1139,10 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div className={styles.sectionMini}><small>৪টি মূল পয়েন্ট</small><h3>কীভাবে ঔপনিবেশিক নিয়ন্ত্রণ স্থায়ী কাঠামো পেল?</h3></div>
           <div>{colonialControlPoints.map(item=><article key={item.n}><b>{item.n}</b><small>{item.visual}</small><h3>{item.title}</h3><p>{item.text}</p><strong>ক্ষতির দিক: {item.harm}</strong></article>)}</div>
         </div>
-        <MentorNote section="exploitation"/>
       </section>
 
       <section id="crown" className={styles.panel}>
-        <div className={styles.sectionTitle}><span>পাঠ ৫ · বাংলায় ব্রিটিশ শাসন · ১৮৫৮ থেকে ১৯৪৭</span><h2>কোম্পানি গেল, ঔপনিবেশিক নিয়ন্ত্রণ গেল না</h2><p>এই অংশে প্রতিটি ঘটনা একটি প্রশ্ন দিয়ে দেখো: <b>কার হাতে ক্ষমতা গেল, আর তার খরচ কে বহন করল?</b></p></div>
+        <div className={styles.sectionTitle}><span>পাঠ ৫ · বাংলায় ব্রিটিশ শাসন · ১৮৫৮ থেকে ১৯৪৭</span><h2>কোম্পানি গেল, ঔপনিবেশিক নিয়ন্ত্রণ গেল না</h2></div>
         <TextbookPassage part="crown" pdfPath={book.pdfPath}/>
 
         <div className={styles.crownSwitch}>
@@ -1265,7 +1174,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
         <div className={styles.impactWall}>
-          <div className={styles.sectionMini}><small>DOCUMENTED HARMS</small><h3>১৮৫৮ থেকে ১৯৪৭: সমাজ ও অর্থনীতিতে যে ক্ষতিগুলো স্পষ্ট</h3><p>পাঠ্যবইয়ের প্রতিটি paragraph-কে আলাদা story হিসেবে দেখানো হয়েছে।</p></div>
+          <div className={styles.sectionMini}><small>DOCUMENTED HARMS</small><h3>১৮৫৮ থেকে ১৯৪৭: সমাজ ও অর্থনীতিতে যে ক্ষতিগুলো স্পষ্ট</h3></div>
           <div>{crownHarms.map((item,i)=><article key={item.title}><b>{String(i+1).padStart(2,"0")}</b><small>{item.visual}</small><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
         </div>
 
@@ -1284,7 +1193,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><span>ক্ষমতা</span><b>+</b><span>ভূমি</span><b>+</b><span>অর্থ</span><b>+</b><span>প্রশাসন</span><b>+</b><span>বাণিজ্য</span></div>
           <p>যখন এই নিয়ন্ত্রণগুলো স্থানীয় জনগণের পরিবর্তে বাইরের সাম্রাজ্যিক শক্তির স্বার্থে সংগঠিত হয়, তখন শোষণ একটি পুরো ব্যবস্থায় পরিণত হয়।</p>
         </div>
-        <MentorNote section="crown"/>
       </section>
 
 
@@ -1292,7 +1200,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.sectionTitle}>
           <span>পাঠ ৬ · ঔপনিবেশিক শাসনের প্রতিক্রিয়া</span>
           <h2>বাংলার নবজাগরণ: শাসনের জন্য তৈরি প্রতিষ্ঠান থেকেই প্রশ্নের জন্ম</h2>
-          <p>এই lesson-এর মূল flow: <b>ঔপনিবেশিক শিক্ষা ও মুদ্রণ → নতুন জ্ঞান → সমাজ নিয়ে প্রশ্ন → সংস্কার → সাহিত্য ও জাতীয় চেতনা</b>।</p>
         </div>
         <TextbookPassage part="renaissance" pdfPath={book.pdfPath}/>
 
@@ -1304,7 +1211,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <article><small>BENGALI RESPONSE</small><UsersRound/><h3>নবজাগরণ</h3><p>সমাজসংস্কার, মুক্তচিন্তা, সাহিত্য এবং পরে জাতীয়তাবাদী চেতনার বিকাশ ঘটে।</p></article>
         </div>
 
-        <div className={styles.sectionMini}><small>YEAR-WISE EXPLORER</small><h3>১৭৮১ → ১৮৫৭: কোন বছরে কী বদলাল?</h3><p>একটি বছর চাপলে ঘটনা, উদ্দেশ্য/প্রেক্ষাপট এবং তার সামাজিক প্রভাব দেখো।</p></div>
+        <div className={styles.sectionMini}><small>YEAR-WISE EXPLORER</small><h3>১৭৮১ → ১৮৫৭: কোন বছরে কী বদলাল?</h3><p>বছর বেছে নিলে সংশ্লিষ্ট ঘটনা ও প্রভাব দেখা যাবে।</p></div>
         <div className={styles.awakeningTimeline}>
           {awakeningTimeline.map((item,i)=><button key={item.year} className={selectedAwakening===i?styles.awakeningActive:""} onClick={()=>setSelectedAwakening(i)}><b>{item.year}</b><span>{item.title}</span></button>)}
         </div>
@@ -1321,7 +1228,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
         <div className={styles.yearNote}><b>১৮৫৭ নিয়ে confusion এড়াও:</b><span>এই lesson-এর ১৮৫৭ = <strong>কলকাতা বিশ্ববিদ্যালয় প্রতিষ্ঠা</strong>। একই বছর সিপাহি বিদ্রোহও হয়েছিল, যা Chapter 1-এর রাজনৈতিক timeline-এ আলাদা ঘটনা।</span></div>
 
-        <div className={styles.sectionMini}><small>FACE GALLERY</small><h3>নাম মুখস্থ নয়, “সমস্যা → কাজ → প্রভাব” মনে রাখো</h3><p>প্রতিটি মুখে click করলে তাঁর অবদান ও নবজাগরণের কোন ধারার সঙ্গে যুক্ত ছিলেন তা দেখাবে।</p></div>
+        <div className={styles.sectionMini}><small>FACE GALLERY</small><h3>নবজাগরণের ব্যক্তিত্ব ও তাঁদের অবদান</h3><p>ব্যক্তির কার্ডে চাপ দিলে তাঁর অবদান দেখা যাবে।</p></div>
         <div className={styles.renaissanceGallery}>
           {renaissancePeople.slice(1).map((person,i)=><button key={person.name} className={selectedRenaissance===i?styles.renaissanceActive:""} onClick={()=>setSelectedRenaissance(i)}><Portrait person={person}/><span><small>{person.theme}</small><strong>{person.name}</strong><em>{person.period}</em></span></button>)}
         </div>
@@ -1341,14 +1248,12 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><span>শিক্ষা</span><ChevronRight/><span>মুদ্রণ ও সংবাদ</span><ChevronRight/><span>সমাজসংস্কার</span><ChevronRight/><span>সাহিত্য ও সংস্কৃতি</span><ChevronRight/><span>অধিকার সচেতনতা</span><ChevronRight/><strong>জাতীয়তাবাদী চেতনা</strong></div>
           <p>এই chain-এ রামমোহন থেকে বিদ্যাসাগরের সমাজসংস্কার, ডিরোজিওর মুক্তচিন্তা, আবদুল লতিফ থেকে আমীর আলীর শিক্ষাজাগরণ এবং বঙ্কিম থেকে মাইকেল থেকে রবীন্দ্রনাথ থেকে শরৎচন্দ্র থেকে মীর মশাররফ থেকে নজরুলের সাহিত্যিক অবদান একে অপরের সঙ্গে যুক্ত হয়ে বৃহত্তর সামাজিক ও রাজনৈতিক সচেতনতার পরিবেশ তৈরি করে।</p>
         </div>
-        <MentorNote section="renaissance"/>
       </section>
 
       <section id="movement" className={styles.panel}>
         <div className={styles.sectionTitle}>
           <span>পাঠ ৭ · নবজাগরণ থেকে ব্রিটিশবিরোধী রাজনীতি</span>
           <h2>বঙ্গভঙ্গ: একটি প্রশাসনিক সিদ্ধান্ত কীভাবে আন্দোলনের বিস্ফোরণ ঘটাল?</h2>
-          <p>এই অংশে <b>১৯০৩ → ১৯০৫ → ১৯০৬ → স্বাধিকার আন্দোলন</b> ধারাটি interactive timeline-এ দেখা যাবে।</p>
         </div>
         <TextbookPassage part="movement" pdfPath={book.pdfPath}/>
 
@@ -1363,7 +1268,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <article><small>পাঠ্যবইয়ের রাজনৈতিক ব্যাখ্যা</small><h3>“ভাগ করো, শাসন করো”</h3><p>পাঠ্যবই বঙ্গভঙ্গকে ক্রমবর্ধমান ব্রিটিশবিরোধী জাতীয়তাবাদকে বিভক্ত ও দুর্বল করার কৌশল হিসেবেও ব্যাখ্যা করে।</p></article>
         </div>
 
-        <div className={styles.sectionMini}><small>YEAR-WISE POLITICAL TIMELINE</small><h3>একটি বছর চাপো, ঘটনা ও তার প্রতিক্রিয়া দেখো</h3></div>
+        <div className={styles.sectionMini}><small>YEAR-WISE POLITICAL TIMELINE</small><h3>বঙ্গভঙ্গ ও রাজনৈতিক আন্দোলনের সময়রেখা</h3></div>
         <div className={styles.movementTimeline}>
           {movementTimeline.map((item,i)=><button key={item.year} className={selectedMovement===i?styles.movementActive:""} onClick={()=>setSelectedMovement(i)}><b>{item.year}</b><span>{item.title}</span></button>)}
         </div>
@@ -1393,8 +1298,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.revolutionarySection}>
           <div className={styles.sectionMini}>
             <small>বিপ্লবী অধ্যায় · ১৯০৫ থেকে ১৯৩৪</small>
-            <h3>যাঁরা জীবন, স্বাধীনতা ও নিরাপত্তার ঝুঁকি নিয়ে ঔপনিবেশিক শাসনের বিরুদ্ধে দাঁড়িয়েছিলেন</h3>
-            <p>এখানে তাঁদের ঐতিহাসিক ভূমিকা শ্রদ্ধার সঙ্গে দেখানো হয়েছে। <b>শ্রদ্ধা মানে সহিংসতা অনুকরণ করা নয়</b>, বরং তাঁদের সাহস, দায়িত্ববোধ, বৈষম্যবিরোধিতা এবং দেশসেবার মানসিকতা থেকে শেখা।</p>
+            <h3>ব্রিটিশবিরোধী আন্দোলনের বিপ্লবী ও রাজনৈতিক নেতারা</h3>
           </div>
 
           <div className={styles.revolutionaryTimeline}>
@@ -1424,21 +1328,12 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
                 <div><dt>কী করেছিলেন?</dt><dd>{revolutionaryPeople[selectedRevolutionary].action}</dd></div>
                 <div><dt>ইতিহাসে কেন গুরুত্বপূর্ণ?</dt><dd>{revolutionaryPeople[selectedRevolutionary].significance}</dd></div>
               </dl>
-              <blockquote className={styles.respectLine}>{revolutionaryPeople[selectedRevolutionary].respect}</blockquote>
             </div>
           </article>
 
           <div className={styles.revolutionaryOrgs}>
             <article><small>বিপ্লবী সংগঠন</small><h3>অনুশীলন সমিতি</h3><p>শারীরিক অনুশীলন, রাজনৈতিক সংগঠন এবং ব্রিটিশবিরোধী গোপন বিপ্লবী কার্যক্রমের সঙ্গে যুক্ত একটি গুরুত্বপূর্ণ নেটওয়ার্ক।</p></article>
             <article><small>বিপ্লবী সংগঠন</small><h3>যুগান্তর</h3><p>বাংলার বিপ্লবী জাতীয়তাবাদের একটি গুরুত্বপূর্ণ সংগঠন ও রাজনৈতিক-সাংবাদিক ধারা; বাঘা যতীনসহ বহু বিপ্লবীর সঙ্গে এর নাম যুক্ত।</p></article>
-          </div>
-
-          <div className={styles.patriotismPanel}>
-            <div>
-              <small>তাঁদের প্রতি শ্রদ্ধা · আমাদের দায়িত্ব</small>
-              <h3>দেশপ্রেম শুধু আত্মত্যাগে নয়, দায়িত্বশীল জীবনযাপনেও প্রকাশ পায়</h3>
-              <p>তাঁরা তাঁদের সময়ের অন্যায় ও ঔপনিবেশিক শাসনের বিরুদ্ধে সাহস দেখিয়েছিলেন। আজ স্বাধীন দেশের নাগরিক হিসেবে দেশকে ভালোবাসার অর্থ হতে পারে <b>সততার সঙ্গে পড়াশোনা ও কাজ করা, আইন মানা, অন্যের অধিকারকে সম্মান করা, দুর্নীতি ও বৈষম্যের বিরুদ্ধে দায়িত্বশীলভাবে দাঁড়ানো, সমাজের উপকারে কাজ করা এবং নিজের দায়িত্ব ঠিকভাবে পালন করা</b>।</p>
-            </div>
           </div>
         </div>
 
@@ -1487,9 +1382,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.selfRuleBridge}>
           <small>NEXT IDEA</small>
           <h3>স্বাধিকার থেকে লাহোর প্রস্তাব ও পাকিস্তান প্রতিষ্ঠার পথে</h3>
-          <p>এখন student বুঝতে পারবে কেন ১৯৪০-এর লাহোর প্রস্তাব হঠাৎ আলাদা একটি ঘটনা নয়; এটি কয়েক দশকের সংগঠিত রাজনৈতিক দাবি, প্রতিনিধিত্বের প্রশ্ন এবং স্বাধিকার রাজনীতির পরবর্তী বড় মোড়।</p>
+          <p>১৯৪০ সালের লাহোর প্রস্তাব সংগঠিত রাজনৈতিক দাবি, প্রতিনিধিত্ব ও স্বাধিকার আন্দোলনের পরবর্তী গুরুত্বপূর্ণ মোড় ছিল।</p>
         </div>
-        <MentorNote section="movement"/>
       </section>
 
 
@@ -1497,13 +1391,12 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.sectionTitle}>
           <span>পাঠ ৮ · লাহোর প্রস্তাব ও পাকিস্তান প্রতিষ্ঠা</span>
           <h2>একটি প্রস্তাব কীভাবে ১৯৪৭-এর রাষ্ট্রবিভাগের পথে বড় রাজনৈতিক মোড় হয়ে উঠল?</h2>
-          <p>এই lesson-এ <b>১৯৪০ → রাজনৈতিক ব্যাখ্যার পরিবর্তন → ১৯৪৭ → বাংলা ভাগ → অখণ্ড বাংলার বিকল্প → পূর্ববাংলার নতুন রাজনৈতিক অধ্যায়</b> একসঙ্গে দেখা হবে।</p>
         </div>
         <TextbookPassage part="lahore" pdfPath={book.pdfPath}/>
 
         <div className={styles.lahoreContext}>
           <article><small>পাঠ্যবইয়ের ব্যাখ্যা</small><h3>‘ভাগ করো, শাসন করো’</h3><p>পাঠ্যবই ব্রিটিশ নীতিকে হিন্দু-মুসলিম রাজনৈতিক মেরুকরণ বাড়ার একটি গুরুত্বপূর্ণ পটভূমি হিসেবে ব্যাখ্যা করে।</p></article>
-          <article><small>আরও যা মনে রাখতে হবে</small><h3>বিভাজনের কারণ ছিল বহুস্তরীয়</h3><p>কংগ্রেস, মুসলিম লীগ, প্রাদেশিক নেতৃত্ব, পৃথক রাজনৈতিক দাবি, ক্ষমতা ভাগাভাগির ব্যর্থতা, সাম্প্রদায়িক উত্তেজনা এবং ব্রিটিশ ক্ষমতা হস্তান্তরের সিদ্ধান্ত, সব মিলেই ১৯৪৭-এর ফল তৈরি হয়।</p></article>
+          <article><small>বিভাজনের কারণ</small><h3>বিভাজনের কারণ ছিল বহুস্তরীয়</h3><p>কংগ্রেস, মুসলিম লীগ, প্রাদেশিক নেতৃত্ব, পৃথক রাজনৈতিক দাবি, ক্ষমতা ভাগাভাগির ব্যর্থতা, সাম্প্রদায়িক উত্তেজনা এবং ব্রিটিশ ক্ষমতা হস্তান্তরের সিদ্ধান্ত, সব মিলেই ১৯৪৭-এর ফল তৈরি হয়।</p></article>
         </div>
 
         <div className={styles.lahorePeopleTabs}>
@@ -1514,7 +1407,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><small>{lahorePeople[selectedLahorePerson].period}</small><h3>{lahorePeople[selectedLahorePerson].name}</h3><p className={styles.identity}>{lahorePeople[selectedLahorePerson].identity}</p><dl><div><dt>কী করেছিলেন?</dt><dd>{lahorePeople[selectedLahorePerson].action}</dd></div><div><dt>কেন গুরুত্বপূর্ণ?</dt><dd>{lahorePeople[selectedLahorePerson].significance}</dd></div></dl></div>
         </div>
 
-        <div className={styles.sectionMini}><small>INTERACTIVE STORY</small><h3>৬ ধাপে পাঠ ৮</h3><p>প্রতিটি ধাপ চাপলে কী ঘটল এবং তার ফলে কী বদলাল, দুটো আলাদা করে দেখো।</p></div>
+        <div className={styles.sectionMini}><small>INTERACTIVE STORY</small><h3>৬ ধাপে পাঠ ৮</h3><p>ধাপ বেছে নিয়ে ঘটনা ও ফলাফল দেখো।</p></div>
         <div className={styles.lahoreSteps}>
           {lahoreStory.map((item,i)=><button key={item.title} className={selectedLahoreStep===i?styles.lahoreStepActive:""} onClick={()=>setSelectedLahoreStep(i)}><b>{item.year}</b><span>{item.title}</span></button>)}
         </div>
@@ -1550,7 +1443,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <small>CHAPTER 1 → CHAPTER 2</small><h3>ব্রিটিশ শাসনের অবসান মানেই পূর্ববাংলার সব রাজনৈতিক প্রশ্নের সমাধান হয়নি</h3>
           <p>পাঠ্যবই এখান থেকে ভাষা, স্বায়ত্তশাসন ও রাজনৈতিক অধিকারের পরবর্তী সংগ্রামের দিকে নিয়ে যায়। সেই ধারাই পরের অধ্যায়ে বাংলাদেশের মুক্তিযুদ্ধের পটভূমি বোঝাতে সাহায্য করবে।</p>
         </div>
-        <MentorNote section="lahore"/>
       </section>
 
       <section id="tasks" className={styles.panel}>
@@ -1587,18 +1479,13 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
             </div>
           </article>)}
         </div>
-
-        <div className={styles.practiceRule}>
-          <CheckCircle2/>
-          <div><small>BUJHI? PRACTICE RULE</small><h3>Model answer মুখস্থ নয়, structure শিখো</h3><p>একই প্রশ্ন অন্যভাবে এলে যেন নিজের ভাষায় উত্তর দিতে পারো। আগে বই/lesson দেখে key points লিখবে, তারপর ৩ থেকে ৫টি বাক্যে যুক্ত করবে, শেষে conclusion দেবে।</p></div>
-        </div>
       </section>
 
       <CompareUnderstand/>
       <div className={styles.flowDivider}><span>CHAPTER COMPLETION</span><h2>এবার মনে গেঁথে নিই</h2></div>
       <WordDiscovery/>
       <section id="recap" className={styles.panel}>
-        <div className={styles.sectionTitle}><span>Chapter completion · ০২ · Chapter Memory Wall</span><h2>অধ্যায়ের স্মৃতির দেয়াল</h2><p>নাম ও সাল আলাদা আলাদা না রেখে পরিবর্তনের ধারাটি ধরো।</p></div>
+        <div className={styles.sectionTitle}><span>Chapter completion · ০২ · Chapter Memory Wall</span><h2>অধ্যায়ের স্মৃতির দেয়াল</h2></div>
 
         <div className={styles.recapFlow}>
           <article><Compass/><span>১</span><strong>উপনিবেশ কী?</strong><p>বাইরের শক্তির নিয়ন্ত্রণ যখন অর্থনীতি, প্রশাসন ও রাজনৈতিক সিদ্ধান্তে পৌঁছে যায়।</p></article>
@@ -1617,12 +1504,9 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
             ["বিদেশি বাণিজ্য আর উপনিবেশ কি একই জিনিস?","না। বাণিজ্য উপনিবেশ নয়; শাসনক্ষমতা ও নিয়ন্ত্রণের পরিবর্তনটাই মূল।"],
             ["ইউরোপীয়রা বাংলায় প্রথমে কেন আসে?","মূলত বাণিজ্য ও বাজারের জন্য।"],
             ["পলাশীর কারণ ৩ bucket-এ কী?","বাণিজ্য ও অর্থ · ক্ষমতা ও কর্তৃত্ব · অভ্যন্তরীণ ষড়যন্ত্র।"],
-            ["পলাশীর সবচেয়ে বড় পরিবর্তন কী?","ইস্ট ইন্ডিয়া কোম্পানির বাণিজ্যিক শক্তি থেকে রাজনৈতিক নিয়ামক শক্তি হয়ে ওঠার পথ খুলে যায়।"],["দ্বৈত শাসনের সবচেয়ে বড় সমস্যা কী?","ক্ষমতা ও দায়িত্ব দুই জায়গায় ভাগ হয়ে যায়, কোম্পানির হাতে অর্থনৈতিক ক্ষমতা, নবাবের হাতে দায়।"],["১৮৫৮ সালে কি ভারত স্বাধীন হয়?","না। কোম্পানি শাসনের অবসান হয়, কিন্তু শাসন সরাসরি British Crown-এর হাতে যায়।"],["স্বাধিকার আন্দোলন বলতে এখানে কী বোঝানো হয়েছে?","নিজেদের রাজনৈতিক অধিকার, প্রতিনিধিত্ব, স্বশাসন/স্বরাজ এবং শেষ পর্যন্ত স্বাধীনতার দাবির দীর্ঘ ধারাবাহিকতা।"],["বিপ্লবীদের কাছ থেকে আজকের শিক্ষার্থী কী শিখতে পারে?","সাহস ও দেশপ্রেমকে সহিংসতা অনুকরণে নয়, সততা, দায়িত্ব, শিক্ষা, অধিকার-সম্মান ও সমাজসেবায় রূপ দেওয়া।"]
+            ["পলাশীর সবচেয়ে বড় পরিবর্তন কী?","ইস্ট ইন্ডিয়া কোম্পানির বাণিজ্যিক শক্তি থেকে রাজনৈতিক নিয়ামক শক্তি হয়ে ওঠার পথ খুলে যায়।"],["দ্বৈত শাসনের সবচেয়ে বড় সমস্যা কী?","ক্ষমতা ও দায়িত্ব দুই জায়গায় ভাগ হয়ে যায়, কোম্পানির হাতে অর্থনৈতিক ক্ষমতা, নবাবের হাতে দায়।"],["১৮৫৮ সালে কি ভারত স্বাধীন হয়?","না। কোম্পানি শাসনের অবসান হয়, কিন্তু শাসন সরাসরি British Crown-এর হাতে যায়।"],["স্বাধিকার আন্দোলন বলতে এখানে কী বোঝানো হয়েছে?","নিজেদের রাজনৈতিক অধিকার, প্রতিনিধিত্ব, স্বশাসন/স্বরাজ এবং শেষ পর্যন্ত স্বাধীনতার দাবির দীর্ঘ ধারাবাহিকতা।"]
           ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
         </div>
-
-        <div className={styles.nextLesson}><CheckCircle2/><div><small>CHAPTER 1 COMPLETE</small><h3>এবার অধ্যায়ের “কাজ”গুলো করো</h3><p>উপরের “অধ্যায়ের কাজ” অংশে ৪টি textbook activity lesson-wise instruction ও model solutionসহ দেওয়া আছে।</p></div></div>
-        <MentorNote section="recap"/>
       </section>
 
       <section id="exam-question-bank" className={styles.flowSection}>
@@ -1632,7 +1516,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
       </section>
       <nav className={styles.bottomNav} aria-label="অধ্যায় বদলাও"><Link href="/learn/class-8/bangladesh-global-studies">সব অধ্যায়</Link><Link href="/learn/class-8/bangladesh-global-studies/chapter-2">পরের অধ্যায় <ChevronRight size={17}/></Link></nav>
       <footer className={styles.footer}>
-        <p>পাঠ কাঠামো: NCTB Class 8 Bangladesh and Global Studies · Chapter 1-এর আলোচিত অংশ। Lesson 4 to 7-এ দ্বৈত শাসন, ১৭৭০-এর দুর্ভিক্ষ, গভর্নর জেনারেল, British Crown rule, বাংলার নবজাগরণ, প্রধান সমাজসংস্কারক ও সাহিত্যিক, ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ timeline, ইংরেজ শাসনামলের প্রধান আন্দোলনের interactive chart, শহীদ ও বিপ্লবীদের real historical portrait tribute, স্বাধিকার আন্দোলনের পূর্ণ spotlight timeline, পাঠ ৮-এর লাহোর প্রস্তাব থেকে ১৯৪৭ interactive story এবং chapter-end ৪টি কাজের guided solutions যোগ করা হয়েছে। মূল পাঠের ঐতিহাসিক চিত্রগুলো মুক্ত লাইসেন্স / public-domain Wikimedia Commons উৎস থেকে দেখানো হয়েছে।</p>
+        <p>সূত্র: NCTB অষ্টম শ্রেণি, বাংলাদেশ ও বিশ্বপরিচয়, অধ্যায় ১। ঐতিহাসিক চিত্র: Wikimedia Commons (মুক্ত লাইসেন্স / public domain)।</p>
       </footer>
     </div>
   </main>;

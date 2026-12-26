@@ -43,11 +43,11 @@ export function ChapterOpening({pdfPath}:{pdfPath:string}){
  const selected=moments[moment];
  return <>
   <section id="chapter-cover" className={styles.immersiveCover} aria-labelledby="chapter-title">
-   <div className={styles.coverCopy}><p>বাংলাদেশ ও বিশ্বপরিচয় · অষ্টম শ্রেণি</p><span className={styles.coverNumber}>প্রথম অধ্যায়</span><h1 id="chapter-title">ঔপনিবেশিক যুগ ও<br/> বাংলার স্বাধীনতা সংগ্রাম</h1><p className={styles.coverSubtitle}>বাণিজ্যের পথ ধরে কীভাবে শাসনের যুগ এলো, আর মানুষ কীভাবে স্বাধীনতার দাবি তুলল?</p><div className={styles.coverActions}><a href="#window-to-the-past">অতীতে প্রবেশ করি <ArrowDown size={18}/></a><a href="#chapter-map">পাঠের মানচিত্র <Compass size={17}/></a></div></div>
+   <div className={styles.coverCopy}><p>বাংলাদেশ ও বিশ্বপরিচয় · অষ্টম শ্রেণি</p><span className={styles.coverNumber}>প্রথম অধ্যায়</span><h1 id="chapter-title">ঔপনিবেশিক যুগ ও<br/> বাংলার স্বাধীনতা সংগ্রাম</h1><div className={styles.coverActions}><a href="#window-to-the-past">অতীতে প্রবেশ করি <ArrowDown size={18}/></a><a href="#chapter-map">পাঠের মানচিত্র <Compass size={17}/></a></div></div>
    <ArchiveImage name="cover" cover/>
   </section>
   <section id="window-to-the-past" className={styles.flowSection}>
-   <p className={styles.kicker}>০১ · Window to the Past</p><h2>অতীতের জানালা</h2><p className={styles.subtle}>একটি সময় বেছে নাও। কী বদলেছিল, গল্পের মতো বুঝে নাও।</p>
+   <p className={styles.kicker}>০১ · Window to the Past</p><h2>অতীতের জানালা</h2><p className={styles.subtle}>একটি সময় বেছে নাও।</p>
    <div className={styles.timeChoices} aria-label="ঐতিহাসিক সময় বেছে নাও">{moments.map((m,i)=><button type="button" key={m.year} aria-pressed={i===moment} onClick={()=>setMoment(i)}><CalendarDays size={19}/><span>{m.year}</span></button>)}</div>
    <article className={styles.eraCard} aria-live="polite"><ArchiveImage name={selected.image}/><div><div className={styles.eraYear}>{selected.year}</div><h3>{selected.title}</h3><p>{selected.detail}</p><a href={"#"+selected.anchor}>সম্পর্কিত পাঠ <ArrowRight size={16}/></a></div></article>
   </section>
@@ -94,5 +94,5 @@ const vocabulary=[
 ];
 export function WordDiscovery(){
  const [query,setQuery]=useState("");const [revealed,setRevealed]=useState<string[]>([]);const matches=vocabulary.filter(row=>row.join(" ").toLowerCase().includes(query.trim().toLowerCase()));
- return <section className={styles.flowSection} id="word-discovery"><p className={styles.kicker}>Chapter completion · ০১</p><h2>Word Discovery · শব্দের খোঁজ</h2><p className={styles.subtle}>শব্দের অর্থ মনে করে কার্ড চাপো। ভুলে গেলে আবার দেখো।</p><label className={styles.wordSearch}>শব্দ খুঁজে নাও<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="বাংলা বা English"/></label><div className={styles.wordGrid}>{matches.map(([term,en,meaning])=>{const open=revealed.includes(term);return <button type="button" key={term} aria-expanded={open} onClick={()=>setRevealed(old=>open?old.filter(t=>t!==term):[...old,term])}><strong>{term}</strong><small>{en}</small><span>{open?meaning:"অর্থ দেখো ↴"}</span></button>})}</div>{matches.length===0&&<p role="status">মিল পাওয়া যায়নি। অন্য শব্দ লিখে দেখো।</p>}</section>;
+ return <section className={styles.flowSection} id="word-discovery"><p className={styles.kicker}>Chapter completion · ০১</p><h2>Word Discovery · শব্দের খোঁজ</h2><p className={styles.subtle}>কার্ডে চাপ দিলে শব্দের অর্থ দেখা যাবে।</p><label className={styles.wordSearch}>শব্দ খুঁজে নাও<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="বাংলা বা English"/></label><div className={styles.wordGrid}>{matches.map(([term,en,meaning])=>{const open=revealed.includes(term);return <button type="button" key={term} aria-expanded={open} onClick={()=>setRevealed(old=>open?old.filter(t=>t!==term):[...old,term])}><strong>{term}</strong><small>{en}</small><span>{open?meaning:"অর্থ দেখো ↴"}</span></button>})}</div>{matches.length===0&&<p role="status">মিল পাওয়া যায়নি। অন্য শব্দ লিখে দেখো।</p>}</section>;
 }
