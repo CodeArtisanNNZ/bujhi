@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="104" viewBox="0 0 144 104" shape-rendering="crispEdges">
+  <!-- Original Jamdani-inspired stepped loom motifs, arranged as horizontal woven bands. -->
+  <defs>
+    <g id="flower" fill="#fff0e9">
+      <path d="M0 -24h4v4h4v4h4v4h4v4h4v4h4v8h-4v4h-4v4h-4v4h-4v4h-4v4h-8v-4h-4v-4h-4v-4h-4v-4h-4v-4h-4v-8h4v-4h4v-4h4v-4h4v-4h4v-4h4z" fill="none" stroke="#fff0e9" stroke-width="1.6"/>
+      <path d="M-2 -18h4v8h4v4h4v4h8v4h-8v4h-4v4h-4v8h-4v-8h-4v-4h-4v-4h-8v-4h8v-4h4v-4h4z"/>
+      <path d="M-2 -2h4v4h-4z M-12 -12h3v3h-3z M9 -12h3v3H9z M-12 9h3v3h-3z M9 9h3v3H9z" fill="#a20b06"/>
+    </g>
+    <g id="bud" fill="#fff0e9">
+      <path d="M-2 -8h4v4h4v4h4v4h-4v4h-4v4h-4V8h-4V4h-4V0h4v-4h4z" opacity=".55"/>
+      <path d="M-1 -1h2v4h-2z" fill="#a20b06"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#fff0e9" stroke-width="1">
+    <path d="M0 5H144M0 9H144M0 60H144M0 64H144M0 98H144M0 102H144" opacity=".4"/>
+    <path d="M0 17l12-7 12 7 12-7 12 7 12-7 12 7 12-7 12 7 12-7 12 7 12-7 12 7" opacity=".5"/>
+    <path d="M0 91l12 7 12-7 12 7 12-7 12 7 12-7 12 7 12-7 12 7 12-7 12 7 12-7" opacity=".5"/>
+    <path d="M0 33l12-12 12 12-12 12zM48 33l12-12 12 12-12 12zM96 33l12-12 12 12-12 12z" opacity=".55"/>
+  </g>
+  <use href="#flower" x="-12" y="35"/>
+  <use href="#flower" x="36" y="35"/>
+  <use href="#flower" x="84" y="35"/>
+  <use href="#flower" x="132" y="35"/>
+  <use href="#bud" x="12" y="79"/>
+  <use href="#bud" x="36" y="79"/>
+  <use href="#bud" x="60" y="79"/>
+  <use href="#bud" x="84" y="79"/>
+  <use href="#bud" x="108" y="79"/>
+  <use href="#bud" x="132" y="79"/>
+  <path d="M24 79h3v3h-3zM48 79h3v3h-3zM72 79h3v3h-3zM96 79h3v3h-3zM120 79h3v3h-3zM0 79h3v3H0z" fill="#fff0e9" opacity=".7"/>
+</svg>

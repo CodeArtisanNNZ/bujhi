@@ -38,6 +38,20 @@
   box-shadow: 0 -16px 40px #7400000a;
   transition: opacity .7s ease;
 }
+/* Jamdani-inspired woven accent: behind the hero, gently fading into its existing red. */
+.jamdani {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/optimized/jamdani-hero.svg");
+  background-size: clamp(132px, 13vw, 176px) auto;
+  background-repeat: repeat;
+  background-position: center top;
+  opacity: .15;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #0009 28%, transparent 72%);
+  mask-image: linear-gradient(to bottom, #000 0%, #0009 28%, transparent 72%);
+}
 .ambientShade {position: absolute; z-index: 0; inset: 0; background: #160506; opacity: 0; pointer-events: none; transition: opacity .7s ease;}
 .stage[data-lamp-on="false"] .ambientShade {opacity: .8;}
 .stage[data-lamp-on="false"]::after {opacity: 0;}
