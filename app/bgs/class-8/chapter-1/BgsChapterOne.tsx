@@ -1149,7 +1149,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <article><small>১৮৫৮-এর আগে</small><Store/><h3>East India Company</h3><p>বাণিজ্যিক কোম্পানি হয়েও রাষ্ট্রীয় ক্ষমতা চালায়</p></article>
           <ChevronRight/>
           <article><small>১৮৫৮-এর পরে</small><Crown/><h3>British Crown</h3><p>ভারতের শাসন সরাসরি ব্রিটিশ সরকারের হাতে যায়</p></article>
-          <div><strong>শাসক কাঠামো বদলেছে</strong><span>কিন্তু ভারতীয় জনগণের হাতে সার্বভৌম ক্ষমতা ফেরেনি</span></div>
         </div>
 
         <div className={styles.crownTimeline}>
@@ -1202,14 +1201,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <h2>বাংলার নবজাগরণ: শাসনের জন্য তৈরি প্রতিষ্ঠান থেকেই প্রশ্নের জন্ম</h2>
         </div>
         <TextbookPassage part="renaissance" pdfPath={book.pdfPath}/>
-
-        <div className={styles.actionReaction}>
-          <article><small>BRITISH ACTION</small><Landmark/><h3>শিক্ষা ও প্রতিষ্ঠান</h3><p>পাঠ্যবইয়ের ব্যাখ্যায় শাসনকে স্থায়ী করতে শিক্ষিত ও প্রশাসনিকভাবে ব্যবহারযোগ্য শ্রেণি তৈরির আগ্রহ ছিল।</p></article>
-          <ChevronRight/>
-          <article><small>UNINTENDED / WIDER EFFECT</small><BookOpen/><h3>জ্ঞান ও জনমত ছড়িয়ে পড়ে</h3><p>শিক্ষা, মুদ্রণ ও সংবাদপত্র মানুষকে সমাজ, প্রথা ও শাসন নিয়ে প্রশ্ন করার নতুন উপকরণ দেয়।</p></article>
-          <ChevronRight/>
-          <article><small>BENGALI RESPONSE</small><UsersRound/><h3>নবজাগরণ</h3><p>সমাজসংস্কার, মুক্তচিন্তা, সাহিত্য এবং পরে জাতীয়তাবাদী চেতনার বিকাশ ঘটে।</p></article>
-        </div>
 
         <div className={styles.sectionMini}><small>YEAR-WISE EXPLORER</small><h3>১৭৮১ → ১৮৫৭: কোন বছরে কী বদলাল?</h3><p>বছর বেছে নিলে সংশ্লিষ্ট ঘটনা ও প্রভাব দেখা যাবে।</p></div>
         <div className={styles.awakeningTimeline}>
@@ -1287,11 +1278,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><small>প্রতিক্রিয়া</small><strong>বয়কট · স্বদেশী · প্রতিবাদ</strong><span>জাতীয়তাবাদী আন্দোলন তীব্র</span></div>
           <ChevronRight/>
           <div><small>১৯০৬</small><strong>মুসলিম লীগ</strong><span>মুসলিম রাজনৈতিক দাবির সংগঠন</span></div>
-        </div>
-
-        <div className={styles.responseSpectrum}>
-          <div><small>প্রতিক্রিয়া এক রকম ছিল না</small><h3>সমাজ → সংস্কৃতি → রাজনীতি → প্রতিরোধ</h3></div>
-          <div><article><span>📚</span><strong>শিক্ষা ও জনমত</strong><p>জ্ঞান ও সংবাদ মানুষের অধিকার সচেতনতা বাড়ায়।</p></article><article><span>🖋</span><strong>সাহিত্য ও দেশচেতনা</strong><p>ভাষা ও সংস্কৃতি জাতীয় পরিচয়ের শক্তি হয়ে ওঠে।</p></article><article><span>🧵</span><strong>স্বদেশী ও বয়কট</strong><p>বঙ্গভঙ্গবিরোধী আন্দোলনে অর্থনৈতিক প্রতিবাদের কৌশল ব্যবহৃত হয়।</p></article><article><span>⚔</span><strong>সশস্ত্র প্রতিরোধ</strong><p>কিছু তরুণ বিপ্লবী কর্মকাণ্ডের দিকে ঝুঁকে পড়ে।</p></article></div>
         </div>
 
 
