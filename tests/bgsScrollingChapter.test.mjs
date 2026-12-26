@@ -8,7 +8,10 @@ test("BGS Chapter 1 is one continuous flow using all existing lesson panels",()=
  const ids=["concept","background","europe","palashi","exploitation","crown","renaissance","movement","lahore","tasks","recap"];
  for(const id of ids) assert(chapter.includes('id="'+id+'"'),id);
  assert(!chapter.includes('section==="'));
- const markers=['<ChapterOpening','id="chapter-map"','id="concept"','<ChapterLab chapter={1}/>','<CompareUnderstand','<WordDiscovery','id="recap"','id="exam-question-bank"'];
+ assert(!chapter.includes('ChapterLab'));
+ assert(!chapter.includes('chapter-lab'));
+ assert(!chapter.includes('ভাবনার খেলা'));
+ const markers=['<ChapterOpening','id="chapter-map"','id="concept"','<CompareUnderstand','<WordDiscovery','id="recap"','id="exam-question-bank"'];
  for(let i=1;i<markers.length;i++) assert(chapter.indexOf(markers[i])>chapter.indexOf(markers[i-1]),markers[i]);
 });
 test("chapter opening uses exact supplied textbook introduction and 11 outcomes, real archive assets and linked captions",()=>{

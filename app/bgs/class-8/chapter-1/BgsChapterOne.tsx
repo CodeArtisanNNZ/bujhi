@@ -1,6 +1,5 @@
 "use client";
 
-import ChapterLab from "../activities/ChapterLab";
 import Link from "next/link";
 import {useEffect,useState} from "react";
 import type {StudyBook} from "../../../data/class8StudyBooks";
@@ -990,7 +989,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
       <section id="chapter-map" className={styles.flowSection}>
         <p className={styles.kicker}>০৫ · Chapter Navigator Map</p><h2>পাঠের মানচিত্র</h2><p className={styles.subtle}>ক্রম ধরে পড়ো, অথবা যেকোনো পাঠে সরাসরি চলে যাও।</p>
         <nav className={styles.chapterMap} aria-label="অধ্যায়ের পাঠের মানচিত্র">{nav.map((item,i)=><a key={item.id} href={"#"+item.id}><span>{(i+1).toLocaleString("bn-BD")}</span>{item.icon}<strong>{item.label}</strong><ChevronRight size={16}/></a>)}</nav>
-        <div className={styles.mapExtras}><a href="#chapter-lab">সিমুলেশন ও ভাবনার খেলা</a><a href="#compare-understand">Compare &amp; Understand</a><a href="#word-discovery">শব্দের খোঁজ</a><a href="#exam-question-bank">প্রশ্ন ব্যাংক</a></div>
+        <div className={styles.mapExtras}><a href="#compare-understand">Compare &amp; Understand</a><a href="#word-discovery">শব্দের খোঁজ</a><a href="#exam-question-bank">প্রশ্ন ব্যাংক</a></div>
       </section>
       <div className={styles.flowDivider}><span>MAIN LEARNING EXPERIENCE</span><h2>ইতিহাসের ধারাবাহিক পাঠ</h2></div>
       <section id="concept" className={styles.panel}>
@@ -1585,7 +1584,6 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
       </section>
 
-      <div id="chapter-lab"><ChapterLab chapter={1}/></div>
       <CompareUnderstand/>
       <div className={styles.flowDivider}><span>CHAPTER COMPLETION</span><h2>এবার মনে গেঁথে নিই</h2></div>
       <WordDiscovery/>
@@ -1624,7 +1622,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
       </section>
       <nav className={styles.bottomNav} aria-label="অধ্যায় বদলাও"><Link href="/learn/class-8/bangladesh-global-studies">সব অধ্যায়</Link><Link href="/learn/class-8/bangladesh-global-studies/chapter-2">পরের অধ্যায় <ChevronRight size={17}/></Link></nav>
       <footer className={styles.footer}>
-        <p>পাঠ কাঠামো: NCTB Class 8 Bangladesh and Global Studies · Chapter 1-এর আলোচিত অংশ। Lesson 4 to 7-এ দ্বৈত শাসন, ১৭৭০-এর দুর্ভিক্ষ, গভর্নর জেনারেল, British Crown rule, বাংলার নবজাগরণ, প্রধান সমাজসংস্কারক ও সাহিত্যিক, ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ timeline, ইংরেজ শাসনামলের প্রধান আন্দোলনের interactive chart, শহীদ ও বিপ্লবীদের real historical portrait tribute, স্বাধিকার আন্দোলনের পূর্ণ spotlight timeline, পাঠ ৮-এর লাহোর প্রস্তাব থেকে ১৯৪৭ interactive story এবং chapter-end ৪টি কাজের guided solutions যোগ করা হয়েছে। ভাবনার খেলার কল্পদৃশ্যটি এআই দিয়ে তৈরি। মূল পাঠের ঐতিহাসিক চিত্রগুলো মুক্ত লাইসেন্স / public-domain Wikimedia Commons উৎস থেকে দেখানো হয়েছে।</p>
+        <p>পাঠ কাঠামো: NCTB Class 8 Bangladesh and Global Studies · Chapter 1-এর আলোচিত অংশ। Lesson 4 to 7-এ দ্বৈত শাসন, ১৭৭০-এর দুর্ভিক্ষ, গভর্নর জেনারেল, British Crown rule, বাংলার নবজাগরণ, প্রধান সমাজসংস্কারক ও সাহিত্যিক, ১৯০৩ থেকে ১৯০৬ বঙ্গভঙ্গ timeline, ইংরেজ শাসনামলের প্রধান আন্দোলনের interactive chart, শহীদ ও বিপ্লবীদের real historical portrait tribute, স্বাধিকার আন্দোলনের পূর্ণ spotlight timeline, পাঠ ৮-এর লাহোর প্রস্তাব থেকে ১৯৪৭ interactive story এবং chapter-end ৪টি কাজের guided solutions যোগ করা হয়েছে। মূল পাঠের ঐতিহাসিক চিত্রগুলো মুক্ত লাইসেন্স / public-domain Wikimedia Commons উৎস থেকে দেখানো হয়েছে।</p>
       </footer>
     </div>
   </main>;

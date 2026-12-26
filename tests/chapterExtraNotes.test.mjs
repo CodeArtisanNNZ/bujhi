@@ -13,6 +13,6 @@ test('teaching modes, practice, textbook resources, and next/previous controls r
   for(const source of sources){
     for(const id of ['<TeachingModes','<PracticeLink','styles.lessonFooter','মূল NCTB পাঠ্যবই','ফ্রি অডিও','টকিং বুক','আগের পাঠ','পরের পাঠ'])assert(source.includes(id),id);
   }
-  assert(sources[0].includes('<ChapterLab'));
+  assert(!sources[0].includes('<ChapterLab'));
   assert(sources[1].includes('<ChapterOneDigitalLab'));
 });
