@@ -53,7 +53,7 @@ export function ChapterOpening({pdfPath}:{pdfPath:string}){
   </section>
   <section id="textbook-intro" className={styles.flowSection}>
    <p className={styles.kicker}>০২ · Original Textbook Introduction</p><h2>মূল পাঠ্যবইয়ের ভূমিকা</h2>
-   <blockquote className={styles.textbookQuote}>{textbookIntroduction}</blockquote>
+   <aside className={styles.originalTextbook} lang="bn" aria-label="মূল পাঠ্যবইয়ের ভূমিকা"><div className={styles.originalTextbookLabel}><BookOpen size={18} aria-hidden="true"/><strong>মূল পাঠ্যবই</strong><span>এনসিটিবি · পৃষ্ঠা ১</span></div><blockquote className={styles.originalPassage}>{textbookIntroduction}</blockquote></aside>
    <a className={styles.sourceAnchor} href={pdfPath} target="_blank" rel="noopener noreferrer"><BookOpen size={17}/> NCTB · অধ্যায় ১ · পাঠ্যবই পৃষ্ঠা ১ (PDF পৃষ্ঠা ৬) <ChevronRight size={16}/></a>
   </section>
   <section id="meet-the-chapter" className={styles.flowSection}>

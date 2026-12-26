@@ -5,6 +5,7 @@ import {useEffect,useState} from "react";
 import type {StudyBook} from "../../../data/class8StudyBooks";
 import QuestionBank from "../../../learn/class-8/QuestionBank";
 import {ChapterOpening,CompareUnderstand,WordDiscovery} from "./ChapterOpening";
+import {TextbookPassage} from "./TextbookPassage";
 import {
   ArrowLeft,BookOpen,CheckCircle2,ChevronRight,CircleDollarSign,
   Compass,Crown,ExternalLink,Landmark,PauseCircle,PlayCircle,
@@ -994,6 +995,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
       <div className={styles.flowDivider}><span>MAIN LEARNING EXPERIENCE</span><h2>ইতিহাসের ধারাবাহিক পাঠ</h2></div>
       <section id="concept" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 01</span><h2>উপনিবেশিক শাসন বুঝি</h2><p>তারিখে যাওয়ার আগে ৩টি শব্দ পরিষ্কার করি।</p></div>
+        <TextbookPassage part="concept" pdfPath={book.pdfPath}/>
 
         <div className={styles.definitionGrid}>
           <article><Landmark/><small>উপনিবেশ</small><h3>নিয়ন্ত্রিত অঞ্চল</h3><p>যখন কোনো অঞ্চল বাইরের শক্তির রাজনৈতিক, অর্থনৈতিক বা প্রশাসনিক নিয়ন্ত্রণের অধীনে চলে যায়।</p></article>
@@ -1022,6 +1024,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
       <section id="background" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 02</span><h2>বাংলার রাজনৈতিক পটভূমি</h2><p>অশোক থেকে সিরাজউদ্দৌলা, নাম নয়, ক্ষমতার পরিবর্তনের গল্প।</p></div>
+        <TextbookPassage part="background" pdfPath={book.pdfPath}/>
 
         <div className={styles.timelineStrip}>
           {backgroundPeople.map((person,i)=><button key={person.name} className={selectedPerson===i?styles.timelineActive:""} onClick={()=>setSelectedPerson(i)}><span>{person.period}</span><strong>{person.name}</strong></button>)}
@@ -1057,6 +1060,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
       <section id="europe" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 03</span><h2>বাংলায় ইউরোপীয়দের আগমন ও বাণিজ্য বিস্তার</h2><p>এই অংশের গল্প: বাজারের খোঁজ → সমুদ্রপথ → বাংলার পণ্য → বাণিজ্যকেন্দ্র → ইংরেজদের বাড়তি প্রভাব।</p></div>
+        <TextbookPassage part="europe" pdfPath={book.pdfPath}/>
 
         <div className={styles.tradeFlow}>
           {["ইউরোপে নতুন বাজারের প্রয়োজন","১৪৯৮ · সমুদ্রপথে কালিকট","বাংলার পণ্যের আকর্ষণ","কুঠি ও বাণিজ্যকেন্দ্র","ইংরেজ কোম্পানির প্রভাব বৃদ্ধি"].map((x,i)=><div key={x}><span>{i+1}</span><strong>{x}</strong>{i<4&&<ChevronRight/>}</div>)}
@@ -1090,6 +1094,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
       <section id="palashi" className={styles.panel}>
         <div className={styles.sectionTitle}><span>PART 04</span><h2>বাংলায় উপনিবেশিক শক্তির বিজয়</h2><p>পলাশীর যুদ্ধকে যুদ্ধের খুঁটিনাটি নয়, <b>বণিক থেকে রাজনৈতিক শক্তি</b> হওয়ার গল্প হিসেবে বুঝি।</p></div>
+        <TextbookPassage part="palashi" pdfPath={book.pdfPath}/>
 
         <div className={styles.bucketGrid}>
           {causeBuckets.map(bucket=><article key={bucket.id}><span>{bucket.icon}</span><small>CAUSE BUCKET</small><strong>{bucket.title}</strong><p>{bucket.summary}</p></article>)}
@@ -1148,6 +1153,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
       <section id="exploitation" className={styles.panel}>
         <div className={styles.sectionTitle}><span>পাঠ ৪ · ঔপনিবেশিক শাসন ও শোষণ</span><h2>দ্বৈত শাসন: ক্ষমতা একদিকে, দায়িত্ব আরেকদিকে</h2><p>১৭৬৫ থেকে ১৭৭৩ সময়টাকে ৪টি তারিখে বুঝি, সংজ্ঞা মুখস্থ নয়, মানুষের অভিজ্ঞতা দিয়ে।</p></div>
+        <TextbookPassage part="exploitation" pdfPath={book.pdfPath}/>
 
         <div className={styles.dualHook}>
           <article><small>নবাব</small><Crown/><h3>দায়িত্ব আছে</h3><p>শাসন ও বিচার বিভাগের দায়িত্ব</p><strong>কিন্তু প্রয়োজনীয় অর্থনৈতিক ক্ষমতা সীমিত</strong></article>
@@ -1228,6 +1234,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
 
       <section id="crown" className={styles.panel}>
         <div className={styles.sectionTitle}><span>পাঠ ৫ · বাংলায় ব্রিটিশ শাসন · ১৮৫৮ থেকে ১৯৪৭</span><h2>কোম্পানি গেল, ঔপনিবেশিক নিয়ন্ত্রণ গেল না</h2><p>এই অংশে প্রতিটি ঘটনা একটি প্রশ্ন দিয়ে দেখো: <b>কার হাতে ক্ষমতা গেল, আর তার খরচ কে বহন করল?</b></p></div>
+        <TextbookPassage part="crown" pdfPath={book.pdfPath}/>
 
         <div className={styles.crownSwitch}>
           <article><small>১৮৫৮-এর আগে</small><Store/><h3>East India Company</h3><p>বাণিজ্যিক কোম্পানি হয়েও রাষ্ট্রীয় ক্ষমতা চালায়</p></article>
@@ -1287,6 +1294,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <h2>বাংলার নবজাগরণ: শাসনের জন্য তৈরি প্রতিষ্ঠান থেকেই প্রশ্নের জন্ম</h2>
           <p>এই lesson-এর মূল flow: <b>ঔপনিবেশিক শিক্ষা ও মুদ্রণ → নতুন জ্ঞান → সমাজ নিয়ে প্রশ্ন → সংস্কার → সাহিত্য ও জাতীয় চেতনা</b>।</p>
         </div>
+        <TextbookPassage part="renaissance" pdfPath={book.pdfPath}/>
 
         <div className={styles.actionReaction}>
           <article><small>BRITISH ACTION</small><Landmark/><h3>শিক্ষা ও প্রতিষ্ঠান</h3><p>পাঠ্যবইয়ের ব্যাখ্যায় শাসনকে স্থায়ী করতে শিক্ষিত ও প্রশাসনিকভাবে ব্যবহারযোগ্য শ্রেণি তৈরির আগ্রহ ছিল।</p></article>
@@ -1342,6 +1350,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <h2>বঙ্গভঙ্গ: একটি প্রশাসনিক সিদ্ধান্ত কীভাবে আন্দোলনের বিস্ফোরণ ঘটাল?</h2>
           <p>এই অংশে <b>১৯০৩ → ১৯০৫ → ১৯০৬ → স্বাধিকার আন্দোলন</b> ধারাটি interactive timeline-এ দেখা যাবে।</p>
         </div>
+        <TextbookPassage part="movement" pdfPath={book.pdfPath}/>
 
         <div className={styles.curzonFeature}>
           <Portrait person={curzonPerson} large/>
@@ -1490,6 +1499,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <h2>একটি প্রস্তাব কীভাবে ১৯৪৭-এর রাষ্ট্রবিভাগের পথে বড় রাজনৈতিক মোড় হয়ে উঠল?</h2>
           <p>এই lesson-এ <b>১৯৪০ → রাজনৈতিক ব্যাখ্যার পরিবর্তন → ১৯৪৭ → বাংলা ভাগ → অখণ্ড বাংলার বিকল্প → পূর্ববাংলার নতুন রাজনৈতিক অধ্যায়</b> একসঙ্গে দেখা হবে।</p>
         </div>
+        <TextbookPassage part="lahore" pdfPath={book.pdfPath}/>
 
         <div className={styles.lahoreContext}>
           <article><small>পাঠ্যবইয়ের ব্যাখ্যা</small><h3>‘ভাগ করো, শাসন করো’</h3><p>পাঠ্যবই ব্রিটিশ নীতিকে হিন্দু-মুসলিম রাজনৈতিক মেরুকরণ বাড়ার একটি গুরুত্বপূর্ণ পটভূমি হিসেবে ব্যাখ্যা করে।</p></article>
