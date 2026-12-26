@@ -334,3 +334,13 @@ linear-gradient(180deg,var(--paper),var(--surface));box-shadow:0 12px 30px rgba(
 .taskExpandIcon{position:absolute;right:12px;top:17px;width:18px;height:18px;color:var(--red);transform:rotate(90deg)}
 .taskOverview button[aria-expanded="true"] .taskExpandIcon{transform:rotate(-90deg)}
 .chapterTaskCard[hidden]{display:none!important}
+
+/* Actual textbook text retains the book's paragraph, list and activity structure. */
+.originalPassage h3{font:700 clamp(17px,2vw,20px)/1.6 "Bujhi Bangla",sans-serif;color:#17583f;margin:0 0 9px}
+.originalPassage p{font:inherit;color:inherit;margin:0 0 14px}
+.originalPassage p:last-child{margin-bottom:0}
+.originalPrintedList{list-style-type:bengali;margin:0 0 14px;padding-inline-start:1.7em}
+.originalPrintedList li{padding-inline-start:.15em;margin-bottom:8px}
+.originalPrintedActivities{margin-top:14px;padding-top:12px;border-top:1px solid #b7d8ca;font-weight:600}
+.originalPrintedActivities p{margin:0 0 8px}
+.originalTextbook .taskOverview{margin:12px 0 0}

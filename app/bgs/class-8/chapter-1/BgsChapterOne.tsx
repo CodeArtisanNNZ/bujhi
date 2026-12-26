@@ -959,12 +959,16 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           </div>
         </div>
 
+        <TextbookPassage part="background-sultanate" pdfPath={book.pdfPath}/>
+
         <div className={styles.peopleGrid}>
           {backgroundPeople.map((person,i)=><button key={person.name} className={selectedPerson===i?styles.personCardActive:""} onClick={()=>{setSelectedPerson(i);document.getElementById("background")?.scrollIntoView({block:"start"})}}>
             <Portrait person={person}/>
             <span><small>{person.period}</small><strong>{person.name}</strong><em>{person.significance}</em></span>
           </button>)}
         </div>
+
+        <TextbookPassage part="background-mughal" pdfPath={book.pdfPath}/>
 
         <div className={styles.memoryLine}>
           <strong>এক লাইনের mental timeline</strong>
@@ -980,6 +984,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           {["ইউরোপে নতুন বাজারের প্রয়োজন","১৪৯৮ · সমুদ্রপথে কালিকট","বাংলার পণ্যের আকর্ষণ","কুঠি ও বাণিজ্যকেন্দ্র","ইংরেজ কোম্পানির প্রভাব বৃদ্ধি"].map((x,i)=><div key={x}><span>{i+1}</span><strong>{x}</strong>{i<4&&<ChevronRight/>}</div>)}
         </div>
 
+        <TextbookPassage part="europe-factories" pdfPath={book.pdfPath}/>
+
         <div className={styles.europeLayout}>
           <div className={styles.europePeople}>
             {europePeople.map((person,i)=><button key={person.name} className={selectedEurope===i?styles.europePersonActive:""} onClick={()=>setSelectedEurope(i)}><Portrait person={person}/><span><small>{person.period}</small><strong>{person.name}</strong></span></button>)}
@@ -994,6 +1000,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <h3>কারা বাণিজ্যে এল?</h3>
           <div>{europeanPowers.map(power=><article key={power.name}><Store/><small>{power.from}</small><strong>{power.name}</strong><p>{power.idea}</p></article>)}</div>
         </div>
+
+        <TextbookPassage part="europe-centres" pdfPath={book.pdfPath}/>
 
         <div className={styles.fourIdeas}>
           <article><b>১</b><strong>কেন এল?</strong><span>বাজার, রেশম, মিহি কাপড়, মসলা ও অন্যান্য মূল্যবান পণ্যের জন্য।</span></article>
@@ -1012,6 +1020,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.bucketGrid}>
           {causeBuckets.map(bucket=><article key={bucket.id}><span><HistoricalIllustration name={bucket.icon} className={styles.bucketIllustration}/></span><small>CAUSE BUCKET</small><strong>{bucket.title}</strong><p>{bucket.summary}</p></article>)}
         </div>
+
+        <TextbookPassage part="palashi-causes" pdfPath={book.pdfPath}/>
 
         <div className={styles.causeBoard}>
           <div className={styles.causeList}>
@@ -1100,6 +1110,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <p className={styles.accuracyNote}><b>গুরুত্বপূর্ণ:</b> দুর্ভিক্ষকে একটিমাত্র কারণ দিয়ে বোঝানো হবে না। অনাবৃষ্টি ও খরায় ফসলহানি হয়েছিল; কঠোর রাজস্বচাপ এবং কর না কমানো মানুষের দুর্দশা আরও বাড়ায়।</p>
         </div>
 
+        <TextbookPassage part="exploitation-famine" pdfPath={book.pdfPath}/>
+
         <div className={styles.famineView}>
           <article><HistoricalIllustration name="drought" className={styles.famineIllustration}/><strong>পর পর অনাবৃষ্টি</strong><p>পানির অভাব ও খরা</p></article>
           <ChevronRight/>
@@ -1116,6 +1128,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
 
+        <TextbookPassage part="exploitation-governors" pdfPath={book.pdfPath}/>
+
         <div className={styles.governorSection}>
           <div className={styles.sectionMini}><small>নাম + মুখ + একটি মূল কাজ</small><h3>উল্লেখযোগ্য গভর্নর জেনারেল</h3></div>
           <div className={styles.governorTabs}>
@@ -1127,10 +1141,13 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           </div>
         </div>
 
+        <TextbookPassage part="exploitation-policy" pdfPath={book.pdfPath}/>
+
         <div className={styles.controlPoints}>
           <div className={styles.sectionMini}><small>৪টি মূল পয়েন্ট</small><h3>কীভাবে ঔপনিবেশিক নিয়ন্ত্রণ স্থায়ী কাঠামো পেল?</h3></div>
           <div>{colonialControlPoints.map(item=><article key={item.n}><b>{item.n}</b><HistoricalIllustration name={item.visual} className={styles.cardIllustration}/><h3>{item.title}</h3><p>{item.text}</p><strong>ক্ষতির দিক: {item.harm}</strong></article>)}</div>
         </div>
+        <TextbookPassage part="exploitation-reform" pdfPath={book.pdfPath}/>
       </section>
 
       <section id="crown" className={styles.panel}>
@@ -1146,6 +1163,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <Portrait person={crownPeople[0]} large/>
           <div><small>প্রথম ভাইসরয়</small><h3>{crownPeople[0].name}</h3><p>{crownPeople[0].action}</p><strong>{crownPeople[0].significance}</strong></div>
         </div>
+
+        <TextbookPassage part="crown-society" pdfPath={book.pdfPath}/>
 
         <div className={styles.impactWall}>
           <div className={styles.sectionMini}><small>DOCUMENTED HARMS</small><h3>১৮৫৮ থেকে ১৯৪৭: সমাজ ও অর্থনীতিতে যে ক্ষতিগুলো স্পষ্ট</h3></div>
@@ -1167,6 +1186,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><span>ক্ষমতা</span><b>+</b><span>ভূমি</span><b>+</b><span>অর্থ</span><b>+</b><span>প্রশাসন</span><b>+</b><span>বাণিজ্য</span></div>
           <p>যখন এই নিয়ন্ত্রণগুলো স্থানীয় জনগণের পরিবর্তে বাইরের সাম্রাজ্যিক শক্তির স্বার্থে সংগঠিত হয়, তখন শোষণ একটি পুরো ব্যবস্থায় পরিণত হয়।</p>
         </div>
+        <TextbookPassage part="exploitation-tasks" pdfPath={book.pdfPath}/>
       </section>
 
 
@@ -1187,6 +1207,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><small>তারপর কী হলো?</small><p>{awakeningTimeline[selectedAwakening].consequence}</p></div>
         </article>
 
+        <TextbookPassage part="renaissance-printing" pdfPath={book.pdfPath}/>
+
         <div className={styles.careyCard}>
           <Portrait person={renaissancePeople[0]} large/>
           <div><small>MISSIONARY + PRINT CULTURE</small><h3>উইলিয়াম কেরি</h3><p>{renaissancePeople[0].action}</p><strong>{renaissancePeople[0].significance}</strong><div><span>ধর্মপ্রচার</span><span>বাংলা ব্যাকরণ</span><span>মুদ্রণ</span><span>সংবাদপত্র</span><span>শিক্ষা</span></div></div>
@@ -1195,6 +1217,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         <div className={styles.yearNote}><b>১৮৫৭ নিয়ে confusion এড়াও:</b><span>এই lesson-এর ১৮৫৭ = <strong>কলকাতা বিশ্ববিদ্যালয় প্রতিষ্ঠা</strong>। একই বছর সিপাহি বিদ্রোহও হয়েছিল, যা Chapter 1-এর রাজনৈতিক timeline-এ আলাদা ঘটনা।</span></div>
 
         <div className={styles.sectionMini}><small>FACE GALLERY</small><h3>নবজাগরণের ব্যক্তিত্ব ও তাঁদের অবদান</h3><p>ব্যক্তির কার্ডে চাপ দিলে তাঁর অবদান দেখা যাবে।</p></div>
+        <TextbookPassage part="renaissance-people" pdfPath={book.pdfPath}/>
+
         <div className={styles.renaissanceGallery}>
           {renaissancePeople.slice(1).map((person,i)=><button key={person.name} className={selectedRenaissance===i?styles.renaissanceActive:""} onClick={()=>setSelectedRenaissance(i)}><Portrait person={person}/><span><small>{person.theme}</small><strong>{person.name}</strong><em>{person.period}</em></span></button>)}
         </div>
@@ -1210,6 +1234,7 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
 
+        <TextbookPassage part="renaissance-consequence" pdfPath={book.pdfPath}/>
       </section>
 
       <section id="movement" className={styles.panel}>
@@ -1224,6 +1249,8 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <div><small>{curzonPerson.period}</small><h3>{curzonPerson.name}</h3><p>{curzonPerson.action}</p><strong>{curzonPerson.significance}</strong></div>
         </div>
 
+
+        <TextbookPassage part="movement-partition" pdfPath={book.pdfPath}/>
 
         <div className={styles.sectionMini}><small>YEAR-WISE POLITICAL TIMELINE</small><h3>বঙ্গভঙ্গ ও রাজনৈতিক আন্দোলনের সময়রেখা</h3></div>
         <div className={styles.movementTimeline}>
@@ -1247,13 +1274,17 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
         </div>
 
 
+        <TextbookPassage part="movement-resistance" pdfPath={book.pdfPath}/>
+
         <div className={styles.revolutionarySection}>
           <div className={styles.sectionMini}>
             <small>বিপ্লবী অধ্যায় · ১৯০৫ থেকে ১৯৩৪</small>
             <h3>ব্রিটিশবিরোধী আন্দোলনের বিপ্লবী ও রাজনৈতিক নেতারা</h3>
           </div>
 
-          <div className={styles.revolutionaryTimeline}>
+          <TextbookPassage part="movement-swadeshi" pdfPath={book.pdfPath}/>
+
+        <div className={styles.revolutionaryTimeline}>
             {revolutionaryTimeline.map(item=><article key={item.year}><b>{item.year}</b><strong>{item.title}</strong><p>{item.text}</p></article>)}
           </div>
 
@@ -1404,8 +1435,11 @@ export default function BgsChapterOne({book}:{book:StudyBook}){
           <p>প্রথমে নির্দেশনা দেখে নিজে চেষ্টা করো। তারপর model answer খুলে নিজের উত্তরের সঙ্গে মিলিয়ে নাও।</p>
         </div>
 
-        <div className={styles.taskOverview}>
+        <div className={styles.originalTextbook} data-textbook-part="chapter-tasks" lang="bn" aria-label="মূল পাঠ্যবই, পৃষ্ঠা ১০">
+          <div className={styles.originalTextbookLabel}><BookOpen size={18} aria-hidden="true"/><strong>মূল পাঠ্যবই</strong><span>এনসিটিবি · পৃষ্ঠা ১০</span></div>
+          <div className={styles.taskOverview}>
           {chapterTasks.map(task=><button type="button" key={task.n} id={`chapter-task-trigger-${task.n}`} aria-expanded={activeTask===task.n} aria-controls={`chapter-task-${task.n}`} onClick={()=>setActiveTask(current=>current===task.n?null:task.n)}><b>কাজ-{task.n}</b><span>{task.lesson}</span><strong>{task.question}</strong><ChevronRight className={styles.taskExpandIcon} aria-hidden="true"/></button>)}
+          </div>
         </div>
 
         <div className={styles.chapterTasks}>
