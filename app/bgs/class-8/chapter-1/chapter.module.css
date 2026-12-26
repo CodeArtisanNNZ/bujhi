@@ -274,3 +274,27 @@ linear-gradient(180deg,var(--paper),var(--surface));box-shadow:0 12px 30px rgba(
 .originalPassage{margin:12px 0 0;font:400 clamp(16px,1.9vw,18px)/2 "Bujhi Bangla",sans-serif;color:#173a2e;white-space:normal;overflow-wrap:break-word;user-select:text}
 .originalBookLink{display:inline-flex;align-items:center;gap:6px;color:#17583f;min-height:44px;text-decoration:underline;font-weight:750;font-size:13px}
 @media(max-width:560px){.originalTextbook{padding:14px}.originalTextbookLabel span{margin-left:0;flex-basis:100%;padding-left:27px}.originalPassage{font-size:16px;line-height:1.95}}
+
+/* Original Jamdani-inspired woven accent for large red surfaces. */
+.bigChain,
+.colonialDefinitionReturn,
+.selfRuleBridge,
+.practiceRule {position:relative;isolation:isolate;}
+.bigChain::after,
+.colonialDefinitionReturn::after,
+.selfRuleBridge::after,
+.practiceRule::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background-image:url("/optimized/jamdani-hero.svg");
+  background-size:clamp(132px,13vw,176px) auto;
+  background-repeat:repeat;
+  background-position:center top;
+  opacity:.15;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+  mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+}

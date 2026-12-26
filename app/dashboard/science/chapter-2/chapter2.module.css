@@ -55,3 +55,25 @@
 .meiosisEmbedHeader a{display:inline-block;flex:none;border-radius:7px;background:#990000;color:#fff;padding:9px 13px;text-decoration:none;font-weight:700;font-size:.78rem}
 .meiosisEmbed iframe{display:block;width:100%;height:760px;border:0;background:var(--surface)}
 @media(max-width:700px){.meiosisEmbedHeader{display:block;padding:15px}.meiosisEmbedHeader a{margin-top:12px}.meiosisEmbed iframe{height:840px}}
+
+/* Original Jamdani-inspired woven accent for large red surfaces. */
+.hero,
+.teacherCard,
+.chapterSummary {position:relative;isolation:isolate;}
+.hero::after,
+.teacherCard::after,
+.chapterSummary::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background-image:url("/optimized/jamdani-hero.svg");
+  background-size:clamp(132px,13vw,176px) auto;
+  background-repeat:repeat;
+  background-position:center top;
+  opacity:.15;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+  mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+}

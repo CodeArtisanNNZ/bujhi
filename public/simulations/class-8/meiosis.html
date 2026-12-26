@@ -30,7 +30,27 @@
         .chromosome-hover:hover {
             filter:drop-shadow(0px 0px 5px rgba(0,0,0,0.3));
         }
-    </style>
+    
+/* Original Jamdani-inspired woven accent for large red surfaces. */
+.bujhi-app #guidedBanner,
+.bujhi-app #checkpointModal > div > div:first-child {position:relative;isolation:isolate;}
+.bujhi-app #guidedBanner::after,
+.bujhi-app #checkpointModal > div > div:first-child::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background-image:url("/optimized/jamdani-hero.svg");
+  background-size:clamp(132px,13vw,176px) auto;
+  background-repeat:repeat;
+  background-position:center top;
+  opacity:.15;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+  mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+}
+</style>
 
     <style id="bujhiTheme">
       :root { --wine:#990000; --wine-dark:#620e13; --ink:#342c29; --paper:#fffaf0; --cream:#f6ead4; --edge:#ddc8ab; }

@@ -3105,3 +3105,25 @@ linear-gradient(180deg,var(--paper),var(--surface))}
   .research-gallery-card.tall{grid-column:1;grid-row:auto}
   .research-gallery-note{text-align:left}
 }
+
+/* Original Jamdani-inspired woven accent for large red surfaces. */
+.hero,
+.about-hero,
+.research-hero {position:relative;isolation:isolate;}
+.hero::after,
+.about-hero::after,
+.research-hero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background-image:url("/optimized/jamdani-hero.svg");
+  background-size:clamp(132px,13vw,176px) auto;
+  background-repeat:repeat;
+  background-position:center top;
+  opacity:.15;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+  mask-image:linear-gradient(to bottom,#000 0%,#0009 28%,transparent 72%);
+}
